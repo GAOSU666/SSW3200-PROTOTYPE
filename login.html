@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#193D69">
+  <title>Sign In · Malaysia International Student Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23193D69'/%3E%3Cpath d='M17 45V19h7l8 12 8-12h7v26h-7V31l-8 11-8-11v14z' fill='%23fff'/%3E%3C/svg%3E">
+</head>
+<body data-nav="none">
+  <div class="app">
+    <header class="auth-top">
+      <div class="auth-brand">
+        <span class="brand-mark" id="brand-mark"></span>
+        <span>
+          <span class="auth-brand__name">Malaysia International Student Guide</span><br>
+          <span class="auth-brand__slogan">One Platform, Everything You Need.</span>
+        </span>
+      </div>
+      <div class="auth-heading">
+        <h1>Welcome Back!</h1>
+        <p>Sign in to access your personalised student guide.</p>
+      </div>
+    </header>
+
+    <main class="auth-body">
+      <section class="auth-card">
+        <form id="login-form" novalidate>
+          <div class="stack stack--12">
+            <div class="field" id="f-email">
+              <label class="label" for="email">Email Address</label>
+              <div class="input-group">
+                <span class="input-group__icon" id="email-icon"></span>
+                <input class="input" id="email" name="email" type="email" inputmode="email"
+                       autocomplete="email" placeholder="you@example.com" required>
+              </div>
+              <p class="field__error" id="e-email">Enter a valid email address.</p>
+            </div>
+
+            <div class="field" id="f-password">
+              <div class="row between">
+                <label class="label" for="password">Password</label>
+                <button type="button" class="btn btn--xs btn--ghost" id="forgot-btn">Forgot Password?</button>
+              </div>
+              <div class="input-group">
+                <span class="input-group__icon" id="lock-icon"></span>
+                <input class="input" id="password" name="password" type="password"
+                       autocomplete="current-password" placeholder="Enter your password" required>
+              </div>
+              <p class="field__error" id="e-password">Enter your password (at least 6 characters).</p>
+            </div>
+
+            <label class="checkbox">
+              <input type="checkbox" id="remember">
+              <span>Remember me on this device</span>
+            </label>
+
+            <div id="login-alert" class="notice notice--danger hide" role="alert"></div>
+
+            <button type="submit" class="btn btn--block">Sign In</button>
+          </div>
+        </form>
+
+        <p class="auth-alt">Don't have an account? <a href="register.html">Register</a></p>
+
+        <div class="demo-note">
+          <strong>Demo prototype.</strong> No real account, bank or payment service is connected.
+          Create an account or use the demo student profile below.
+          <div class="mt-8">
+            <button type="button" class="btn btn--outline btn--sm btn--block" id="demo-btn">Use demo account</button>
+          </div>
+        </div>
+      </section>
+      <p class="auth-alt"><a href="screens.html">Prototype screen map</a></p>
+    </main>
+  </div>
+
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/data-core.js"></script>
+  <script src="assets/js/data-universities.js"></script>
+  <script src="assets/js/data-places.js"></script>
+  <script src="assets/js/data-guides.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      document.getElementById('brand-mark').innerHTML = App.icon('cap', 24);
+      document.getElementById('email-icon').innerHTML = App.icon('mail', 18);
+      document.getElementById('lock-icon').innerHTML = App.icon('lock', 18);
+
+      var form = document.getElementById('login-form');
+      var email = document.getElementById('email');
+      var password = document.getElementById('password');
+      var remember = document.getElementById('remember');
+      var alertBox = document.getElementById('login-alert');
+
+      // Restore a remembered email address (demo convenience only).
+      try {
+        var remembered = window.localStorage.getItem('misg.remember');
+        if (remembered) { email.value = remembered; remember.checked = true; }
+      } catch (err) { /* ignore */ }
+
+      function fieldError(id, message) {
+        document.getElementById('f-' + id).classList.add('has-error');
+        if (message) document.getElementById('e-' + id).textContent = message;
+      }
+      function clearErrors() {
+        ['email', 'password'].forEach(function (id) {
+          document.getElementById('f-' + id).classList.remove('has-error');
+        });
+        alertBox.classList.add('hide');
+      }
+      function showAlert(message) {
+        alertBox.textContent = message;
+        alertBox.classList.remove('hide');
+      }
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        clearErrors();
+        var ok = true;
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.value.trim())) {
+          fieldError('email', 'Enter a valid email address.');
+          ok = false;
+        }
+        if (password.value.length < 6) {
+          fieldError('password', 'Enter your password (at least 6 characters).');
+          ok = false;
+        }
+        if (!ok) return;
+
+        var result = App.login(email.value, password.value);
+        if (!result.ok) { showAlert(result.error); return; }
+
+        try {
+          if (remember.checked) window.localStorage.setItem('misg.remember', email.value.trim());
+          else window.localStorage.removeItem('misg.remember');
+        } catch (err) { /* ignore */ }
+
+        var next = App.qs('next');
+        var target = next && /^[a-z0-9_-]+\.html$/i.test(next)
+          ? next
+          : (App.activeSub() ? App.homeHref() : 'mode-selection.html');
+        App.toast('Signed in as ' + App.state.user.name, 'ok');
+        window.location.href = target;
+      });
+
+      document.getElementById('forgot-btn').addEventListener('click', function () {
+        App.confirm({
+          title: 'Password reset (demo)',
+          message: 'This prototype does not send emails. On a real platform, a reset link would be sent to your registered email address.',
+          confirmText: 'Got it',
+          cancelText: 'Close'
+        });
+      });
+
+      document.getElementById('demo-btn').addEventListener('click', function () {
+        var demoEmail = 'student@demo.my';
+        var demoPassword = 'demo1234';
+        var exists = App.users().some(function (u) { return u.email === demoEmail; });
+        if (!exists) {
+          App.register({ name: 'Aisha Rahman', email: demoEmail, password: demoPassword });
+        }
+        email.value = demoEmail;
+        password.value = demoPassword;
+        if (typeof form.requestSubmit === 'function') form.requestSubmit();
+        else form.dispatchEvent(new Event('submit', { cancelable: true }));
+      });
+    })();
+  </script>
+
+</body>
+</html>

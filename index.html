@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#193D69">
+  <meta name="description" content="Malaysia International Student Guide — One Platform, Everything You Need. Prototype.">
+  <title>Malaysia International Student Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23193D69'/%3E%3Cpath d='M17 45V19h7l8 12 8-12h7v26h-7V31l-8 11-8-11v14z' fill='%23fff'/%3E%3C/svg%3E">
+</head>
+<body data-nav="none">
+  <main class="splash">
+    <div>
+      <div class="splash__mark" id="splash-mark"></div>
+      <h1 class="splash__title">Malaysia International Student Guide</h1>
+      <p class="splash__slogan">One Platform, Everything You Need.</p>
+      <div class="splash__spinner" aria-hidden="true"></div>
+      <p class="splash__note" id="splash-note" role="status">Loading your student guide…</p>
+      <div class="splash__links">
+        <a href="login.html">Continue to sign in</a>
+        <a href="screens.html">Prototype screen map</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/data-core.js"></script>
+  <script src="assets/js/data-universities.js"></script>
+  <script src="assets/js/data-places.js"></script>
+  <script src="assets/js/data-guides.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      document.getElementById('splash-mark').innerHTML = App.icon('cap', 40);
+      var target = 'login.html';
+      if (App.state.user) {
+        target = App.activeSub() ? App.homeHref() : 'mode-selection.html';
+        document.getElementById('splash-note').textContent = 'Welcome back, ' + App.state.user.name + '.';
+      }
+      window.setTimeout(function () { window.location.replace(target); }, 850);
+    })();
+  </script>
+</body>
+</html>

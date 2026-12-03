@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#193D69">
+  <title>Accommodation Details · Malaysia International Student Guide</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23193D69'/%3E%3Cpath d='M17 45V19h7l8 12 8-12h7v26h-7V31l-8 11-8-11v14z' fill='%23fff'/%3E%3C/svg%3E">
+</head>
+<body data-nav="explore">
+  <div class="app">
+    <header class="appbar appbar--solid">
+      <button class="icon-btn" type="button" data-back data-fallback="accommodation.html" aria-label="Go back"><span id="back-icon"></span></button>
+      <div class="grow">
+        <div class="appbar__title">Accommodation Details</div>
+        <div class="appbar__sub" id="appbar-sub">Sample listing</div>
+      </div>
+      <button class="icon-btn" type="button" id="save-top" aria-label="Save listing"><span id="save-icon"></span></button>
+    </header>
+
+    <main class="screen" id="content">
+      <div id="missing" class="hide">
+        <div class="empty mt-20">
+          <div class="empty__icon" id="missing-icon"></div>
+          <div class="empty__title">Listing not found</div>
+          <p class="empty__text">This sample listing does not exist. Browse accommodation near your selected campus instead.</p>
+          <a class="btn mt-12" href="accommodation.html">Browse accommodation</a>
+        </div>
+      </div>
+
+      <div id="detail" class="hide">
+        <div class="notice notice--warn mt-8">
+          <span class="notice__icon" id="demo-icon"></span>
+          <span><strong>Sample data.</strong> This property is not real and is not available for rent. Details are illustrative for the prototype only.</span>
+        </div>
+
+        <div class="mt-12" id="photos"></div>
+
+        <div class="mt-12">
+          <div class="row between" style="align-items:flex-start">
+            <div class="grow">
+              <h1 id="l-name" style="font-size:19px;letter-spacing:-.3px">—</h1>
+              <p class="small muted mt-4" id="l-location">—</p>
+            </div>
+            <span class="demo-badge">Sample</span>
+          </div>
+          <div class="row between mt-12">
+            <div class="listing__price" style="font-size:22px" id="l-price">RM0<span>/month</span></div>
+            <span class="badge badge--outline" id="l-distance">—</span>
+          </div>
+          <div class="listing__tags" id="l-tags"></div>
+        </div>
+
+        <section class="card mt-16">
+          <h2 style="font-size:14px;margin-bottom:8px">Property details</h2>
+          <div id="l-details"></div>
+        </section>
+
+        <section class="section">
+          <div class="section__head"><h2 class="section__title">About this property</h2></div>
+          <p class="small muted" style="line-height:1.65" id="l-desc"></p>
+        </section>
+
+        <section class="section">
+          <div class="section__head"><h2 class="section__title">Landlord contact</h2></div>
+          <div class="card" id="l-landlord"></div>
+        </section>
+
+        <section class="section">
+          <div class="section__head"><h2 class="section__title">Map location</h2></div>
+          <div class="map-card">
+            <div class="campus-map" style="height:180px">
+              <button type="button" class="map-pin is-active" style="left:52%;top:48%" aria-label="Property">P</button>
+              <button type="button" class="map-pin" style="left:24%;top:62%" aria-label="Campus">C</button>
+              <span class="map-attrib">Illustrative map</span>
+            </div>
+            <div class="map-caption"><span>P · Sample property &nbsp; C · Campus</span>
+              <a class="section__link" id="map-link" href="#" target="_blank" rel="noopener noreferrer">View on map</a>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="section__head"><h2 class="section__title">Rental Guide</h2><span class="xs muted">6 steps</span></div>
+          <div class="stack stack--10" id="rental-steps"></div>
+        </section>
+
+        <section class="section">
+          <div class="section__head"><h2 class="section__title">Safety Tips</h2></div>
+          <div class="notice notice--danger">
+            <span class="notice__icon" id="safety-icon"></span>
+            <ul class="note-list" id="safety-list" style="margin:0"></ul>
+          </div>
+        </section>
+
+        <div class="action-foot">
+          <button class="btn btn--block" type="button" id="save-btn">Save Listing</button>
+          <button class="btn btn--outline btn--block" type="button" id="contact-btn">Contact Landlord (demo)</button>
+          <p class="action-foot__hint">Landlord contact details are not published for sample listings.</p>
+        </div>
+
+        <a class="btn btn--ghost btn--block mt-8" href="accommodation.html">Back to Accommodation</a>
+      </div>
+    </main>
+  </div>
+
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/data-core.js"></script>
+  <script src="assets/js/data-universities.js"></script>
+  <script src="assets/js/data-places.js"></script>
+  <script src="assets/js/data-guides.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      if (!App.requireAuth()) return;
+      document.getElementById('back-icon').innerHTML = App.icon('arrowLeft', 20);
+      document.getElementById('demo-icon').innerHTML = App.icon('alert', 16);
+      document.getElementById('safety-icon').innerHTML = App.icon('shield', 15);
+      document.getElementById('missing-icon').innerHTML = App.icon('bed', 22);
+
+      var id = App.qs('id');
+      var listing = id ? window.sampleListingsById[id] : null;
+      if (!listing) {
+        document.getElementById('missing').classList.remove('hide');
+        return;
+      }
+      document.getElementById('detail').classList.remove('hide');
+
+      var saved = App.isListingSaved(listing.id);
+      document.getElementById('photos').innerHTML =
+        '<div class="photo-strip">' +
+        '<div class="thumb thumb--' + listing.theme + '" style="min-height:158px">' + App.icon('bed', 34) +
+        '<span class="thumb__label">Sample photo</span></div>' +
+        '<div class="photo-strip__col">' +
+        '<div class="thumb thumb--2">' + App.icon('building', 20) + '<span class="thumb__label">Sample</span></div>' +
+        '<div class="thumb thumb--3">' + App.icon('food', 20) + '<span class="thumb__label">Sample</span></div>' +
+        '</div></div>';
+
+      document.getElementById('l-name').textContent = listing.name;
+      document.getElementById('l-location').textContent = listing.campusName + ' · ' + listing.city + ', ' + listing.state;
+      document.getElementById('l-price').innerHTML = App.money(listing.rent) + '<span> /month</span>';
+      document.getElementById('l-distance').textContent = listing.distanceKm.toFixed(1) + ' km from campus';
+      document.getElementById('l-tags').innerHTML = listing.tags.map(function (tag) {
+        return '<span class="tag">' + App.esc(tag) + '</span>';
+      }).join('');
+      document.getElementById('l-desc').textContent = listing.desc;
+
+      document.getElementById('l-details').innerHTML =
+        '<div class="kv"><span class="kv__key">Monthly rental</span><span class="kv__val">' + App.money(listing.rent) + '</span></div>' +
+        '<div class="kv"><span class="kv__key">Deposit</span><span class="kv__val" style="max-width:62%">' + App.esc(listing.deposit) + '</span></div>' +
+        '<div class="kv"><span class="kv__key">Room type</span><span class="kv__val">' + App.esc(listing.type) + '</span></div>' +
+        '<div class="kv"><span class="kv__key">Furnishing</span><span class="kv__val">' + (listing.furnished ? 'Furnished' : 'Unfurnished') + '</span></div>' +
+        '<div class="kv"><span class="kv__key">Address</span><span class="kv__val" style="max-width:62%">' + App.esc(listing.address) + '</span></div>' +
+        '<div class="kv"><span class="kv__key">Distance from campus</span><span class="kv__val">' + listing.distanceKm.toFixed(1) + ' km (sample)</span></div>' +
+        '<div class="kv"><span class="kv__key">Transport</span><span class="kv__val">' + (listing.transit ? 'Public transport nearby' : 'No public transport listed') + '</span></div>' +
+        '<div class="kv"><span class="kv__key">University</span><span class="kv__val" style="max-width:62%">' + App.esc(listing.uniName) + '</span></div>';
+
+      document.getElementById('l-landlord').innerHTML =
+        '<div class="row" style="gap:10px"><span class="icon-square">' + App.icon('user', 17) + '</span>' +
+        '<div class="grow"><div class="strong" style="font-size:13px">' + App.esc(listing.landlord.name) + '</div>' +
+        '<div class="xs muted" style="margin-top:2px">' + App.esc(listing.landlord.phone) + '</div></div></div>' +
+        '<div class="notice notice--warn mt-12"><span class="notice__icon">' + App.icon('alert', 15) + '</span>' +
+        '<span>' + App.esc(listing.landlord.note) + '</span></div>';
+
+      document.getElementById('map-link').setAttribute('href',
+        'https://www.openstreetmap.org/search?query=' + encodeURIComponent(listing.mapQuery));
+
+      // RENTAL_AND_SAVE
+      var rentalSteps = [
+        { t: 'Check room details', d: 'Confirm room type, furnishing, included utilities and the exact rental period.' },
+        { t: 'Contact landlord', d: 'Use a verified contact channel and avoid sharing sensitive documents too early.' },
+        { t: 'Arrange property viewing', d: 'View the property in person or through a live video call before committing.' },
+        { t: 'Confirm rental agreement', d: 'Read the tenancy agreement, including maintenance and termination clauses.' },
+        { t: 'Understand deposit and fees', d: 'Ask what the deposit covers and how it will be refunded.' },
+        { t: 'Complete payment through agreed channel', d: 'Pay only after verification, and always keep an official receipt.' }
+      ];
+      document.getElementById('rental-steps').innerHTML = rentalSteps.map(function (step, index) {
+        return '<div class="guide-step"><span class="guide-step__num">' + (index + 1) + '</span><div>' +
+          '<div class="guide-step__title">' + App.esc(step.t) + '</div>' +
+          '<div class="guide-step__desc">' + App.esc(step.d) + '</div></div></div>';
+      }).join('');
+
+      document.getElementById('safety-list').innerHTML = [
+        'Do not transfer money before verifying the property.',
+        'Read the rental agreement carefully.',
+        'Confirm the landlord\'s identity.',
+        'Check all additional charges (utilities, cleaning, agent fees).'
+      ].map(function (tip) {
+        return '<li><span class="notice__icon" style="margin-top:0">' + App.icon('alert', 13) + '</span><span>' +
+          App.esc(tip) + '</span></li>';
+      }).join('');
+
+      function refreshSave() {
+        saved = App.isListingSaved(listing.id);
+        document.getElementById('save-icon').innerHTML = App.icon('bookmark', 18);
+        document.getElementById('save-top').style.background = saved ? '#193D69' : '';
+        document.getElementById('save-top').style.color = saved ? '#fff' : '';
+        var btn = document.getElementById('save-btn');
+        btn.textContent = saved ? 'Listing Saved' : 'Save Listing';
+        btn.classList.toggle('btn--outline', saved);
+      }
+      function toggleSave() {
+        var isSaved = App.toggleListing(listing.id);
+        refreshSave();
+        App.toast(isSaved ? 'Listing saved' : 'Listing removed from saved', isSaved ? 'ok' : 'warn');
+      }
+      document.getElementById('save-btn').addEventListener('click', toggleSave);
+      document.getElementById('save-top').addEventListener('click', toggleSave);
+      refreshSave();
+
+      document.getElementById('contact-btn').addEventListener('click', function () {
+        App.confirm({
+          title: 'Demo listing',
+          message: 'This is a sample listing, so no landlord contact is available. In a real listing, contact details would appear only after verification.',
+          confirmText: 'Understood',
+          cancelText: 'Close'
+        });
+      });
+    })();
+  </script>
+
+</body>
+</html>

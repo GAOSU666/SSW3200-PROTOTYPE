@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#193D69">
+  <title>University Guide · Malaysia International Student Guide</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23193D69'/%3E%3Cpath d='M17 45V19h7l8 12 8-12h7v26h-7V31l-8 11-8-11v14z' fill='%23fff'/%3E%3C/svg%3E">
+</head>
+<body data-nav="search">
+  <div class="app">
+    <div id="empty-state" class="hide">
+      <header class="appbar appbar--solid">
+        <button class="icon-btn" type="button" data-back data-fallback="search.html" aria-label="Go back"><span class="js-back"></span></button>
+        <div class="grow"><div class="appbar__title">University Guide</div></div>
+      </header>
+      <main class="screen">
+        <div class="page-head">
+          <h1 class="page-head__title">No university selected</h1>
+          <p class="page-head__sub">Select your university and campus to load admission, registration, visa and service guidance.</p>
+        </div>
+        <div class="empty">
+          <div class="empty__icon js-cap"></div>
+          <div class="empty__title">Select your university</div>
+          <p class="empty__text">University guidance is specific to each institution and campus, so nothing is assumed until you choose one.</p>
+          <a class="btn mt-12" href="university-search.html">Search universities</a>
+        </div>
+      </main>
+    </div>
+
+    <div id="guide" class="hide">
+      <header class="guide-head">
+        <div class="appbar">
+          <button class="icon-btn" type="button" data-back data-fallback="search.html" aria-label="Go back"><span class="js-back"></span></button>
+          <span class="appbar__title">University Guide</span>
+          <a class="btn btn--xs" href="university-search.html" style="background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.24)">Change</a>
+        </div>
+        <div class="row row--top" style="gap:12px">
+          <span class="avatar avatar--lg" id="u-logo" style="width:56px;height:56px;font-size:15px;border-width:2px;background:#2F72AE"></span>
+          <div class="grow">
+            <h1 class="guide-head__title" id="u-name">—</h1>
+            <p class="guide-head__intro" id="u-campus">—</p>
+            <div class="guide-head__meta" id="u-meta"></div>
+          </div>
+        </div>
+      </header>
+
+      <main class="screen">
+        <div class="mt-12" id="u-actions"></div>
+
+        <section class="section">
+          <div class="section__head"><h2 class="section__title">University Information</h2></div>
+          <div class="card" id="u-info"></div>
+        </section>
+
+        <section class="section" id="admission-section">
+          <div class="section__head"><h2 class="section__title">Admission &amp; Enrolment</h2><span class="xs muted">8 steps</span></div>
+          <div id="u-admission"></div>
+        </section>
+
+        <section class="section">
+          <div class="section__head"><h2 class="section__title">Registration Guide</h2></div>
+          <div id="u-registration"></div>
+        </section>
+
+        <section class="section">
+          <div class="section__head"><h2 class="section__title" id="u-visa-title">Visa Guide</h2></div>
+          <div id="u-visa"></div>
+        </section>
+
+        <section class="section">
+          <div class="section__head">
+            <h2 class="section__title">University Services</h2>
+            <a class="section__link" href="university-services.html">All <span class="js-chev"></span></a>
+          </div>
+          <div class="tile-row" id="u-services"></div>
+        </section>
+
+        <section class="section">
+          <div class="section__head"><h2 class="section__title">Around Your Campus</h2></div>
+          <div class="card">
+            <div class="list">
+              <a class="list__item" href="accommodation.html">
+                <span class="menu-icon js-bed"></span>
+                <span class="grow"><span class="list__title" style="display:block">Nearby Accommodation</span>
+                <span class="list__meta">Sample listings near this campus</span></span>
+                <span class="list__chevron js-chev"></span>
+              </a>
+              <a class="list__item" href="businesses.html">
+                <span class="menu-icon js-store"></span>
+                <span class="grow"><span class="list__title" style="display:block">Nearby Businesses</span>
+                <span class="list__meta">Food, clinics, supermarkets and more</span></span>
+                <span class="list__chevron js-chev"></span>
+              </a>
+              <a class="list__item" href="campus-navigation.html">
+                <span class="menu-icon js-map"></span>
+                <span class="grow"><span class="list__title" style="display:block">Campus Navigation</span>
+                <span class="list__meta">Buildings, offices and facilities</span></span>
+                <span class="list__chevron js-chev"></span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <p class="xs muted center mt-20" style="line-height:1.6">
+          University procedures and policies change. Always verify with the official university website.
+        </p>
+      </main>
+    </div>
+  </div>
+
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/data-core.js"></script>
+  <script src="assets/js/data-universities.js"></script>
+  <script src="assets/js/data-places.js"></script>
+  <script src="assets/js/data-guides.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      if (!App.requireAuth()) return;
+      document.querySelectorAll('.js-back').forEach(function (el) { el.innerHTML = App.icon('arrowLeft', 20); });
+      document.querySelectorAll('.js-chev').forEach(function (el) { el.innerHTML = App.icon('chevronRight', 16); });
+      document.querySelectorAll('.js-cap').forEach(function (el) { el.innerHTML = App.icon('cap', 22); });
+      document.querySelectorAll('.js-bed').forEach(function (el) { el.innerHTML = App.icon('bed', 17); });
+      document.querySelectorAll('.js-store').forEach(function (el) { el.innerHTML = App.icon('store', 17); });
+      document.querySelectorAll('.js-map').forEach(function (el) { el.innerHTML = App.icon('map', 17); });
+
+      var uni = App.university();
+      var campus = App.campus();
+      if (!uni) {
+        document.getElementById('empty-state').classList.remove('hide');
+        return;
+      }
+      document.getElementById('guide').classList.remove('hide');
+      App.markVisited('universityGuide', uni.id);
+      if (App.isExistingMode()) {
+        document.getElementById('admission-section').classList.add('hide');
+      }
+
+      document.getElementById('u-logo').textContent = uni.initials;
+      document.getElementById('u-name').textContent = uni.name;
+      document.getElementById('u-campus').textContent = (campus ? campus.name : 'Campus not selected') +
+        (campus ? ' · ' + campus.city + ', ' + campus.state : '');
+      document.getElementById('u-meta').innerHTML =
+        '<span class="badge badge--solid">' + App.esc(uni.type) + '</span>' +
+        '<span class="badge badge--solid">' + App.esc(uni.short) + '</span>' +
+        '<span class="badge badge--solid">' + App.esc(App.state.mode === 'existing' ? 'Existing Student Mode' : 'New Student Mode') + '</span>';
+
+      document.getElementById('u-actions').innerHTML =
+        '<div class="row wrap" style="gap:8px">' +
+        '<a class="btn btn--sm" href="' + App.esc(uni.website) + '" target="_blank" rel="noopener noreferrer">Official website ' + App.icon('external', 14) + '</a>' +
+        '<a class="btn btn--sm btn--outline" href="accommodation.html">Accommodation</a>' +
+        '<a class="btn btn--sm btn--outline" href="campus-navigation.html">Campus map</a>' +
+        '</div>';
+
+      document.getElementById('u-info').innerHTML =
+        '<p style="font-size:12.5px;line-height:1.6;color:#3F5167">' + App.esc(uni.intro) + '</p>' +
+        '<div class="kv"><span class="kv__key">Campus</span><span class="kv__val">' + App.esc(campus ? campus.name : '—') + '</span></div>' +
+        '<div class="kv"><span class="kv__key">Campus address</span><span class="kv__val" style="max-width:62%">' + App.esc(campus ? campus.address : '—') + '</span></div>' +
+        '<div class="kv"><span class="kv__key">International office</span><span class="kv__val" style="max-width:62%">' + App.esc(uni.officeNote) + '</span></div>' +
+        '<a class="link-row mt-12" href="' + App.esc(uni.website) + '" target="_blank" rel="noopener noreferrer">' +
+        '<span class="icon-square">' + App.icon('globe', 16) + '</span>' +
+        '<span class="grow"><span>Official website &amp; contact details</span>' +
+        '<span class="link-row__url">' + App.esc(uni.website) + '</span></span>' + App.icon('external', 15) + '</a>' +
+        '<div class="notice mt-12"><span class="notice__icon">' + App.icon('alert', 15) + '</span>' +
+        '<span>Contact numbers, emails and counter hours must be confirmed on the official website — this prototype does not invent contact details.</span></div>';
+
+      function guideSummary(guideId, badge) {
+        var guide = App.guide(guideId);
+        if (!guide) return '';
+        return '<div class="card">' +
+          '<div class="row between"><span class="strong" style="font-size:13.5px">' + App.esc(guide.title) + '</span>' +
+          '<span class="badge badge--secondary">' + App.esc(badge) + '</span></div>' +
+          '<p class="small muted mt-4" style="line-height:1.55">' + App.esc(App.interpolate(guide.intro)) + '</p>' +
+          '<div class="row between mt-12"><span class="xs muted">Required documents</span>' +
+          '<span class="xs muted">' + guide.docs.length + ' items · ' + guide.steps.length + ' steps</span></div>' +
+          '<ul class="doc-list mt-8">' + guide.docs.slice(0, 3).map(function (doc) {
+            return '<li><span class="doc-list__tick">' + App.icon('check', 14) + '</span><span>' + App.esc(doc) + '</span></li>';
+          }).join('') + '</ul>' +
+          '<a class="btn btn--outline btn--block mt-12" href="' + App.guideHref(guide.id) + '">Open full guide</a>' +
+          '</div>';
+      }
+
+      document.getElementById('u-admission').innerHTML = guideSummary('admission_guide', 'Admission');
+      document.getElementById('u-registration').innerHTML = guideSummary('registration_guide', campus ? campus.name : 'Registration');
+
+      var isExisting = App.state.mode === 'existing';
+      var visaId = isExisting ? 'visa_renewal' : 'visa_application';
+      document.getElementById('u-visa-title').textContent = isExisting ? 'Visa Renewal Guide' : 'Visa Application Guide';
+      document.getElementById('u-visa').innerHTML =
+        guideSummary(visaId, isExisting ? 'Existing student' : 'New student') +
+        '<div class="notice mt-12"><span class="notice__icon">' + App.icon('shield', 15) + '</span>' +
+        '<span>Student pass rules are set by EMGS and the Immigration Department. Verify requirements and fees before acting.</span></div>';
+
+      // SERVICES_AND_MORE
+      var services = [
+        { label: 'Course Registration', icon: 'book', guide: 'course_registration' },
+        { label: 'Course Add / Drop', icon: 'edit', guide: 'course_add_drop' },
+        { label: 'Examination', icon: 'ticket', guide: 'exam_information' },
+        { label: 'Resit Application', icon: 'refresh', guide: 'resit_application' },
+        { label: 'Fee Payment', icon: 'wallet', guide: 'fee_payment' },
+        { label: 'Student ID', icon: 'user', guide: 'student_id' },
+        { label: 'Medical Screening', icon: 'medical', guide: 'medical_screening' },
+        { label: 'Accommodation Application', icon: 'bed', guide: 'accommodation_application' }
+      ];
+      document.getElementById('u-services').innerHTML = services.map(function (service) {
+        return '<a class="info-tile" href="' + App.guideHref(service.guide) + '">' +
+          '<span class="info-tile__top"><span class="info-tile__icon">' + App.icon(service.icon, 18) + '</span>' +
+          App.icon('chevronRight', 15) + '</span>' +
+          '<span class="info-tile__title">' + App.esc(service.label) + '</span>' +
+          '<span class="info-tile__meta">Step-by-step guide</span></a>';
+      }).join('') +
+      '<p class="xs muted mt-12" style="grid-column:1/-1;line-height:1.55">Service availability and procedures differ by university. Each guide links to the official ' +
+      App.esc(uni.short) + ' website where possible.</p>';
+    })();
+  </script>
+
+</body>
+</html>

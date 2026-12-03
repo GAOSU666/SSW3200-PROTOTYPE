@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#193D69">
+  <title>University Search · Malaysia International Student Guide</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23193D69'/%3E%3Cpath d='M17 45V19h7l8 12 8-12h7v26h-7V31l-8 11-8-11v14z' fill='%23fff'/%3E%3C/svg%3E">
+</head>
+<body data-nav="search">
+  <div class="app">
+    <header class="appbar appbar--solid">
+      <button class="icon-btn" type="button" data-back data-fallback="search.html" aria-label="Go back"><span id="back-icon"></span></button>
+      <div class="grow">
+        <div class="appbar__title">University Search</div>
+        <div class="appbar__sub">University &amp; campus selection</div>
+      </div>
+      <span class="badge badge--secondary" id="count-badge">6 universities</span>
+    </header>
+
+    <main class="screen">
+      <div class="page-head">
+        <h1 class="page-head__title">Find Your University</h1>
+        <p class="page-head__sub">Search by university name, campus name, or city/area. Selecting a university updates your guide, accommodation, nearby services and campus map.</p>
+      </div>
+
+      <div class="search-bar">
+        <span class="search-bar__icon" id="search-icon"></span>
+        <input class="input" id="university-q" type="search" placeholder="Search university or campus..." aria-label="Search universities">
+        <button class="search-bar__clear" type="button" aria-label="Clear search"><span id="clear-icon"></span></button>
+      </div>
+
+      <div class="chip-row mt-12" id="city-chips">
+        <button type="button" class="chip chip--soft is-active" data-city="">All</button>
+        <button type="button" class="chip" data-city="Kuala Lumpur">Kuala Lumpur</button>
+        <button type="button" class="chip" data-city="Subang Jaya">Subang Jaya</button>
+        <button type="button" class="chip" data-city="Serdang">Serdang</button>
+        <button type="button" class="chip" data-city="Bangi">Bangi</button>
+        <button type="button" class="chip" data-city="Bintulu">Bintulu</button>
+      </div>
+
+      <div id="current-university" class="mt-12"></div>
+      <div class="mt-12" id="university-results"></div>
+
+      <div class="notice mt-16">
+        <span class="notice__icon" id="note-icon"></span>
+        <span>If a university has more than one campus, choose the campus you study at. Campus selection affects accommodation, nearby services and the campus map.</span>
+      </div>
+    </main>
+  </div>
+
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/data-core.js"></script>
+  <script src="assets/js/data-universities.js"></script>
+  <script src="assets/js/data-places.js"></script>
+  <script src="assets/js/data-guides.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/search-ui.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      if (!App.requireAuth()) return;
+      document.getElementById('back-icon').innerHTML = App.icon('arrowLeft', 20);
+      document.getElementById('search-icon').innerHTML = App.icon('search', 18);
+      document.getElementById('clear-icon').innerHTML = App.icon('x', 15);
+      document.getElementById('note-icon').innerHTML = App.icon('info', 15);
+      document.getElementById('count-badge').textContent = window.UNIVERSITIES.length + ' universities';
+
+      var input = document.getElementById('university-q');
+      var results = document.getElementById('university-results');
+      var chips = document.querySelectorAll('#city-chips [data-city]');
+
+      function renderCurrent() {
+        var uni = App.university();
+        var campus = App.campus();
+        var box = document.getElementById('current-university');
+        if (!uni) { box.innerHTML = ''; return; }
+        box.innerHTML = '<div class="notice notice--ok"><span class="notice__icon">' + App.icon('checkCircle', 16) + '</span>' +
+          '<span class="grow">Current selection: <strong>' + App.esc(uni.name) + '</strong>' +
+          (campus ? ' · ' + App.esc(campus.name) : '') + '<br>' +
+          '<a class="section__link" href="university-guide.html">Open university guide</a></span></div>';
+      }
+
+      function pick(uni) {
+        App.chooseUniversity(uni).then(function (campusId) {
+          if (!campusId) return;
+          App.toast(uni.short + ' selected', 'ok');
+          window.location.href = 'university-guide.html';
+        });
+      }
+
+      SearchUI.bindSearchInput(input, function (value) {
+        SearchUI.renderUniversities(results, value, pick);
+      });
+      renderCurrent();
+
+      chips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          chips.forEach(function (c) { c.classList.remove('is-active'); });
+          chip.classList.add('is-active');
+          input.value = chip.getAttribute('data-city');
+          input.closest('.search-bar').classList.toggle('has-value', input.value.length > 0);
+          SearchUI.renderUniversities(results, input.value, pick);
+          document.getElementById('count-badge').textContent = App.searchUniversities(input.value).length + ' results';
+        });
+      });
+
+      input.addEventListener('input', function () {
+        document.getElementById('count-badge').textContent = App.searchUniversities(input.value).length + ' results';
+      });
+    })();
+  </script>
+</body>
+</html>

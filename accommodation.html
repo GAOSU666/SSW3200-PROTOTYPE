@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#193D69">
+  <title>Nearby Accommodation · Malaysia International Student Guide</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23193D69'/%3E%3Cpath d='M17 45V19h7l8 12 8-12h7v26h-7V31l-8 11-8-11v14z' fill='%23fff'/%3E%3C/svg%3E">
+</head>
+<body data-nav="explore">
+  <div class="app">
+    <header class="appbar appbar--solid">
+      <button class="icon-btn" type="button" data-back data-fallback="explore.html" aria-label="Go back"><span id="back-icon"></span></button>
+      <div class="grow">
+        <div class="appbar__title">Accommodation</div>
+        <div class="appbar__sub">Near your campus</div>
+      </div>
+      <a class="icon-btn" href="profile.html" aria-label="Saved listings"><span id="profile-icon"></span></a>
+    </header>
+
+    <main class="screen" id="page-main">
+      <div id="no-university" class="hide">
+        <div class="page-head">
+          <h1 class="page-head__title">Accommodation Near Your University</h1>
+          <p class="page-head__sub">Select a university and campus to see nearby housing options.</p>
+        </div>
+        <div class="empty">
+          <div class="empty__icon" id="no-uni-icon"></div>
+          <div class="empty__title">Select your university</div>
+          <p class="empty__text">Accommodation results depend on your university and campus. Nothing is shown until you choose one.</p>
+          <a class="btn mt-12" href="university-search.html">Search universities</a>
+        </div>
+      </div>
+
+      <div id="content" class="hide">
+        <div class="page-head">
+          <h1 class="page-head__title">Accommodation Near Your University</h1>
+          <p class="page-head__sub" id="context-line">Showing accommodation near —</p>
+        </div>
+
+        <div class="notice notice--warn">
+          <span class="notice__icon" id="demo-icon"></span>
+          <span><strong>All listings are sample data.</strong> They are not real vacancies, prices or landlord contacts. Never use them to arrange a viewing or payment.</span>
+        </div>
+
+        <section class="card mt-16">
+          <div class="row between" style="margin-bottom:10px">
+            <span class="strong" style="font-size:13px">Filters</span>
+            <button type="button" class="btn btn--xs btn--ghost" id="reset-btn">Reset</button>
+          </div>
+          <div class="stack stack--10">
+            <div class="field">
+              <label class="label" for="campus-select">University campus</label>
+              <select class="select" id="campus-select"></select>
+            </div>
+            <div class="row" style="gap:8px;align-items:flex-end">
+              <div class="field grow">
+                <label class="label" for="min-rent">Minimum rent (RM)</label>
+                <input class="input" id="min-rent" type="number" min="0" step="50" inputmode="numeric" placeholder="e.g. 300">
+              </div>
+              <div class="field grow">
+                <label class="label" for="max-rent">Maximum rent (RM)</label>
+                <input class="input" id="max-rent" type="number" min="0" step="50" inputmode="numeric" placeholder="e.g. 1200">
+              </div>
+            </div>
+            <div class="row" style="gap:8px">
+              <div class="field grow">
+                <label class="label" for="room-type">Room type</label>
+                <select class="select" id="room-type">
+                  <option value="">Any room type</option>
+                  <option>Single Room</option>
+                  <option>Master Room</option>
+                  <option>Shared Room</option>
+                  <option>Studio</option>
+                  <option>Apartment</option>
+                </select>
+              </div>
+              <div class="field grow">
+                <label class="label" for="furnishing">Furnishing</label>
+                <select class="select" id="furnishing">
+                  <option value="">Furnished or not</option>
+                  <option value="furnished">Furnished</option>
+                  <option value="unfurnished">Unfurnished</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label class="label" for="distance">Distance from campus</label>
+              <select class="select" id="distance">
+                <option value="">Any distance</option>
+                <option value="1">Within 1 km</option>
+                <option value="2">Within 2 km</option>
+                <option value="3">Within 3 km</option>
+                <option value="5">Within 5 km</option>
+              </select>
+            </div>
+            <label class="checkbox">
+              <input type="checkbox" id="transit">
+              <span>Public transport available nearby</span>
+            </label>
+          </div>
+        </section>
+
+        <div class="section__head mt-16" style="margin-bottom:8px">
+          <h2 class="section__title" style="font-size:14px">Sample listings</h2>
+          <span class="xs muted" id="result-count">0 results</span>
+        </div>
+        <div class="stack stack--12" id="results"></div>
+
+        <div class="notice mt-16">
+          <span class="notice__icon" id="safety-icon"></span>
+          <span>Before paying any deposit: view the property, verify the landlord, read the agreement and confirm all extra charges.</span>
+        </div>
+        <a class="btn btn--outline btn--block mt-12" href="guide.html?id=accommodation_application">Rental &amp; accommodation guide</a>
+      </div>
+    </main>
+  </div>
+
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/data-core.js"></script>
+  <script src="assets/js/data-universities.js"></script>
+  <script src="assets/js/data-places.js"></script>
+  <script src="assets/js/data-guides.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      if (!App.requireAuth()) return;
+      document.getElementById('back-icon').innerHTML = App.icon('arrowLeft', 20);
+      document.getElementById('profile-icon').innerHTML = App.icon('bookmark', 19);
+      document.getElementById('no-uni-icon').innerHTML = App.icon('bed', 22);
+      document.getElementById('demo-icon').innerHTML = App.icon('alert', 16);
+      document.getElementById('safety-icon').innerHTML = App.icon('shield', 15);
+
+      var uni = App.university();
+      if (!uni) {
+        document.getElementById('no-university').classList.remove('hide');
+        return;
+      }
+      document.getElementById('content').classList.remove('hide');
+      App.markVisited('accommodationCampus', App.state.campusId);
+
+      var campusSelect = document.getElementById('campus-select');
+      var minRent = document.getElementById('min-rent');
+      var maxRent = document.getElementById('max-rent');
+      var roomType = document.getElementById('room-type');
+      var furnishing = document.getElementById('furnishing');
+      var distance = document.getElementById('distance');
+      var transit = document.getElementById('transit');
+      var results = document.getElementById('results');
+      var countEl = document.getElementById('result-count');
+
+      campusSelect.innerHTML = uni.campuses.map(function (c) {
+        return '<option value="' + c.id + '"' + (c.id === App.state.campusId ? ' selected' : '') + '>' +
+          App.esc(c.name + ' · ' + c.city) + '</option>';
+      }).join('');
+
+      function updateContext() {
+        var campus = App.campus();
+        document.getElementById('context-line').innerHTML = 'Showing accommodation near <strong>' +
+          App.esc(uni.name) + '</strong>' + (campus ? ' · ' + App.esc(campus.name) : '');
+      }
+      updateContext();
+
+      function render() {
+        var min = minRent.value === '' ? 0 : Number(minRent.value);
+        var max = maxRent.value === '' ? Infinity : Number(maxRent.value);
+        var type = roomType.value;
+        var furn = furnishing.value;
+        var maxDistance = distance.value === '' ? Infinity : Number(distance.value);
+
+        var list = window.ACCOMMODATIONS.filter(function (item) {
+          return item.campusId === App.state.campusId;
+        }).filter(function (item) {
+          if (item.rent < min) return false;
+          if (item.rent > max) return false;
+          if (type && item.type !== type) return false;
+          if (furn === 'furnished' && !item.furnished) return false;
+          if (furn === 'unfurnished' && item.furnished) return false;
+          if (item.distanceKm > maxDistance) return false;
+          if (transit.checked && !item.transit) return false;
+          return true;
+        }).sort(function (a, b) { return a.distanceKm - b.distanceKm; });
+
+        countEl.textContent = list.length + ' result' + (list.length === 1 ? '' : 's');
+
+        if (!list.length) {
+          results.innerHTML = '<div class="empty"><div class="empty__icon">' + App.icon('filter', 22) + '</div>' +
+            '<div class="empty__title">No sample listings match</div>' +
+            '<p class="empty__text">Try widening your rent range or clearing a filter.</p>' +
+            '<button type="button" class="btn btn--sm btn--outline mt-12" id="empty-reset">Reset filters</button></div>';
+          var emptyReset = document.getElementById('empty-reset');
+          if (emptyReset) emptyReset.addEventListener('click', resetFilters);
+          return;
+        }
+
+        // CARDS_AND_BINDINGS
+        results.innerHTML = list.map(function (item) {
+          var saved = App.isListingSaved(item.id);
+          return '<article class="listing">' +
+            '<div class="thumb thumb--' + item.theme + '">' + App.icon('bed', 26) +
+            '<span class="thumb__label">Sample image</span></div>' +
+            '<div class="listing__body">' +
+            '<div class="row between" style="align-items:flex-start;gap:8px">' +
+            '<div class="grow"><div class="listing__title">' + App.esc(item.name) + '</div>' +
+            '<div class="listing__meta">' + App.esc(item.city) + ' · ' + App.esc(item.type) + '</div></div>' +
+            '<span class="demo-badge">Sample</span></div>' +
+            '<div class="row between mt-8"><div class="listing__price">' + App.money(item.rent) +
+            '<span> /month</span></div><span class="badge badge--outline">' + item.distanceKm.toFixed(1) + ' km</span></div>' +
+            '<div class="listing__tags">' + item.tags.map(function (tag) {
+              return '<span class="tag">' + App.esc(tag) + '</span>';
+            }).join('') + '</div>' +
+            '<div class="listing__actions">' +
+            '<a class="btn btn--sm grow" href="accommodation-detail.html?id=' + encodeURIComponent(item.id) + '">View Details</a>' +
+            '<button type="button" class="icon-save' + (saved ? ' is-saved' : '') + '" data-save="' + item.id +
+            '" aria-label="Save listing" aria-pressed="' + saved + '">' + App.icon('bookmark', 16) + '</button>' +
+            '</div></div></article>';
+        }).join('');
+
+        results.querySelectorAll('[data-save]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var isSaved = App.toggleListing(btn.getAttribute('data-save'));
+            btn.classList.toggle('is-saved', isSaved);
+            btn.setAttribute('aria-pressed', String(isSaved));
+            App.toast(isSaved ? 'Listing saved' : 'Listing removed from saved', isSaved ? 'ok' : 'warn');
+          });
+        });
+      }
+
+      function resetFilters() {
+        minRent.value = '';
+        maxRent.value = '';
+        roomType.value = '';
+        furnishing.value = '';
+        distance.value = '';
+        transit.checked = false;
+        render();
+      }
+
+      [minRent, maxRent, roomType, furnishing, distance].forEach(function (el) {
+        el.addEventListener('input', render);
+        el.addEventListener('change', render);
+      });
+      transit.addEventListener('change', render);
+      document.getElementById('reset-btn').addEventListener('click', resetFilters);
+      campusSelect.addEventListener('change', function () {
+        App.state.campusId = campusSelect.value;
+        App.save();
+        updateContext();
+        render();
+        var campus = App.campus();
+        App.toast('Campus updated to ' + (campus ? campus.name : 'selected campus'), 'ok');
+      });
+
+      render();
+    })();
+  </script>
+
+</body>
+</html>

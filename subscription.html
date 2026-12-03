@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#193D69">
+  <title>Subscription · Malaysia International Student Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23193D69'/%3E%3Cpath d='M17 45V19h7l8 12 8-12h7v26h-7V31l-8 11-8-11v14z' fill='%23fff'/%3E%3C/svg%3E">
+</head>
+<body data-nav="none">
+  <div class="app">
+    <header class="appbar appbar--solid">
+      <button class="icon-btn" type="button" data-back data-fallback="mode-selection.html" aria-label="Go back">
+        <span id="back-icon"></span>
+      </button>
+      <div class="grow">
+        <div class="appbar__title">Subscription</div>
+        <div class="appbar__sub">Step 2 of 3 · Plan &amp; price</div>
+      </div>
+      <button class="icon-btn" type="button" id="profile-link" aria-label="Open profile" title="Profile">
+        <span id="profile-icon"></span>
+      </button>
+    </header>
+
+    <main class="screen">
+      <div class="page-head">
+        <h1 class="page-head__title">Your student plan</h1>
+        <p class="page-head__sub">One monthly subscription unlocks the guidance for your stage of study.</p>
+      </div>
+
+      <div id="change-notice"></div>
+      <div class="plan-grid" id="plan-list" role="radiogroup" aria-label="Subscription plan"></div>
+
+      <section class="card mt-16">
+        <div class="row between">
+          <h2 style="font-size:15px">Plan comparison</h2>
+          <span class="demo-badge">Demo pricing</span>
+        </div>
+        <div style="overflow-x:auto;margin-top:10px">
+          <table class="compare" id="compare-table">
+            <thead>
+              <tr><th scope="col">Feature</th><th scope="col" data-col="new">New Student</th><th scope="col" data-col="existing">Existing</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="xs muted mt-8">Prices shown in Malaysian Ringgit (RM). Payment in this prototype is simulated.</p>
+      </section>
+
+      <div class="notice notice--warn mt-16">
+        <span class="notice__icon" id="notice-icon"></span>
+        <span>Demo only: no real subscription or payment is created. Your selection is stored in this browser.</span>
+      </div>
+
+      <div class="action-foot">
+        <div class="price-summary">
+          <div>
+            <div class="xs muted">Selected plan</div>
+            <div class="strong" id="summary-plan">—</div>
+          </div>
+          <div class="price-summary__amount" id="summary-price">RM0</div>
+        </div>
+        <label class="checkbox mt-12">
+          <input type="checkbox" id="terms">
+          <span>I agree to the Terms &amp; Conditions and understand this is a demo subscription.</span>
+        </label>
+        <p class="field__error" id="terms-error" style="display:none">Please accept the terms to continue.</p>
+        <button class="btn btn--block mt-12" id="continue-btn" type="button">Continue to Payment</button>
+        <p class="action-foot__hint">
+          <button type="button" class="btn btn--xs btn--ghost" id="terms-link">Read Terms &amp; Conditions</button>
+        </p>
+      </div>
+    </main>
+  </div>
+
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/data-core.js"></script>
+  <script src="assets/js/data-universities.js"></script>
+  <script src="assets/js/data-places.js"></script>
+  <script src="assets/js/data-guides.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      if (!App.requireAuth()) return;
+      document.getElementById('back-icon').innerHTML = App.icon('arrowLeft', 20);
+      document.getElementById('profile-icon').innerHTML = App.icon('user', 19);
+      document.getElementById('notice-icon').innerHTML = App.icon('alert', 16);
+      document.getElementById('profile-link').addEventListener('click', function () {
+        window.location.href = 'profile.html';
+      });
+
+      var selected = App.state.pendingMode || App.qs('mode') || App.state.mode || 'new';
+      var list = document.getElementById('plan-list');
+      var summaryPlan = document.getElementById('summary-plan');
+      var summaryPrice = document.getElementById('summary-price');
+      var terms = document.getElementById('terms');
+      var termsError = document.getElementById('terms-error');
+      var changeNotice = document.getElementById('change-notice');
+
+      function currentSub() { return App.activeSub(); }
+
+      function renderNotice() {
+        var sub = currentSub();
+        if (sub && sub.mode !== selected) {
+          changeNotice.innerHTML = '<div class="notice notice--warn"><span class="notice__icon">' + App.icon('refresh', 16) +
+            '</span><span>You are currently on <strong>' + App.esc(App.plan(sub.mode).name) + ' (' + App.money(sub.price) +
+            '/month)</strong>. Continuing will change your plan to <strong>' + App.esc(App.plan(selected).name) + ' (' +
+            App.money(App.plan(selected).price) + '/month)</strong> after payment.</span></div>';
+        } else {
+          changeNotice.innerHTML = '';
+        }
+      }
+
+      function renderPlans() {
+        list.innerHTML = ['new', 'existing'].map(function (key) {
+          var plan = window.PLANS[key];
+          var isSelected = key === selected;
+          return '<button type="button" class="plan-card' + (isSelected ? ' is-selected' : '') + '" data-mode="' + key +
+            '" role="radio" aria-checked="' + isSelected + '">' +
+            (key === 'new' ? '<span class="plan-card__ribbon">RM50 · New arrival</span>' : '') +
+            '<span class="plan-card__head"><span><span class="plan-card__name">' + App.esc(plan.name) + '</span><br>' +
+            '<span class="plan-card__tag">' + App.esc(plan.tagline) + '</span></span>' +
+            '<span class="plan-card__radio" aria-hidden="true"></span></span>' +
+            '<span class="plan-card__price"><span class="plan-card__amount">' + App.money(plan.price) + '</span>' +
+            '<span class="plan-card__per">per month</span></span>' +
+            '<ul class="plan-card__features">' + plan.features.map(function (feature) {
+              return '<li><span class="plan-card__check">' + App.icon('check', 14) + '</span><span>' + App.esc(feature) + '</span></li>';
+            }).join('') + '</ul></button>';
+        }).join('');
+
+        list.querySelectorAll('[data-mode]').forEach(function (card) {
+          card.addEventListener('click', function () {
+            selected = card.getAttribute('data-mode');
+            renderAll();
+          });
+        });
+      }
+
+      function renderCompare() {
+        var body = document.querySelector('#compare-table tbody');
+        body.innerHTML = window.PLAN_MATRIX.map(function (row) {
+          function cell(value, key) {
+            var active = key === selected ? ' compare__col--active' : '';
+            var content = value === true ? '<span class="yes">✓</span>' : value === false ? '<span class="no">—</span>' : App.esc(value);
+            return '<td class="' + active.trim() + '">' + content + '</td>';
+          }
+          return '<tr><td>' + App.esc(row.feature) + '</td>' + cell(row.new, 'new') + cell(row.existing, 'existing') + '</tr>';
+        }).join('');
+        document.querySelectorAll('#compare-table thead th[data-col]').forEach(function (th) {
+          th.classList.toggle('compare__col--active', th.getAttribute('data-col') === selected);
+        });
+      }
+
+      function renderSummary() {
+        var plan = App.plan(selected);
+        summaryPlan.textContent = plan.name;
+        summaryPrice.textContent = App.money(plan.price);
+        summaryPrice.classList.toggle('muted', !plan);
+        document.getElementById('continue-btn').textContent = 'Continue to Payment · ' + App.money(plan.price);
+      }
+
+      function renderAll() {
+        renderPlans();
+        renderCompare();
+        renderSummary();
+        renderNotice();
+      }
+
+      document.getElementById('terms-link').addEventListener('click', function () {
+        App.confirm({
+          title: 'Terms & Conditions (demo)',
+          message: 'This prototype provides general guidance only. Airport, immigration, visa and university requirements must be verified with official sources. Payment is simulated and no charge is made. All accommodation and business listings are sample data.',
+          confirmText: 'Understood',
+          cancelText: 'Close'
+        });
+      });
+
+      terms.addEventListener('change', function () {
+        if (terms.checked) termsError.style.display = 'none';
+      });
+
+      document.getElementById('continue-btn').addEventListener('click', function () {
+        if (!terms.checked) {
+          termsError.style.display = 'block';
+          termsError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          return;
+        }
+        App.setPendingMode(selected);
+        window.location.href = 'payment.html?mode=' + encodeURIComponent(selected);
+      });
+
+      renderAll();
+    })();
+  </script>
+
+</body>
+</html>

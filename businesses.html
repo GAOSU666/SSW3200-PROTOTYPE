@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#193D69">
+  <title>Nearby Businesses · Malaysia International Student Guide</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23193D69'/%3E%3Cpath d='M17 45V19h7l8 12 8-12h7v26h-7V31l-8 11-8-11v14z' fill='%23fff'/%3E%3C/svg%3E">
+</head>
+<body data-nav="explore">
+  <div class="app">
+    <header class="appbar appbar--solid">
+      <button class="icon-btn" type="button" data-back data-fallback="explore.html" aria-label="Go back"><span id="back-icon"></span></button>
+      <div class="grow">
+        <div class="appbar__title">Nearby Businesses</div>
+        <div class="appbar__sub">Daily services around campus</div>
+      </div>
+      <a class="icon-btn" href="support.html" aria-label="Contact support"><span id="support-icon"></span></a>
+    </header>
+
+    <main class="screen">
+      <div id="no-university" class="hide">
+        <div class="page-head">
+          <h1 class="page-head__title">Explore Nearby Services</h1>
+          <p class="page-head__sub">Select your university to see nearby businesses.</p>
+        </div>
+        <div class="empty">
+          <div class="empty__icon" id="no-uni-icon"></div>
+          <div class="empty__title">Select your university</div>
+          <p class="empty__text">Nearby services depend on your university campus, so nothing is shown until you choose one.</p>
+          <a class="btn mt-12" href="university-search.html">Search universities</a>
+        </div>
+      </div>
+
+      <div id="content" class="hide">
+        <div class="page-head">
+          <h1 class="page-head__title">Explore Nearby Services</h1>
+          <p class="page-head__sub" id="context-line">—</p>
+        </div>
+
+        <div class="notice notice--warn">
+          <span class="notice__icon" id="demo-icon"></span>
+          <span><strong>Sample data.</strong> Businesses, addresses, distances and opening hours are illustrative, not verified local information.</span>
+        </div>
+
+        <div class="search-bar mt-16">
+          <span class="search-bar__icon" id="search-icon"></span>
+          <input class="input" id="biz-q" type="search" placeholder="Search nearby services..." aria-label="Search nearby services">
+          <button class="search-bar__clear" type="button" aria-label="Clear search"><span id="clear-icon"></span></button>
+        </div>
+
+        <div class="chip-row mt-12" id="category-chips"></div>
+
+        <div class="row between mt-12">
+          <div class="field grow" style="max-width:190px">
+            <label class="label" for="distance">Distance filter</label>
+            <select class="select" id="distance">
+              <option value="">Any distance</option>
+              <option value="1">Within 1 km</option>
+              <option value="2">Within 2 km</option>
+              <option value="3">Within 3 km</option>
+              <option value="5">Within 5 km</option>
+            </select>
+          </div>
+          <span class="xs muted" id="result-count">0 results</span>
+        </div>
+
+        <div class="stack stack--10 mt-12" id="results"></div>
+
+        <div class="notice mt-16">
+          <span class="notice__icon" id="info-icon"></span>
+          <span>Need something you cannot find? Submit a support question and we will point you to the right office.</span>
+        </div>
+        <a class="btn btn--outline btn--block mt-12" href="support.html">Contact Support</a>
+      </div>
+    </main>
+  </div>
+
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/data-core.js"></script>
+  <script src="assets/js/data-universities.js"></script>
+  <script src="assets/js/data-places.js"></script>
+  <script src="assets/js/data-guides.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      if (!App.requireAuth()) return;
+      document.getElementById('back-icon').innerHTML = App.icon('arrowLeft', 20);
+      document.getElementById('support-icon').innerHTML = App.icon('headset', 19);
+      document.getElementById('no-uni-icon').innerHTML = App.icon('store', 22);
+      document.getElementById('demo-icon').innerHTML = App.icon('alert', 16);
+      document.getElementById('search-icon').innerHTML = App.icon('search', 18);
+      document.getElementById('clear-icon').innerHTML = App.icon('x', 15);
+      document.getElementById('info-icon').innerHTML = App.icon('info', 15);
+
+      var uni = App.university();
+      if (!uni) {
+        document.getElementById('no-university').classList.remove('hide');
+        return;
+      }
+      document.getElementById('content').classList.remove('hide');
+
+      var campus = App.campus();
+      var all = window.BUSINESSES.filter(function (b) { return b.campusId === App.state.campusId; });
+      var activeCat = App.qs('cat') || '';
+      if (activeCat && !App.businessCategory(activeCat)) activeCat = '';
+
+      document.getElementById('context-line').innerHTML = 'Showing services near <strong>' + App.esc(uni.name) +
+        '</strong>' + (campus ? ' · ' + App.esc(campus.name) : '');
+
+      var input = document.getElementById('biz-q');
+      var distance = document.getElementById('distance');
+      var results = document.getElementById('results');
+      var countEl = document.getElementById('result-count');
+      var chipsRow = document.getElementById('category-chips');
+
+      function chipHtml() {
+        var items = [{ id: '', label: 'All', icon: 'grid', count: all.length }].concat(
+          window.BUSINESS_CATEGORIES.map(function (cat) {
+            return {
+              id: cat.id, label: cat.label, icon: cat.icon,
+              count: all.filter(function (b) { return b.category === cat.id; }).length
+            };
+          })
+        );
+        chipsRow.innerHTML = items.map(function (item) {
+          return '<button type="button" class="chip' + (activeCat === item.id ? ' is-active' : '') +
+            '" data-cat="' + item.id + '">' + App.icon(item.icon, 14) + '<span>' + App.esc(item.label) + '</span></button>';
+        }).join('');
+        chipsRow.querySelectorAll('[data-cat]').forEach(function (chip) {
+          chip.addEventListener('click', function () {
+            activeCat = chip.getAttribute('data-cat');
+            chipHtml();
+            render();
+          });
+        });
+      }
+
+      function render() {
+        var term = input.value.trim().toLowerCase();
+        var maxDistance = distance.value === '' ? Infinity : Number(distance.value);
+        var list = all.filter(function (b) {
+          if (activeCat && b.category !== activeCat) return false;
+          if (b.distanceKm > maxDistance) return false;
+          if (term && (b.name + ' ' + b.desc + ' ' + b.category).toLowerCase().indexOf(term) === -1) return false;
+          return true;
+        }).sort(function (a, b) { return a.distanceKm - b.distanceKm; });
+
+        countEl.textContent = list.length + ' result' + (list.length === 1 ? '' : 's');
+        if (!list.length) {
+          results.innerHTML = '<div class="empty"><div class="empty__icon">' + App.icon('store', 22) + '</div>' +
+            '<div class="empty__title">No sample services match</div>' +
+            '<p class="empty__text">Try a different category, distance or search term.</p></div>';
+          return;
+        }
+        results.innerHTML = list.map(function (b) {
+          var cat = App.businessCategory(b.category);
+          return '<a class="biz" href="business-detail.html?id=' + encodeURIComponent(b.id) + '">' +
+            '<span class="thumb thumb--' + b.theme + '">' + App.icon(cat ? cat.icon : 'store', 22) + '</span>' +
+            '<span class="grow"><span class="biz__name">' + App.esc(b.name) + '</span>' +
+            '<span class="biz__meta">' + App.esc(cat ? cat.label : b.category) + ' · ' + b.distanceKm.toFixed(1) + ' km</span>' +
+            '<span class="biz__foot"><span class="tag">' + App.esc(b.hours) + '</span>' +
+            '<span class="demo-badge">Sample</span></span></span>' +
+            '<span class="list__chevron">' + App.icon('chevronRight', 17) + '</span></a>';
+        }).join('');
+      }
+
+      chipHtml();
+      SearchUIReady();
+
+      function SearchUIReady() {
+        input.addEventListener('input', render);
+        input.addEventListener('change', render);
+        var clear = input.closest('.search-bar').querySelector('.search-bar__clear');
+        clear.addEventListener('click', function () {
+          input.value = '';
+          input.closest('.search-bar').classList.remove('has-value');
+          input.focus();
+          render();
+        });
+        input.addEventListener('input', function () {
+          input.closest('.search-bar').classList.toggle('has-value', input.value.length > 0);
+        });
+        distance.addEventListener('change', render);
+        render();
+      }
+    })();
+  </script>
+
+</body>
+</html>

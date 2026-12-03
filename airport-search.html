@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#193D69">
+  <title>Airport Search · Malaysia International Student Guide</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23193D69'/%3E%3Cpath d='M17 45V19h7l8 12 8-12h7v26h-7V31l-8 11-8-11v14z' fill='%23fff'/%3E%3C/svg%3E">
+</head>
+<body data-nav="search">
+  <div class="app">
+    <header class="appbar appbar--solid">
+      <button class="icon-btn" type="button" data-back data-fallback="search.html" aria-label="Go back"><span id="back-icon"></span></button>
+      <div class="grow">
+        <div class="appbar__title">Airport Search</div>
+        <div class="appbar__sub">Arrival airport selection</div>
+      </div>
+      <span class="badge badge--secondary" id="count-badge">6 airports</span>
+    </header>
+
+    <main class="screen">
+      <div class="page-head">
+        <h1 class="page-head__title">Select Your Arrival Airport</h1>
+        <p class="page-head__sub">Choose the airport you will arrive at. The airport guide, immigration guidance and transport options load from this selection.</p>
+      </div>
+
+      <div class="search-bar">
+        <span class="search-bar__icon" id="search-icon"></span>
+        <input class="input" id="airport-q" type="search" placeholder="Search airport name..." aria-label="Search airports">
+        <button class="search-bar__clear" type="button" aria-label="Clear search"><span id="clear-icon"></span></button>
+      </div>
+
+      <div class="chip-row mt-12" id="city-chips">
+        <button type="button" class="chip chip--soft is-active" data-city="">All</button>
+        <button type="button" class="chip" data-city="Sepang">Sepang</button>
+        <button type="button" class="chip" data-city="Penang">Penang</button>
+        <button type="button" class="chip" data-city="Kota Kinabalu">Kota Kinabalu</button>
+        <button type="button" class="chip" data-city="Kuching">Kuching</button>
+        <button type="button" class="chip" data-city="Subang">Subang</button>
+        <button type="button" class="chip" data-city="Johor Bahru">Johor Bahru</button>
+      </div>
+
+      <div id="current-airport" class="mt-12"></div>
+      <div class="mt-12" id="airport-results"></div>
+
+      <div class="notice mt-16">
+        <span class="notice__icon" id="note-icon"></span>
+        <span>Only the airports listed in this prototype are available. Facilities and transport options differ by airport and are not interchangeable.</span>
+      </div>
+    </main>
+  </div>
+
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/data-core.js"></script>
+  <script src="assets/js/data-universities.js"></script>
+  <script src="assets/js/data-places.js"></script>
+  <script src="assets/js/data-guides.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/search-ui.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      if (!App.requireAuth()) return;
+      if (App.isExistingMode()) {
+        document.getElementById('back-icon').innerHTML = App.icon('arrowLeft', 20);
+        document.getElementById('count-badge').textContent = 'RM50 only';
+        document.querySelector('main.screen').innerHTML =
+          '<div class="page-head"><h1 class="page-head__title">Airport guidance is not included</h1>' +
+          '<p class="page-head__sub">Airport arrival and transport guidance is part of New Student Mode (RM50/month). ' +
+          'Existing Student Mode focuses on university services and campus life.</p></div>' +
+          '<div class="empty"><div class="empty__icon">' + App.icon('plane', 22) + '</div>' +
+          '<div class="empty__title">Not available in Existing Student Mode</div>' +
+          '<p class="empty__text">You can still search universities and manage your campus services.</p>' +
+          '<a class="btn mt-12" href="university-search.html">Search universities</a>' +
+          '<a class="btn btn--outline btn--block mt-8" href="profile.html">View plan &amp; change mode</a></div>';
+        return;
+      }
+      document.getElementById('back-icon').innerHTML = App.icon('arrowLeft', 20);
+      document.getElementById('search-icon').innerHTML = App.icon('search', 18);
+      document.getElementById('clear-icon').innerHTML = App.icon('x', 15);
+      document.getElementById('note-icon').innerHTML = App.icon('info', 15);
+      document.getElementById('count-badge').textContent = window.AIRPORTS.length + ' airports';
+
+      var input = document.getElementById('airport-q');
+      var results = document.getElementById('airport-results');
+      var chips = document.querySelectorAll('#city-chips [data-city]');
+
+      function renderCurrent() {
+        var airport = App.airport();
+        var box = document.getElementById('current-airport');
+        if (!airport) { box.innerHTML = ''; return; }
+        box.innerHTML = '<div class="notice notice--ok"><span class="notice__icon">' + App.icon('checkCircle', 16) + '</span>' +
+          '<span class="grow">Current selection: <strong>' + App.esc(airport.name) + '</strong><br>' +
+          '<a class="section__link" href="airport-guide.html">Open airport guide</a></span></div>';
+      }
+
+      function draw(value) {
+        SearchUI.renderAirports(results, value, function (id) {
+          var airport = App.airport(id);
+          App.selectAirport(id);
+          App.toast(airport.short + ' selected', 'ok');
+          window.location.href = 'airport-guide.html';
+        });
+      }
+
+      SearchUI.bindSearchInput(input, draw);
+      renderCurrent();
+
+      chips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          chips.forEach(function (c) { c.classList.remove('is-active'); });
+          chip.classList.add('is-active');
+          input.value = chip.getAttribute('data-city');
+          input.closest('.search-bar').classList.toggle('has-value', input.value.length > 0);
+          draw(input.value);
+          document.getElementById('count-badge').textContent = App.searchAirports(input.value).length + ' results';
+        });
+      });
+
+      input.addEventListener('input', function () {
+        document.getElementById('count-badge').textContent = App.searchAirports(input.value).length + ' results';
+      });
+    })();
+  </script>
+</body>
+</html>

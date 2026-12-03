@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#193D69">
+  <title>Existing Student Home · Malaysia International Student Guide</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23193D69'/%3E%3Cpath d='M17 45V19h7l8 12 8-12h7v26h-7V31l-8 11-8-11v14z' fill='%23fff'/%3E%3C/svg%3E">
+</head>
+<body data-nav="home">
+  <div class="app">
+    <header class="hero">
+      <div class="hero__inner">
+        <div class="hero__row">
+          <div class="grow">
+            <span class="hero__eyebrow">Welcome back!</span>
+            <h1 class="hero__title" id="greeting">Hello, Student</h1>
+            <p class="hero__sub" id="hero-sub">Existing Student Mode</p>
+            <div class="hero-badge-row" id="hero-badges"></div>
+          </div>
+          <div class="row" style="gap:8px">
+            <button class="icon-btn" type="button" id="bell-btn" aria-label="Notifications"
+                    style="background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.24);color:#fff">
+              <span id="bell-icon"></span>
+            </button>
+            <a href="profile.html" class="avatar" id="avatar" aria-label="Open profile">ST</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="screen">
+      <div id="sub-banner"></div>
+
+      <div class="setup-card">
+        <a class="search-entry" href="university-search.html" id="university-entry">
+          <span class="search-entry__icon" id="university-icon"></span>
+          <span class="grow">
+            <span class="search-entry__label">University search</span>
+            <span class="search-entry__value is-empty" id="university-value">Select or change your university</span>
+          </span>
+          <span class="search-entry__chevron" id="university-chevron"></span>
+        </a>
+        <div style="height:10px"></div>
+        <a class="search-entry" href="campus-navigation.html" id="campus-entry">
+          <span class="search-entry__icon" id="campus-icon"></span>
+          <span class="grow">
+            <span class="search-entry__label">Campus search</span>
+            <span class="search-entry__value is-empty" id="campus-value">Find buildings and campus services</span>
+          </span>
+          <span class="search-entry__chevron" id="campus-chevron"></span>
+        </a>
+      </div>
+
+      <section class="section">
+        <div class="section__head">
+          <h2 class="section__title">Quick Guides</h2>
+          <a class="section__link" href="explore.html">Explore <span id="explore-chevron"></span></a>
+        </div>
+        <div class="quick-grid">
+          <a class="quick-tile" href="university-services.html">
+            <span class="quick-tile__icon quick-tile__icon--services" id="tile-services-icon"></span>
+            <span class="quick-tile__title">University Services</span>
+            <span class="quick-tile__desc">Academic, exams &amp; support</span>
+          </a>
+          <a class="quick-tile" href="accommodation.html">
+            <span class="quick-tile__icon quick-tile__icon--housing" id="tile-housing-icon"></span>
+            <span class="quick-tile__title">Find Housing</span>
+            <span class="quick-tile__desc">Sample housing near campus</span>
+          </a>
+          <a class="quick-tile" href="guide.html?id=visa_renewal">
+            <span class="quick-tile__icon quick-tile__icon--visa" id="tile-visa-icon"></span>
+            <span class="quick-tile__title">Visa</span>
+            <span class="quick-tile__desc">Renewal guidance</span>
+          </a>
+          <a class="quick-tile" href="explore.html">
+            <span class="quick-tile__icon quick-tile__icon--more" id="tile-more-icon"></span>
+            <span class="quick-tile__title">More</span>
+            <span class="quick-tile__desc">Search all guides &amp; tools</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section__head">
+          <h2 class="section__title">Your University</h2>
+          <a class="section__link" href="university-guide.html">Open <span id="uni-chevron"></span></a>
+        </div>
+        <div id="uni-summary"></div>
+      </section>
+
+      <section class="section">
+        <div class="section__head">
+          <h2 class="section__title">University Services</h2>
+          <a class="section__link" href="university-services.html">All services <span id="services-chevron"></span></a>
+        </div>
+        <div class="card">
+          <div class="list">
+            <a class="list__item" href="university-services.html#academic">
+              <span class="menu-icon menu-icon--book" id="svc-academic"></span>
+              <span class="grow"><span class="list__title" style="display:block">Academic Services</span>
+              <span class="list__meta">Registration · Exams · Resit</span></span>
+              <span class="list__chevron" data-chev="1"></span>
+            </a>
+            <a class="list__item" href="university-services.html#assessment">
+              <span class="menu-icon menu-icon--presentation" id="svc-assessment"></span>
+              <span class="grow"><span class="list__title" style="display:block">Examination &amp; Results</span>
+              <span class="list__meta">Resit · Timetable · Results · Appeals</span></span>
+              <span class="list__chevron" data-chev="1"></span>
+            </a>
+            <a class="list__item" href="university-services.html#financial">
+              <span class="menu-icon menu-icon--cash" id="svc-financial"></span>
+              <span class="grow"><span class="list__title" style="display:block">Financial Services</span>
+              <span class="list__meta">Fees · Payments · Scholarships</span></span>
+              <span class="list__chevron" data-chev="1"></span>
+            </a>
+            <a class="list__item" href="university-services.html#international">
+              <span class="menu-icon menu-icon--globe" id="svc-international"></span>
+              <span class="grow"><span class="list__title" style="display:block">International Student Services</span>
+              <span class="list__meta">Visa · Medical screening · ISO</span></span>
+              <span class="list__chevron" data-chev="1"></span>
+            </a>
+            <a class="list__item" href="university-services.html#support">
+              <span class="menu-icon menu-icon--users" id="svc-support"></span>
+              <span class="grow"><span class="list__title" style="display:block">Student Support</span>
+              <span class="list__meta">Student ID · Housing · Welfare</span></span>
+              <span class="list__chevron" data-chev="1"></span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section__head"><h2 class="section__title">More for You</h2></div>
+        <div class="card">
+          <div class="list">
+            <a class="list__item" href="getting-started.html">
+              <span class="menu-icon menu-icon--setup" id="more-setup"></span>
+              <span class="grow"><span class="list__title" style="display:block">Getting Started</span>
+              <span class="list__meta">Airport, university and campus setup</span></span>
+              <span class="list__chevron" data-chev="1"></span>
+            </a>
+            <a class="list__item" href="accommodation.html">
+              <span class="menu-icon menu-icon--bed" id="more-bed"></span>
+              <span class="grow"><span class="list__title" style="display:block">Nearby Accommodation</span>
+              <span class="list__meta">Sample listings near your campus</span></span>
+              <span class="list__chevron" data-chev="1"></span>
+            </a>
+            <a class="list__item" href="businesses.html">
+              <span class="menu-icon menu-icon--store" id="more-store"></span>
+              <span class="grow"><span class="list__title" style="display:block">Nearby Businesses</span>
+              <span class="list__meta">Food · Clinics · Supermarkets</span></span>
+              <span class="list__chevron" data-chev="1"></span>
+            </a>
+            <a class="list__item" href="support.html">
+              <span class="menu-icon menu-icon--headset" id="more-support"></span>
+              <span class="grow"><span class="list__title" style="display:block">Human Support</span>
+              <span class="list__meta">Questions, FAQ and contact form</span></span>
+              <span class="list__chevron" data-chev="1"></span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <p class="xs muted center mt-20" style="line-height:1.6">
+        Prototype for demonstration. Confirm university policies with official sources.
+      </p>
+    </main>
+  </div>
+
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/data-core.js"></script>
+  <script src="assets/js/data-universities.js"></script>
+  <script src="assets/js/data-places.js"></script>
+  <script src="assets/js/data-guides.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      if (!App.requireAuth()) return;
+      if (App.state.mode === 'new') { window.location.replace('home-new.html'); return; }
+
+      var state = App.state;
+      var user = state.user;
+      var uni = App.university();
+      var campus = App.campus();
+      var sub = App.activeSub();
+
+      function initials(name) {
+        return String(name || 'Student').trim().split(/\s+/).slice(0, 2).map(function (part) {
+          return part.charAt(0).toUpperCase();
+        }).join('');
+      }
+
+      document.getElementById('greeting').textContent = 'Hello, ' + (user.name.split(/\s+/)[0] || 'Student');
+      document.getElementById('avatar').textContent = initials(user.name);
+      document.getElementById('hero-sub').textContent = 'Existing Student Mode · ' + App.money(window.PLANS.existing.price) + '/month';
+      document.getElementById('bell-icon').innerHTML = App.icon('bell', 19);
+      document.getElementById('university-icon').innerHTML = App.icon('cap', 19);
+      document.getElementById('campus-icon').innerHTML = App.icon('map', 19);
+      document.getElementById('university-chevron').innerHTML = App.icon('chevronRight', 18);
+      document.getElementById('campus-chevron').innerHTML = App.icon('chevronRight', 18);
+      document.getElementById('explore-chevron').innerHTML = App.icon('chevronRight', 14);
+      document.getElementById('uni-chevron').innerHTML = App.icon('chevronRight', 14);
+      document.getElementById('services-chevron').innerHTML = App.icon('chevronRight', 14);
+      document.getElementById('tile-services-icon').innerHTML = App.icon('grid', 19);
+      document.getElementById('tile-housing-icon').innerHTML = App.icon('bed', 19);
+      document.getElementById('tile-visa-icon').innerHTML = App.icon('shield', 19);
+      document.getElementById('tile-more-icon').innerHTML = App.icon('compass', 19);
+      document.getElementById('svc-academic').innerHTML = App.icon('book', 17);
+      document.getElementById('svc-assessment').innerHTML = App.icon('presentation', 17);
+      document.getElementById('svc-financial').innerHTML = App.icon('cash', 17);
+      document.getElementById('svc-international').innerHTML = App.icon('globe', 17);
+      document.getElementById('svc-support').innerHTML = App.icon('users', 17);
+      document.getElementById('more-bed').innerHTML = App.icon('bed', 17);
+      document.getElementById('more-setup').innerHTML = App.icon('checkCircle', 17);
+      document.getElementById('more-store').innerHTML = App.icon('store', 17);
+      document.getElementById('more-support').innerHTML = App.icon('headset', 17);
+      document.querySelectorAll('[data-chev]').forEach(function (el) {
+        el.innerHTML = App.icon('chevronRight', 17);
+      });
+
+      var badges = ['<span class="badge badge--solid">' + App.icon('checkCircle', 12) + ' Existing Student</span>'];
+      if (sub) badges.push('<span class="badge badge--solid">Active · ' + App.money(sub.price) + '/mo</span>');
+      else badges.push('<span class="badge badge--solid" style="background:rgba(255,196,120,.2)">Subscription inactive</span>');
+      if (uni) badges.push('<span class="badge badge--solid">' + App.icon('cap', 12) + ' ' + App.esc(uni.short) + '</span>');
+      if (campus) badges.push('<span class="badge badge--solid">' + App.esc(campus.name) + '</span>');
+      document.getElementById('hero-badges').innerHTML = badges.join('');
+
+      document.getElementById('bell-btn').addEventListener('click', function () {
+        App.toast('No new notifications in this demo.', 'ok');
+      });
+
+      if (!sub) {
+        document.getElementById('sub-banner').innerHTML =
+          '<div class="notice notice--warn mt-16"><span class="notice__icon">' + App.icon('alert', 16) + '</span>' +
+          '<span class="grow">Your subscription is inactive. Choose a plan to keep using guided support.<br>' +
+          '<a class="btn btn--xs btn--outline mt-8" href="mode-selection.html">Choose a plan</a></span></div>';
+      }
+
+      if (uni) {
+        document.getElementById('university-entry').setAttribute('href', 'university-guide.html');
+        var uniValue = document.getElementById('university-value');
+        uniValue.classList.remove('is-empty');
+        uniValue.textContent = uni.name;
+      }
+      if (campus) {
+        var campusValue = document.getElementById('campus-value');
+        campusValue.classList.remove('is-empty');
+        campusValue.textContent = campus.name + ' · ' + campus.city;
+      }
+
+      var summary = document.getElementById('uni-summary');
+      if (!uni) {
+        summary.innerHTML = '<div class="empty"><div class="empty__icon">' + App.icon('cap', 22) + '</div>' +
+          '<div class="empty__title">No university selected</div>' +
+          '<p class="empty__text">Select your university to load your guide, campus map, accommodation and nearby services.</p>' +
+          '<a class="btn btn--sm mt-12" href="university-search.html">Search universities</a></div>';
+      } else {
+        summary.innerHTML =
+          '<div class="card">' +
+          '<div class="row row--top">' +
+          '<span class="avatar avatar--lg" style="width:48px;height:48px;font-size:14px;border-width:0">' + App.esc(uni.initials) + '</span>' +
+          '<div class="grow"><div class="strong" style="font-size:14px">' + App.esc(uni.name) + '</div>' +
+          '<div class="xs muted" style="margin-top:2px">' + App.esc(campus ? campus.name : 'Campus not selected') + '</div>' +
+          '<div class="xs muted" style="margin-top:1px">' + App.esc(campus ? campus.address : uni.city + ', ' + uni.state) + '</div></div>' +
+          '</div>' +
+          '<div class="row mt-12" style="gap:8px;flex-wrap:wrap">' +
+          '<a class="btn btn--xs btn--outline" href="university-guide.html">University guide</a>' +
+          '<a class="btn btn--xs btn--outline" href="campus-navigation.html">Campus map</a>' +
+          '<a class="btn btn--xs btn--outline" href="university-services.html">Services</a>' +
+          '</div></div>';
+      }
+    })();
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#193D69">
+  <title>Explore · Malaysia International Student Guide</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23193D69'/%3E%3Cpath d='M17 45V19h7l8 12 8-12h7v26h-7V31l-8 11-8-11v14z' fill='%23fff'/%3E%3C/svg%3E">
+</head>
+<body data-nav="explore">
+  <div class="app">
+    <header class="appbar appbar--solid">
+      <div class="grow">
+        <div class="appbar__title">Explore</div>
+        <div class="appbar__sub" id="explore-sub">All guides &amp; services</div>
+      </div>
+      <a class="icon-btn" href="support.html" aria-label="Support"><span id="support-icon"></span></a>
+    </header>
+
+    <main class="screen">
+      <div class="page-head">
+        <h1 class="page-head__title">All guidance in one place</h1>
+        <p class="page-head__sub">Search every guide, university service and tool available on your plan.</p>
+      </div>
+
+      <div class="card card--pad-sm" id="explore-context"></div>
+
+      <div class="search-bar mt-16">
+        <span class="search-bar__icon" id="explore-search-icon"></span>
+        <input class="input" id="explore-q" type="search" placeholder="Search guides, services and tools..." aria-label="Search guides, services and tools">
+        <button class="search-bar__clear" type="button" aria-label="Clear search"><span id="explore-clear-icon"></span></button>
+      </div>
+
+      <div class="chip-row mt-12" id="explore-chips"></div>
+
+      <div class="row between mt-12">
+        <span class="xs muted" id="explore-count">Loading…</span>
+        <button type="button" class="btn btn--xs btn--ghost" id="explore-reset">Reset</button>
+      </div>
+
+      <div id="explore-mode-note"></div>
+      <div class="mt-8" id="explore-results"></div>
+
+      <p class="xs muted center mt-20" style="line-height:1.6">
+        All listings and business information in this prototype are sample data. Guidance must be verified with official sources.
+      </p>
+    </main>
+  </div>
+
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/data-core.js"></script>
+  <script src="assets/js/data-universities.js"></script>
+  <script src="assets/js/data-places.js"></script>
+  <script src="assets/js/data-guides.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      if (!App.requireAuth()) return;
+
+      document.getElementById('support-icon').innerHTML = App.icon('headset', 19);
+      document.getElementById('explore-search-icon').innerHTML = App.icon('search', 18);
+      document.getElementById('explore-clear-icon').innerHTML = App.icon('x', 15);
+
+      var existingMode = App.isExistingMode();
+      var CATEGORIES = [
+        { id: '', label: 'All', icon: 'grid' },
+        { id: 'admission', label: 'Admission & Arrival', icon: 'plane' },
+        { id: 'visa', label: 'Visa & Insurance', icon: 'shield' },
+        { id: 'academic', label: 'Academic', icon: 'book' },
+        { id: 'exams', label: 'Exams & Results', icon: 'ticket' },
+        { id: 'living', label: 'Housing & Money', icon: 'bed' },
+        { id: 'support', label: 'Campus & Support', icon: 'map' },
+        { id: 'tools', label: 'Tools', icon: 'grid' }
+      ];
+
+      var GUIDE_CATEGORY = {
+        admission_guide: 'admission', accept_offer: 'admission', initial_fee_payment: 'admission',
+        pre_arrival_preparation: 'admission', registration_guide: 'admission', student_id: 'admission',
+        start_studies: 'admission',
+        visa_application: 'visa', visa_renewal: 'visa', medical_screening: 'visa', insurance: 'visa',
+        course_registration: 'academic', course_add_drop: 'academic', course_add: 'academic',
+        course_drop: 'academic', course_change: 'academic', course_repetition: 'academic',
+        credit_transfer: 'academic', study_plan: 'academic', leave_of_absence: 'academic',
+        resit_application: 'exams', repeat_examination: 'exams', exam_information: 'exams',
+        exam_timetable: 'exams', exam_results: 'exams', grade_review: 'exams', exam_absence: 'exams',
+        academic_warning: 'exams', academic_appeal: 'exams',
+        accommodation_application: 'living', fee_payment: 'living'
+      };
+
+      function categoryMeta(id) {
+        return CATEGORIES.filter(function (cat) { return cat.id === id; })[0] || CATEGORIES[0];
+      }
+
+      var entries = [];
+      window.GUIDES.forEach(function (guide) {
+        if (existingMode && guide.group === 'new') return;
+        var catId = GUIDE_CATEGORY[guide.id] || 'academic';
+        entries.push({
+          kind: 'guide',
+          id: 'guide-' + guide.id,
+          title: guide.title,
+          short: guide.short,
+          href: App.guideHref(guide.id),
+          category: catId,
+          icon: categoryMeta(catId).icon,
+          keywords: (guide.id + ' ' + (guide.docs || []).join(' ')).toLowerCase()
+        });
+      });
+
+      var tools = [
+        { title: 'Getting Started', short: 'Airport, university and campus setup', href: 'getting-started.html', category: 'tools', icon: 'checkCircle', mode: 'both' },
+        { title: 'University Guide', short: 'Admission, registration, visa and services', href: 'university-guide.html', category: 'tools', icon: 'cap', mode: 'both' },
+        { title: 'University Services', short: 'Academic, exams, finance and international support', href: 'university-services.html', category: 'tools', icon: 'grid', mode: 'both' },
+        { title: 'Airport Guide', short: 'Arrival, immigration, transport and airport services', href: App.airport() ? 'airport-guide.html' : 'airport-search.html', category: 'admission', icon: 'plane', mode: 'new' },
+        { title: 'Airport Search', short: 'Choose or change your arrival airport', href: 'airport-search.html', category: 'admission', icon: 'plane', mode: 'new' },
+        { title: 'Accommodation', short: 'Sample housing near your campus', href: 'accommodation.html', category: 'living', icon: 'bed', mode: 'both' },
+        { title: 'Nearby Businesses', short: 'Food, clinics, supermarkets and daily services', href: 'businesses.html', category: 'living', icon: 'store', mode: 'both' },
+        { title: 'Campus Navigation', short: 'Buildings, offices and campus facilities', href: 'campus-navigation.html', category: 'support', icon: 'map', mode: 'both' },
+        { title: 'Human Support', short: 'FAQ, support phone line and question form', href: 'support.html', category: 'support', icon: 'headset', mode: 'both' },
+        { title: 'Profile & Subscription', short: 'Personal details, saved items and plan', href: 'profile.html', category: 'tools', icon: 'user', mode: 'both' }
+      ];
+      tools.forEach(function (tool, index) {
+        if (existingMode && tool.mode === 'new') return;
+        entries.push({
+          kind: 'tool', id: 'tool-' + index, title: tool.title, short: tool.short,
+          href: tool.href, category: tool.category, icon: tool.icon,
+          keywords: (tool.title + ' ' + tool.short).toLowerCase()
+        });
+      });
+
+      // RENDER_AND_BINDINGS
+      var uni = App.university();
+      var campus = App.campus();
+      document.getElementById('explore-context').innerHTML = uni
+        ? '<div class="row" style="gap:10px"><span class="icon-square">' + App.icon('cap', 17) + '</span>' +
+          '<div class="grow"><div class="strong" style="font-size:13px">' + App.esc(uni.name) + '</div>' +
+          '<div class="xs muted" style="margin-top:2px">' +
+          App.esc(campus ? campus.name + ' · ' + campus.city : uni.city) + '</div></div>' +
+          '<a class="section__link" href="university-search.html">Change</a></div>'
+        : '<div class="row" style="gap:10px"><span class="icon-square">' + App.icon('location', 17) + '</span>' +
+          '<div class="grow"><div class="strong" style="font-size:13px">No university selected</div>' +
+          '<div class="xs muted" style="margin-top:2px">Select a campus to unlock nearby information</div></div>' +
+          '<a class="btn btn--xs" href="university-search.html">Select</a></div>';
+
+      if (existingMode) {
+        document.getElementById('explore-mode-note').innerHTML =
+          '<div class="notice notice--warn mt-12"><span class="notice__icon">' + App.icon('alert', 15) + '</span>' +
+          '<span>Existing Student Mode shows university services and academic guides. Airport and new-student admission guides are not included.</span></div>';
+      }
+
+      var input = document.getElementById('explore-q');
+      var chipsRow = document.getElementById('explore-chips');
+      var resultsEl = document.getElementById('explore-results');
+      var countEl = document.getElementById('explore-count');
+      var clearBtn = document.querySelector('.search-bar__clear');
+      var activeCat = '';
+      var initialQuery = App.qs('q');
+      if (initialQuery) input.value = initialQuery;
+      var initialCat = App.qs('cat');
+      if (initialCat && CATEGORIES.some(function (cat) { return cat.id === initialCat; })) {
+        activeCat = initialCat;
+      }
+      updateClear();
+
+      function renderChips() {
+        chipsRow.innerHTML = CATEGORIES.map(function (cat) {
+          return '<button type="button" class="chip' + (activeCat === cat.id ? ' is-active' : '') +
+            '" data-cat="' + cat.id + '">' + App.icon(cat.icon, 14) + '<span>' + App.esc(cat.label) + '</span></button>';
+        }).join('');
+        chipsRow.querySelectorAll('[data-cat]').forEach(function (chip) {
+          chip.addEventListener('click', function () {
+            activeCat = chip.getAttribute('data-cat');
+            renderChips();
+            render();
+          });
+        });
+      }
+
+      function row(entry) {
+        var cat = categoryMeta(entry.category);
+        return '<a class="list__item" href="' + App.esc(entry.href) + '">' +
+          '<span class="menu-icon">' + App.icon(entry.icon, 16) + '</span>' +
+          '<span class="grow"><span class="list__title" style="display:block">' + App.esc(entry.title) + '</span>' +
+          '<span class="list__meta">' + App.esc(entry.short) + '</span></span>' +
+          '<span class="badge badge--outline" style="flex:0 0 auto">' + App.esc(cat.label) + '</span>' +
+          '<span class="list__chevron">' + App.icon('chevronRight', 16) + '</span></a>';
+      }
+
+      function render() {
+        var q = input.value.trim().toLowerCase();
+        var list = entries.filter(function (entry) {
+          if (activeCat && entry.category !== activeCat) return false;
+          if (!q) return true;
+          var hay = (entry.title + ' ' + entry.short + ' ' + categoryMeta(entry.category).label + ' ' + entry.keywords).toLowerCase();
+          return hay.indexOf(q) !== -1;
+        });
+
+        countEl.textContent = list.length + ' of ' + entries.length + ' guidance items';
+        if (!list.length) {
+          resultsEl.innerHTML = '<div class="empty"><div class="empty__icon">' + App.icon('search', 22) + '</div>' +
+            '<div class="empty__title">No guides or tools match</div>' +
+            '<p class="empty__text">Try another keyword or select a different category.</p></div>';
+          return;
+        }
+
+        if (q || activeCat) {
+          resultsEl.innerHTML = '<div class="card card--pad-sm"><div class="list">' +
+            list.map(row).join('') + '</div></div>';
+          return;
+        }
+
+        var order = ['admission', 'visa', 'academic', 'exams', 'living', 'support', 'tools'];
+        resultsEl.innerHTML = order.map(function (catId) {
+          var items = list.filter(function (entry) { return entry.category === catId; });
+          if (!items.length) return '';
+          return '<section class="section" style="margin-top:16px">' +
+            '<div class="section__head"><h2 class="section__title">' + App.esc(categoryMeta(catId).label) +
+            '</h2><span class="xs muted">' + items.length + '</span></div>' +
+            '<div class="card card--pad-sm"><div class="list">' + items.map(row).join('') + '</div></div></section>';
+        }).join('');
+      }
+
+      function updateClear() {
+        document.querySelector('.search-bar').classList.toggle('has-value', input.value.length > 0);
+      }
+
+      input.addEventListener('input', function () { updateClear(); render(); });
+      clearBtn.addEventListener('click', function () {
+        input.value = '';
+        updateClear();
+        input.focus();
+        render();
+      });
+      document.getElementById('explore-reset').addEventListener('click', function () {
+        input.value = '';
+        activeCat = '';
+        updateClear();
+        renderChips();
+        render();
+        input.focus();
+      });
+
+      renderChips();
+      render();
+    })();
+  </script>
+
+</body>
+</html>

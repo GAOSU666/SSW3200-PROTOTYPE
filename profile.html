@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#193D69">
+  <title>Profile · Malaysia International Student Guide</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23193D69'/%3E%3Cpath d='M17 45V19h7l8 12 8-12h7v26h-7V31l-8 11-8-11v14z' fill='%23fff'/%3E%3C/svg%3E">
+</head>
+<body data-nav="profile">
+  <div class="app">
+    <header class="profile-hero">
+      <div class="profile-hero__inner">
+        <div class="row between">
+          <span class="hero__eyebrow">My Profile</span>
+          <a class="icon-btn" href="support.html" aria-label="Get support"
+             style="background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.24);color:#fff">
+            <span id="support-icon"></span>
+          </a>
+        </div>
+        <div class="profile-identity">
+          <span class="avatar avatar--lg" id="avatar">ST</span>
+          <div class="grow">
+            <div class="profile-identity__name" id="p-name">Student</div>
+            <div class="profile-identity__email" id="p-email">—</div>
+            <div class="profile-identity__badges" id="p-badges"></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="screen">
+      <div class="sub-panel" id="sub-panel"></div>
+
+      <section class="section">
+        <div class="section__head">
+          <h2 class="section__title">Personal Details</h2>
+          <button type="button" class="btn btn--xs btn--ghost" id="edit-profile">Edit Profile</button>
+        </div>
+        <div class="card card--pad-sm" id="personal-details"></div>
+      </section>
+
+      <section class="section">
+        <div class="section__head">
+          <h2 class="section__title">Getting Started</h2>
+          <a class="section__link" href="getting-started.html">Open <span id="setup-chevron"></span></a>
+        </div>
+        <div id="setup-panel"></div>
+      </section>
+
+      <section class="section">
+        <div class="section__head"><h2 class="section__title">Subscription Management</h2></div>
+        <div class="card" id="subscription-actions"></div>
+      </section>
+
+      <section class="section">
+        <div class="section__head">
+          <h2 class="section__title">Saved Guides</h2>
+          <span class="xs muted" id="saved-guide-count"></span>
+        </div>
+        <div id="saved-guides"></div>
+      </section>
+
+      <section class="section">
+        <div class="section__head">
+          <h2 class="section__title">Saved Listings</h2>
+          <span class="xs muted" id="saved-listing-count"></span>
+        </div>
+        <div id="saved-listings"></div>
+      </section>
+
+      <section class="section">
+        <div class="section__head"><h2 class="section__title">Settings &amp; Location</h2></div>
+        <div class="menu-group">
+          <div class="list">
+            <button type="button" class="list__item menu-btn" id="change-university">
+              <span class="menu-icon" id="mi-uni"></span>
+              <span class="grow"><span class="list__title" style="display:block">Change University</span>
+              <span class="list__meta">Update your university and campus</span></span>
+              <span class="list__chevron" id="mi-uni-chev"></span>
+            </button>
+            <button type="button" class="list__item menu-btn" id="change-campus">
+              <span class="menu-icon" id="mi-campus"></span>
+              <span class="grow"><span class="list__title" style="display:block">Change Campus</span>
+              <span class="list__meta">Switch campus within your university</span></span>
+              <span class="list__chevron" id="mi-campus-chev"></span>
+            </button>
+            <button type="button" class="list__item menu-btn" id="change-airport">
+              <span class="menu-icon" id="mi-plane"></span>
+              <span class="grow"><span class="list__title" style="display:block">Change Airport</span>
+              <span class="list__meta">Update your arrival airport</span></span>
+              <span class="list__chevron" id="mi-plane-chev"></span>
+            </button>
+            <button type="button" class="list__item menu-btn" id="change-password">
+              <span class="menu-icon" id="mi-lock"></span>
+              <span class="grow"><span class="list__title" style="display:block">Change Password</span>
+              <span class="list__meta">Update your demo account password</span></span>
+              <span class="list__chevron" id="mi-lock-chev"></span>
+            </button>
+            <a class="list__item" href="screens.html">
+              <span class="menu-icon" id="mi-grid"></span>
+              <span class="grow"><span class="list__title" style="display:block">Prototype Screens</span>
+              <span class="list__meta">Map of all pages in this prototype</span></span>
+              <span class="list__chevron" id="mi-grid-chev"></span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <div class="stack stack--8 mt-16">
+        <button type="button" class="btn btn--outline btn--block" id="logout-btn">Log Out</button>
+        <button type="button" class="btn btn--danger btn--block" id="reset-btn">Reset Demo Data</button>
+      </div>
+
+      <p class="xs muted center mt-16" style="line-height:1.55">
+        Prototype account data is stored only in this browser. Do not use real passwords.
+      </p>
+    </main>
+  </div>
+
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/data-core.js"></script>
+  <script src="assets/js/data-universities.js"></script>
+  <script src="assets/js/data-places.js"></script>
+  <script src="assets/js/data-guides.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      if (!App.requireAuth()) return;
+
+      document.getElementById('support-icon').innerHTML = App.icon('headset', 19);
+      document.getElementById('mi-uni').innerHTML = App.icon('cap', 16);
+      document.getElementById('mi-campus').innerHTML = App.icon('map', 16);
+      document.getElementById('mi-plane').innerHTML = App.icon('plane', 16);
+      document.getElementById('mi-lock').innerHTML = App.icon('lock', 16);
+      document.getElementById('mi-grid').innerHTML = App.icon('grid', 16);
+      ['mi-uni-chev', 'mi-campus-chev', 'mi-plane-chev', 'mi-lock-chev', 'mi-grid-chev'].forEach(function (id) {
+        document.getElementById(id).innerHTML = App.icon('chevronRight', 16);
+      });
+      document.getElementById('setup-chevron').innerHTML = App.icon('chevronRight', 14);
+
+      if (App.isExistingMode()) {
+        var airportMenuRow = document.getElementById('change-airport');
+        if (airportMenuRow) airportMenuRow.classList.add('hide');
+      }
+
+      function initials(name) {
+        return String(name || 'Student').trim().split(/\s+/).slice(0, 2).map(function (part) {
+          return part.charAt(0).toUpperCase();
+        }).join('');
+      }
+
+      function renderHeader() {
+        var user = App.state.user;
+        var sub = App.state.subscription;
+        document.getElementById('avatar').textContent = initials(user.name);
+        document.getElementById('p-name').textContent = user.name;
+        document.getElementById('p-email').textContent = user.email;
+        var badges = [];
+        badges.push('<span class="badge badge--solid">' +
+          (App.state.mode ? App.esc(App.plan(App.state.mode).name) : 'No active plan') + '</span>');
+        if (sub && sub.status === 'active') badges.push('<span class="badge badge--ok">Subscription active</span>');
+        document.getElementById('p-badges').innerHTML = badges.join('');
+      }
+
+      function renderSubPanel() {
+        var sub = App.state.subscription;
+        var panel = document.getElementById('sub-panel');
+        if (!sub) {
+          panel.innerHTML =
+            '<div class="sub-panel__head"><span class="strong" style="font-size:14px">Subscription</span>' +
+            '<span class="badge badge--warn">Inactive</span></div>' +
+            '<p class="small muted mt-4">Choose a plan to unlock guided support.</p>' +
+            '<a class="btn btn--sm btn--block mt-12" href="mode-selection.html">Choose a Plan</a>';
+          return;
+        }
+        var plan = App.plan(sub.mode);
+        panel.innerHTML =
+          '<div class="sub-panel__head"><span class="strong" style="font-size:14px">Current Subscription</span>' +
+          '<span class="badge ' + (sub.status === 'active' ? 'badge--ok' : 'badge--danger') + '">' +
+          (sub.status === 'active' ? 'Active' : 'Cancelled') + '</span></div>' +
+          '<div class="row between mt-8"><span class="strong" style="font-size:13px">' + App.esc(plan.name) + '</span>' +
+          '<span class="strong" style="color:var(--primary)">' + App.money(sub.price) +
+          '<span class="xs muted">/month</span></span></div>' +
+          '<div class="stat-grid">' +
+          '<div class="stat"><div class="stat__label">Status</div><div class="stat__value stat__value--sm">' +
+          (sub.status === 'active' ? 'Active' : 'Cancelled') + '</div></div>' +
+          '<div class="stat"><div class="stat__label">Started</div><div class="stat__value stat__value--sm">' +
+          App.formatDate(sub.startedAt) + '</div></div>' +
+          '<div class="stat"><div class="stat__label">Auto-renew</div><div class="stat__value stat__value--sm">Off</div></div>' +
+          '</div>';
+      }
+
+      // MORE_RENDERERS
+      function renderPersonal() {
+        var airport = App.airport();
+        var uni = App.university();
+        var campus = App.campus();
+        document.getElementById('personal-details').innerHTML =
+          '<div class="kv"><span class="kv__key">Full name</span><span class="kv__val">' + App.esc(App.state.user.name) + '</span></div>' +
+          '<div class="kv"><span class="kv__key">Email</span><span class="kv__val" style="max-width:62%">' + App.esc(App.state.user.email) + '</span></div>' +
+          '<div class="kv"><span class="kv__key">University</span><span class="kv__val" style="max-width:62%">' +
+          (uni ? App.esc(uni.name) : '<span class="muted">Not selected</span>') + '</span></div>' +
+          '<div class="kv"><span class="kv__key">Campus</span><span class="kv__val">' +
+          (campus ? App.esc(campus.name) : '<span class="muted">Not selected</span>') + '</span></div>' +
+          (App.isExistingMode() ? '' :
+            '<div class="kv"><span class="kv__key">Selected airport</span><span class="kv__val" style="max-width:62%">' +
+            (airport ? App.esc(airport.name) : '<span class="muted">Not selected</span>') + '</span></div>') +
+          '<div class="kv"><span class="kv__key">Current mode</span><span class="kv__val">' +
+          (App.state.mode ? App.esc(App.plan(App.state.mode).name) : '<span class="muted">None</span>') + '</span></div>';
+      }
+
+      function renderSubscriptionActions() {
+        var sub = App.state.subscription;
+        var active = sub && sub.status === 'active';
+        document.getElementById('subscription-actions').innerHTML =
+          (active
+            ? '<button type="button" class="btn btn--outline btn--block" id="change-mode-btn">Change Subscription Mode</button>' +
+              '<button type="button" class="btn btn--danger btn--block mt-8" id="cancel-sub-btn">Cancel Subscription</button>'
+            : '<a class="btn btn--block" href="mode-selection.html">Choose or Reactivate a Plan</a>') +
+          '<p class="xs muted mt-8">Mode changes require confirmation. Auto-renewal is off in this demo.</p>';
+        var changeBtn = document.getElementById('change-mode-btn');
+        if (changeBtn) changeBtn.addEventListener('click', openModeSheet);
+        var cancelBtn = document.getElementById('cancel-sub-btn');
+        if (cancelBtn) cancelBtn.addEventListener('click', cancelSubscription);
+      }
+
+      function openModeSheet() {
+        var current = App.state.mode || 'new';
+        var other = current === 'new' ? 'existing' : 'new';
+        var html = '<div class="stack stack--10">' + ['new', 'existing'].map(function (key) {
+          var plan = App.plan(key);
+          return '<label class="card card--pad-sm" style="display:flex;gap:10px;align-items:center;cursor:pointer">' +
+            '<input type="radio" name="mode" value="' + key + '"' + (key === other ? ' checked' : '') + '>' +
+            '<span class="grow"><span class="strong" style="display:block;font-size:13px">' + App.esc(plan.name) + '</span>' +
+            '<span class="xs muted">' + App.money(plan.price) + ' / month · ' + App.esc(plan.tagline) + '</span></span>' +
+            (key === current ? '<span class="badge badge--outline">Current</span>' : '') + '</label>';
+        }).join('') + '<div class="field__error" id="mode-err" style="display:none">Select a mode.</div></div>' +
+          '<div class="notice notice--warn mt-12"><span class="notice__icon">' + App.icon('alert', 15) + '</span>' +
+          '<span>Current plan: <strong>' + App.esc(App.plan(current).name) + ' · ' + App.money(App.plan(current).price) +
+          '/month</strong>. New price applies only after you confirm.</span></div>';
+
+        openSheet({
+          title: 'Change Subscription Mode',
+          subtitle: 'Review the new monthly price before confirming.',
+          body: html,
+          okText: 'Confirm Change',
+          onOk: function (root) {
+            var chosen = root.querySelector('input[name="mode"]:checked');
+            if (!chosen) { root.querySelector('#mode-err').style.display = 'block'; return false; }
+            if (chosen.value === current) {
+              App.toast('This is already your current mode', 'warn');
+              return true;
+            }
+            var plan = App.activateSubscription(chosen.value);
+            renderAll();
+            App.toast('Subscription changed to ' + plan.name, 'ok');
+          }
+        });
+      }
+
+      // SAVED_AND_EVENTS
+      function openSheet(opts) {
+        var backdrop = document.createElement('div');
+        backdrop.className = 'sheet-backdrop';
+        backdrop.innerHTML = '<div class="sheet" role="dialog" aria-modal="true" aria-label="' + App.esc(opts.title) + '">' +
+          '<div class="sheet__grip"></div>' +
+          '<div class="sheet__title">' + App.esc(opts.title) + '</div>' +
+          (opts.subtitle ? '<p class="sheet__text">' + App.esc(opts.subtitle) + '</p>' : '') +
+          '<div data-sheet-body>' + opts.body + '</div>' +
+          '<div class="sheet__actions">' +
+          '<button type="button" class="btn btn--outline" data-close>Cancel</button>' +
+          '<button type="button" class="btn" data-ok>' + App.esc(opts.okText || 'Save') + '</button>' +
+          '</div></div>';
+        document.body.appendChild(backdrop);
+        window.requestAnimationFrame(function () { backdrop.classList.add('is-open'); });
+        var root = backdrop.querySelector('[data-sheet-body]').parentNode;
+
+        function close() {
+          backdrop.classList.remove('is-open');
+          document.removeEventListener('keydown', onKey);
+          window.setTimeout(function () {
+            if (backdrop.parentNode) backdrop.parentNode.removeChild(backdrop);
+          }, 200);
+        }
+        function onKey(event) { if (event.key === 'Escape') close(); }
+        backdrop.addEventListener('click', function (event) {
+          if (event.target === backdrop || event.target.closest('[data-close]')) close();
+          if (event.target.closest('[data-ok]')) {
+            if (!opts.onOk || opts.onOk(backdrop) !== false) close();
+          }
+        });
+        document.addEventListener('keydown', onKey);
+      }
+
+      function cancelSubscription() {
+        App.confirm({
+          title: 'Cancel subscription?',
+          message: 'Your demo subscription will be marked cancelled. You can choose a plan again from Profile at any time.',
+          confirmText: 'Cancel Subscription',
+          cancelText: 'Keep Subscription',
+          tone: 'danger'
+        }).then(function (ok) {
+          if (!ok) return;
+          App.cancelSubscription();
+          renderAll();
+          App.toast('Subscription cancelled (demo)', 'warn');
+        });
+      }
+
+      function renderSetup() {
+        var setup = App.setupState();
+        var airport = App.airport();
+        var uni = App.university();
+        var campus = App.campus();
+        var rows = [];
+        if (!App.isExistingMode()) {
+          rows.push({
+            key: 'airport', icon: 'plane', title: 'Arrival airport',
+            value: airport ? airport.name : 'Not selected',
+            meta: airport ? airport.city + ' · ' + airport.code : 'Choose your arrival airport',
+            can: true
+          });
+        }
+        rows.push(
+          {
+            key: 'university', icon: 'cap', title: 'University',
+            value: uni ? uni.name : 'Not selected',
+            meta: uni ? uni.type : 'Choose your university',
+            can: true
+          },
+          {
+            key: 'campus', icon: 'map', title: 'Campus',
+            value: campus ? campus.name : 'Not selected',
+            meta: campus ? campus.city + ', ' + campus.state : 'Choose a university first',
+            can: !!(uni && uni.campuses.length > 1)
+          }
+        );
+
+        var panel = document.getElementById('setup-panel');
+        panel.innerHTML = '<div class="card card--pad-sm">' +
+          '<div class="row between"><span class="strong" style="font-size:13px">Setup progress</span>' +
+          '<span class="badge badge--secondary">' + setup.doneCount + ' of ' + setup.total + '</span></div>' +
+          '<div class="progress-track mt-8"><div class="progress-track__bar" style="width:' + setup.percent + '%"></div></div>' +
+          '<p class="xs muted mt-8">' + (setup.next ? 'Next: ' + App.esc(setup.next.title) : 'All setup steps complete.') + '</p>' +
+          (App.isExistingMode() ? '<p class="xs muted" style="margin-top:4px">Airport arrival guidance is not included in Existing Student Mode.</p>' : '') +
+          '<div class="list mt-8">' + rows.map(function (row) {
+            return '<div class="list__item">' +
+              '<span class="menu-icon">' + App.icon(row.icon, 16) + '</span>' +
+              '<span class="grow"><span class="list__title" style="display:block">' + App.esc(row.title) + '</span>' +
+              '<span class="list__meta">' + App.esc(row.value) + '</span>' +
+              '<span class="list__meta" style="display:block">' + App.esc(row.meta) + '</span></span>' +
+              (row.can ? '<button type="button" class="btn btn--xs btn--outline" data-setup="' + row.key +
+                '">Change</button>' : '') + '</div>';
+          }).join('') + '</div>' +
+          '<a class="btn btn--outline btn--block mt-12" href="getting-started.html">Open Full Setup &amp; Checklist</a>' +
+          '</div>';
+
+        panel.querySelectorAll('[data-setup]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var key = btn.getAttribute('data-setup');
+            if (key === 'airport') {
+              App.pickAirport().then(function (id) {
+                if (!id) return;
+                App.chooseAirport(id);
+                renderAll();
+                var selected = App.airport();
+                App.toast(selected.short + ' selected', 'ok');
+              });
+            }
+            if (key === 'university') {
+              App.pickUniversity().then(function (uniId) {
+                if (!uniId) return;
+                var chosen = App.university(uniId);
+                window.setTimeout(function () {
+                  App.chooseUniversity(chosen).then(function (campusId) {
+                    if (!campusId) return;
+                    renderAll();
+                    App.toast(chosen.short + ' selected', 'ok');
+                  });
+                }, 220);
+              });
+            }
+            if (key === 'campus') {
+              App.pickCampus(App.university()).then(function (campusId) {
+                if (!campusId) return;
+                App.state.campusId = campusId;
+                App.save();
+                renderAll();
+                App.toast('Campus updated', 'ok');
+              });
+            }
+          });
+        });
+      }
+
+      function renderSaved() {
+        var guideIds = App.state.savedGuides;
+        document.getElementById('saved-guide-count').textContent = guideIds.length + ' saved';
+        var guideBox = document.getElementById('saved-guides');
+        if (!guideIds.length) {
+          guideBox.innerHTML = '<p class="xs muted">No saved guides yet. Open any guide and tap “Save Guide”.</p>';
+        } else {
+          guideBox.innerHTML = '<div class="card card--pad-sm"><div class="list">' + guideIds.map(function (gid) {
+            var guide = App.guide(gid);
+            if (!guide) return '';
+            return '<div class="list__item">' +
+              '<span class="menu-icon">' + App.icon('book', 16) + '</span>' +
+              '<a class="grow" href="' + App.guideHref(gid) + '">' +
+              '<span class="list__title" style="display:block">' + App.esc(guide.title) + '</span>' +
+              '<span class="list__meta">Open saved guide</span></a>' +
+              '<button type="button" class="icon-btn" style="width:32px;height:32px" data-remove-guide="' + gid +
+              '" aria-label="Remove saved guide">' + App.icon('x', 15) + '</button></div>';
+          }).join('') + '</div></div>';
+          guideBox.querySelectorAll('[data-remove-guide]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              App.toggleGuide(btn.getAttribute('data-remove-guide'));
+              renderSaved();
+              App.toast('Guide removed', 'warn');
+            });
+          });
+        }
+
+        var listingIds = App.state.savedListings;
+        document.getElementById('saved-listing-count').textContent = listingIds.length + ' saved';
+        var listingBox = document.getElementById('saved-listings');
+        if (!listingIds.length) {
+          listingBox.innerHTML = '<p class="xs muted">No saved listings yet. Tap the bookmark on a sample listing.</p>';
+          return;
+        }
+        listingBox.innerHTML = '<div class="card card--pad-sm"><div class="list">' + listingIds.map(function (lid) {
+          var listing = window.sampleListingsById[lid];
+          if (!listing) return '';
+          return '<div class="list__item">' +
+            '<span class="menu-icon">' + App.icon('bed', 16) + '</span>' +
+            '<a class="grow" href="accommodation-detail.html?id=' + encodeURIComponent(lid) + '">' +
+            '<span class="list__title" style="display:block">' + App.esc(listing.name) + '</span>' +
+            '<span class="list__meta">' + App.money(listing.rent) + '/month · ' + listing.distanceKm.toFixed(1) + ' km</span></a>' +
+            '<button type="button" class="icon-btn" style="width:32px;height:32px" data-remove-listing="' + lid +
+            '" aria-label="Remove saved listing">' + App.icon('x', 15) + '</button></div>';
+        }).join('') + '</div></div>';
+        listingBox.querySelectorAll('[data-remove-listing]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            App.toggleListing(btn.getAttribute('data-remove-listing'));
+            renderSaved();
+            App.toast('Listing removed', 'warn');
+          });
+        });
+      }
+
+      // ALL_AND_EVENTS
+      function renderAll() {
+        renderHeader();
+        renderSubPanel();
+        renderPersonal();
+        renderSubscriptionActions();
+        renderSetup();
+        renderSaved();
+      }
+
+      document.getElementById('edit-profile').addEventListener('click', function () {
+        var user = App.state.user;
+        openSheet({
+          title: 'Edit Profile',
+          subtitle: 'Update the name and email stored for this demo account.',
+          okText: 'Save Changes',
+          body: '<div class="stack stack--12">' +
+            '<div class="field"><label class="label" for="ef-name">Full Name</label>' +
+            '<input class="input" id="ef-name" type="text" value="' + App.esc(user.name) + '"></div>' +
+            '<div class="field"><label class="label" for="ef-email">Email</label>' +
+            '<input class="input" id="ef-email" type="email" value="' + App.esc(user.email) + '"></div>' +
+            '<div class="field__error" id="ef-err" style="display:none"></div></div>',
+          onOk: function (root) {
+            var name = root.querySelector('#ef-name').value.trim();
+            var email = root.querySelector('#ef-email').value.trim().toLowerCase();
+            var err = root.querySelector('#ef-err');
+            function fail(message) { err.textContent = message; err.style.display = 'block'; }
+            if (name.length < 2) { fail('Enter your full name.'); return false; }
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { fail('Enter a valid email address.'); return false; }
+
+            var users = App.users();
+            var currentEmail = App.state.user.email;
+            if (email !== currentEmail && users.some(function (u) { return u.email === email; })) {
+              fail('That email is already used by another demo account.');
+              return false;
+            }
+            users.forEach(function (u) {
+              if (u.email === currentEmail) { u.name = name; u.email = email; }
+            });
+            App.saveUsers(users);
+            App.state.user.name = name;
+            App.state.user.email = email;
+            App.save();
+            renderAll();
+            App.toast('Profile updated', 'ok');
+          }
+        });
+      });
+
+      document.getElementById('change-password').addEventListener('click', function () {
+        openSheet({
+          title: 'Change Password',
+          subtitle: 'Demo accounts are stored in this browser only.',
+          okText: 'Update Password',
+          body: '<div class="stack stack--12">' +
+            '<div class="field"><label class="label" for="pw-current">Current Password</label>' +
+            '<input class="input" id="pw-current" type="password" autocomplete="current-password"></div>' +
+            '<div class="field"><label class="label" for="pw-new">New Password</label>' +
+            '<input class="input" id="pw-new" type="password" autocomplete="new-password" placeholder="At least 6 characters"></div>' +
+            '<div class="field"><label class="label" for="pw-confirm">Confirm New Password</label>' +
+            '<input class="input" id="pw-confirm" type="password" autocomplete="new-password"></div>' +
+            '<div class="field__error" id="pw-err" style="display:none"></div></div>',
+          onOk: function (root) {
+            var current = root.querySelector('#pw-current').value;
+            var next = root.querySelector('#pw-new').value;
+            var confirm = root.querySelector('#pw-confirm').value;
+            var err = root.querySelector('#pw-err');
+            function fail(message) { err.textContent = message; err.style.display = 'block'; }
+            var users = App.users();
+            var record = users.filter(function (u) { return u.email === App.state.user.email; })[0];
+            if (!record || record.password !== current) { fail('Current password is incorrect.'); return false; }
+            if (next.length < 6) { fail('New password must be at least 6 characters.'); return false; }
+            if (next !== confirm) { fail('New passwords do not match.'); return false; }
+            record.password = next;
+            App.saveUsers(users);
+            App.toast('Password updated', 'ok');
+          }
+        });
+      });
+
+      // LOCATION_AND_LOGOUT
+      document.getElementById('change-university').addEventListener('click', function () {
+        window.location.href = 'university-search.html';
+      });
+
+      document.getElementById('change-airport').addEventListener('click', function () {
+        window.location.href = 'airport-search.html';
+      });
+
+      document.getElementById('change-campus').addEventListener('click', function () {
+        var uni = App.university();
+        if (!uni) {
+          App.toast('Select a university first', 'warn');
+          window.location.href = 'university-search.html';
+          return;
+        }
+        if (uni.campuses.length < 2) {
+          App.toast(uni.short + ' has only one campus in this prototype', 'warn');
+          return;
+        }
+        App.pickCampus(uni).then(function (id) {
+          if (!id) return;
+          App.state.campusId = id;
+          App.save();
+          renderAll();
+          var campus = App.campus();
+          App.toast('Campus changed to ' + (campus ? campus.name : 'selected campus'), 'ok');
+        });
+      });
+
+      document.getElementById('logout-btn').addEventListener('click', function () {
+        App.confirm({
+          title: 'Log out?',
+          message: 'You will return to the sign-in screen. Your demo data stays in this browser.',
+          confirmText: 'Log Out',
+          tone: 'danger'
+        }).then(function (ok) {
+          if (!ok) return;
+          App.logout();
+          window.location.href = 'login.html';
+        });
+      });
+
+      document.getElementById('reset-btn').addEventListener('click', function () {
+        App.confirm({
+          title: 'Reset demo data?',
+          message: 'This removes your demo account, subscription, selections and saved items from this browser. This cannot be undone.',
+          confirmText: 'Reset Everything',
+          tone: 'danger'
+        }).then(function (ok) {
+          if (!ok) return;
+          try {
+            window.localStorage.removeItem('misg.state.v1');
+            window.localStorage.removeItem('misg.users.v1');
+            window.localStorage.removeItem('misg.remember');
+          } catch (err) { /* ignore */ }
+          App.reset();
+          App.saveUsers([]);
+          window.location.href = 'index.html';
+        });
+      });
+
+      renderAll();
+    })();
+  </script>
+
+    })();
+  </script>
+
+    })();
+  </script>
+
+    })();
+  </script>
+
+</body>
+</html>

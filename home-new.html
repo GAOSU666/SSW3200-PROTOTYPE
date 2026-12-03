@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#193D69">
+  <title>New Student Home · Malaysia International Student Guide</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23193D69'/%3E%3Cpath d='M17 45V19h7l8 12 8-12h7v26h-7V31l-8 11-8-11v14z' fill='%23fff'/%3E%3C/svg%3E">
+</head>
+<body data-nav="home">
+  <div class="app">
+    <header class="hero">
+      <div class="hero__inner">
+        <div class="hero__row">
+          <div class="grow">
+            <span class="hero__eyebrow">Welcome to Malaysia!</span>
+            <h1 class="hero__title" id="greeting">Hello, Student</h1>
+            <p class="hero__sub" id="hero-sub">New Student Mode</p>
+            <div class="hero-badge-row" id="hero-badges"></div>
+          </div>
+          <div class="row" style="gap:8px">
+            <button class="icon-btn" type="button" id="bell-btn" aria-label="Notifications"
+                    style="background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.24);color:#fff">
+              <span id="bell-icon"></span>
+            </button>
+            <a href="profile.html" class="avatar" id="avatar" aria-label="Open profile">ST</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="screen">
+      <div id="sub-banner"></div>
+
+      <div class="setup-card">
+        <div class="row between">
+          <span class="strong" style="font-size:14px">Getting Started</span>
+          <span class="badge badge--secondary" id="progress-label">0 of 5</span>
+        </div>
+        <div class="progress-track mt-8">
+          <div class="progress-track__bar" id="progress-bar" style="width:0%"></div>
+        </div>
+        <p class="small muted mt-8" id="next-step">Next: Choose your arrival airport</p>
+        <div class="row wrap mt-8" style="gap:6px" id="setup-chips"></div>
+        <a class="btn btn--block mt-12" href="getting-started.html">Open Getting Started</a>
+      </div>
+
+      <section class="section">
+        <div class="section__head">
+          <h2 class="section__title">Quick Guides</h2>
+          <a class="section__link" href="explore.html">Explore <span id="explore-chevron"></span></a>
+        </div>
+        <div class="quick-grid">
+          <a class="quick-tile" href="airport-search.html" id="tile-arrival">
+            <span class="quick-tile__icon quick-tile__icon--arrival" id="tile-arrival-icon"></span>
+            <span class="quick-tile__title">Arrival Guide</span>
+            <span class="quick-tile__desc">Airport arrival instructions</span>
+          </a>
+          <a class="quick-tile" href="guide.html?id=admission_guide">
+            <span class="quick-tile__icon quick-tile__icon--study" id="tile-admission-icon"></span>
+            <span class="quick-tile__title">Admission Guide</span>
+            <span class="quick-tile__desc">Offer, visa &amp; registration</span>
+          </a>
+          <a class="quick-tile" href="accommodation.html">
+            <span class="quick-tile__icon quick-tile__icon--housing" id="tile-bed-icon"></span>
+            <span class="quick-tile__title">Accommodation</span>
+            <span class="quick-tile__desc">Find nearby housing</span>
+          </a>
+          <a class="quick-tile" href="campus-navigation.html">
+            <span class="quick-tile__icon quick-tile__icon--campus" id="tile-map-icon"></span>
+            <span class="quick-tile__title">Campus Navigation</span>
+            <span class="quick-tile__desc">Explore your university</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section__head">
+          <h2 class="section__title">University Services</h2>
+          <a class="section__link" href="university-services.html">All <span id="home-services-chevron"></span></a>
+        </div>
+        <div class="card">
+          <div class="list">
+            <a class="list__item" href="university-services.html#academic">
+              <span class="menu-icon menu-icon--book" id="home-svc-academic"></span>
+              <span class="grow"><span class="list__title" style="display:block">Course Registration &amp; Changes</span>
+              <span class="list__meta">Add, drop, change, repeat, credit transfer</span></span>
+              <span class="list__chevron" data-chev="1"></span>
+            </a>
+            <a class="list__item" href="university-services.html#assessment">
+              <span class="menu-icon menu-icon--presentation" id="home-svc-assessment"></span>
+              <span class="grow"><span class="list__title" style="display:block">Examination &amp; Results</span>
+              <span class="list__meta">Resit, timetable, results, appeals</span></span>
+              <span class="list__chevron" data-chev="1"></span>
+            </a>
+            <a class="list__item" href="guide.html?id=visa_renewal">
+              <span class="menu-icon menu-icon--visa" id="home-svc-visa"></span>
+              <span class="grow"><span class="list__title" style="display:block">Visa Renewal</span>
+              <span class="list__meta">Included in New Student Mode</span></span>
+              <span class="list__chevron" data-chev="1"></span>
+            </a>
+            <a class="list__item" href="guide.html?id=insurance">
+              <span class="menu-icon menu-icon--medical" id="home-svc-insurance"></span>
+              <span class="grow"><span class="list__title" style="display:block">Student Insurance</span>
+              <span class="list__meta">Health cover requirements</span></span>
+              <span class="list__chevron" data-chev="1"></span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="nearby-section">
+        <div class="section__head">
+          <h2 class="section__title">Nearby Services</h2>
+          <span class="xs muted" id="nearby-campus"></span>
+        </div>
+        <div id="nearby"></div>
+      </section>
+
+      <p class="xs muted center mt-20" style="line-height:1.6">
+        Prototype for demonstration. Always verify airport, visa and university information with official sources.
+      </p>
+    </main>
+  </div>
+
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/data-core.js"></script>
+  <script src="assets/js/data-universities.js"></script>
+  <script src="assets/js/data-places.js"></script>
+  <script src="assets/js/data-guides.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      if (!App.requireAuth()) return;
+      if (App.state.mode === 'existing') { window.location.replace('home-existing.html'); return; }
+
+      var state = App.state;
+      var user = state.user;
+      var airport = App.airport();
+      var uni = App.university();
+      var campus = App.campus();
+      var sub = App.activeSub();
+
+      function initials(name) {
+        return String(name || 'Student').trim().split(/\s+/).slice(0, 2).map(function (part) {
+          return part.charAt(0).toUpperCase();
+        }).join('');
+      }
+
+      document.getElementById('greeting').textContent = 'Hello, ' + (user.name.split(/\s+/)[0] || 'Student');
+      document.getElementById('avatar').textContent = initials(user.name);
+      document.getElementById('hero-sub').textContent = 'New Student Mode · ' + App.money(window.PLANS.new.price) + '/month';
+      document.getElementById('bell-icon').innerHTML = App.icon('bell', 19);
+      document.getElementById('explore-chevron').innerHTML = App.icon('chevronRight', 14);
+      document.getElementById('tile-arrival-icon').innerHTML = App.icon('plane', 19);
+      document.getElementById('tile-admission-icon').innerHTML = App.icon('cap', 19);
+      document.getElementById('home-services-chevron').innerHTML = App.icon('chevronRight', 14);
+      document.getElementById('home-svc-academic').innerHTML = App.icon('book', 17);
+      document.getElementById('home-svc-assessment').innerHTML = App.icon('presentation', 17);
+      document.getElementById('home-svc-visa').innerHTML = App.icon('shield', 17);
+      document.getElementById('home-svc-insurance').innerHTML = App.icon('medical', 17);
+      document.querySelectorAll('[data-chev]').forEach(function (el) {
+        el.innerHTML = App.icon('chevronRight', 17);
+      });
+      document.getElementById('tile-bed-icon').innerHTML = App.icon('bed', 19);
+      document.getElementById('tile-map-icon').innerHTML = App.icon('map', 19);
+
+      var badges = ['<span class="badge badge--solid">' + App.icon('checkCircle', 12) + ' New Student</span>'];
+      if (sub) badges.push('<span class="badge badge--solid">Active · ' + App.money(sub.price) + '/mo</span>');
+      else badges.push('<span class="badge badge--solid" style="background:rgba(255,196,120,.2)">Subscription inactive</span>');
+      if (airport) badges.push('<span class="badge badge--solid">' + App.icon('plane', 12) + ' ' + App.esc(airport.code) + '</span>');
+      if (uni) badges.push('<span class="badge badge--solid">' + App.icon('cap', 12) + ' ' + App.esc(uni.short) + '</span>');
+      document.getElementById('hero-badges').innerHTML = badges.join('');
+
+      document.getElementById('bell-btn').addEventListener('click', function () {
+        App.toast('No new notifications in this demo.', 'ok');
+      });
+
+      if (!sub) {
+        document.getElementById('sub-banner').innerHTML =
+          '<div class="notice notice--warn mt-16"><span class="notice__icon">' + App.icon('alert', 16) + '</span>' +
+          '<span class="grow">Your subscription is inactive. Choose a plan to keep using guided support.<br>' +
+          '<a class="btn btn--xs btn--outline mt-8" href="mode-selection.html">Choose a plan</a></span></div>';
+      }
+
+      document.getElementById('tile-arrival').setAttribute('href', airport ? 'airport-guide.html' : 'airport-search.html');
+
+      var setup = App.setupState();
+      document.getElementById('progress-label').textContent = setup.doneCount + ' of ' + setup.total;
+      document.getElementById('progress-bar').style.width = setup.percent + '%';
+      document.getElementById('next-step').textContent = setup.next
+        ? 'Next: ' + setup.next.title
+        : 'All setup steps complete — your guide is ready.';
+      var setupChips = [];
+      if (airport) setupChips.push('<span class="badge badge--secondary">' + App.icon('plane', 12) + ' ' + App.esc(airport.code) + '</span>');
+      if (uni) setupChips.push('<span class="badge badge--secondary">' + App.icon('cap', 12) + ' ' + App.esc(uni.short) + '</span>');
+      if (campus) setupChips.push('<span class="badge badge--outline">' + App.esc(campus.name) + '</span>');
+      document.getElementById('setup-chips').innerHTML = setupChips.length ? setupChips.join('') :
+        '<span class="xs muted">No airport or university selected yet.</span>';
+
+      // Nearby services
+
+      var nearby = document.getElementById('nearby');
+      if (!uni) {
+        nearby.innerHTML = '<div class="empty"><div class="empty__icon">' + App.icon('location', 22) + '</div>' +
+          '<div class="empty__title">Select your university</div>' +
+          '<p class="empty__text">Select your university to explore nearby services.</p>' +
+          '<a class="btn btn--sm mt-12" href="university-search.html">Search universities</a></div>';
+        document.getElementById('nearby-campus').textContent = '';
+      } else {
+        document.getElementById('nearby-campus').textContent = campus ? campus.name : uni.short;
+        var accommodationCount = window.ACCOMMODATIONS.filter(function (a) { return a.campusId === state.campusId; }).length;
+        var tiles = [
+          { label: 'Nearby Accommodation', meta: accommodationCount + ' sample listings', href: 'accommodation.html', icon: 'bed' },
+          { label: 'Nearby Restaurants', meta: 'Food & drinks', href: 'businesses.html?cat=food', icon: 'food' },
+          { label: 'Nearby Halal Food', meta: 'Halal options', href: 'businesses.html?cat=halal', icon: 'halal' },
+          { label: 'Nearby Clinics', meta: 'Health services', href: 'businesses.html?cat=clinic', icon: 'medical' },
+          { label: 'Nearby Supermarkets', meta: 'Daily groceries', href: 'businesses.html?cat=supermarket', icon: 'cart' }
+        ];
+        nearby.innerHTML = '<div class="tile-row">' + tiles.map(function (tile) {
+          return '<a class="info-tile" href="' + tile.href + '"><span class="info-tile__top">' +
+            '<span class="info-tile__icon">' + App.icon(tile.icon, 18) + '</span>' +
+            App.icon('chevronRight', 15) + '</span>' +
+            '<span class="info-tile__title">' + App.esc(tile.label) + '</span>' +
+            '<span class="info-tile__meta">' + App.esc(tile.meta) + '</span></a>';
+        }).join('') + '</div>' +
+        '<div class="notice mt-12"><span class="notice__icon">' + App.icon('info', 15) + '</span>' +
+        '<span>All nearby listings are sample data for this prototype, not real businesses.</span></div>';
+      }
+    })();
+  </script>
+
+</body>
+</html>

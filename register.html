@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#193D69">
+  <title>Register · Malaysia International Student Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23193D69'/%3E%3Cpath d='M17 45V19h7l8 12 8-12h7v26h-7V31l-8 11-8-11v14z' fill='%23fff'/%3E%3C/svg%3E">
+</head>
+<body data-nav="none">
+  <div class="app">
+    <header class="auth-top">
+      <div class="auth-brand">
+        <span class="brand-mark" id="brand-mark"></span>
+        <span>
+          <span class="auth-brand__name">Malaysia International Student Guide</span><br>
+          <span class="auth-brand__slogan">One Platform, Everything You Need.</span>
+        </span>
+      </div>
+      <div class="auth-heading">
+        <h1>Create Account</h1>
+        <p>Start your Malaysian student journey with one guide for arrival, university and daily life.</p>
+      </div>
+    </header>
+
+    <main class="auth-body">
+      <section class="auth-card">
+        <form id="register-form" novalidate>
+          <div class="stack stack--12">
+            <div class="field" id="f-name">
+              <label class="label" for="name">Full Name</label>
+              <input class="input" id="name" name="name" type="text" autocomplete="name"
+                     placeholder="As shown in your passport" required>
+              <p class="field__error" id="e-name">Enter your full name (at least 2 characters).</p>
+            </div>
+
+            <div class="field" id="f-email">
+              <label class="label" for="email">Email Address</label>
+              <input class="input" id="email" name="email" type="email" inputmode="email"
+                     autocomplete="email" placeholder="you@example.com" required>
+              <p class="field__error" id="e-email">Enter a valid email address.</p>
+            </div>
+
+            <div class="field" id="f-password">
+              <label class="label" for="password">Password</label>
+              <input class="input" id="password" name="password" type="password"
+                     autocomplete="new-password" placeholder="At least 6 characters" required>
+              <p class="field__hint">Use at least 6 characters. This is a demo account — do not reuse a real password.</p>
+              <p class="field__error" id="e-password">Password must be at least 6 characters.</p>
+            </div>
+
+            <div class="field" id="f-confirm">
+              <label class="label" for="confirm">Confirm Password</label>
+              <input class="input" id="confirm" name="confirm" type="password"
+                     autocomplete="new-password" placeholder="Re-enter your password" required>
+              <p class="field__error" id="e-confirm">Passwords do not match.</p>
+            </div>
+
+            <div class="field" id="f-university">
+              <label class="label" for="university">University <span class="label__optional">(optional — you can choose later)</span></label>
+              <select class="select" id="university" name="university">
+                <option value="">I'll select my university later</option>
+              </select>
+              <p class="field__hint">Selecting a university now helps load nearby accommodation and services sooner.</p>
+            </div>
+
+            <label class="checkbox">
+              <input type="checkbox" id="terms">
+              <span>I understand this is a demo prototype and that guidance should be verified with official sources.</span>
+            </label>
+            <p class="field__error" id="e-terms" style="display:none">Please confirm to continue.</p>
+
+            <div id="register-alert" class="notice notice--danger hide" role="alert"></div>
+
+            <button type="submit" class="btn btn--block">Create Account</button>
+          </div>
+        </form>
+
+        <p class="auth-alt">Already have an account? <a href="login.html">Sign In</a></p>
+        <div class="demo-note">
+          <strong>Prototype only.</strong> Accounts are stored in your browser (localStorage). No data is sent to a server.
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/data-core.js"></script>
+  <script src="assets/js/data-universities.js"></script>
+  <script src="assets/js/data-places.js"></script>
+  <script src="assets/js/data-guides.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      document.getElementById('brand-mark').innerHTML = App.icon('cap', 24);
+
+      var form = document.getElementById('register-form');
+      var name = document.getElementById('name');
+      var email = document.getElementById('email');
+      var password = document.getElementById('password');
+      var confirm = document.getElementById('confirm');
+      var university = document.getElementById('university');
+      var terms = document.getElementById('terms');
+      var alertBox = document.getElementById('register-alert');
+      var termsError = document.getElementById('e-terms');
+
+      window.UNIVERSITIES.forEach(function (uni) {
+        var option = document.createElement('option');
+        option.value = uni.id;
+        option.textContent = uni.name + ' (' + uni.short + ')';
+        university.appendChild(option);
+      });
+
+      function fieldError(id, message) {
+        document.getElementById('f-' + id).classList.add('has-error');
+        if (message) document.getElementById('e-' + id).textContent = message;
+      }
+      function clearErrors() {
+        ['name', 'email', 'password', 'confirm'].forEach(function (id) {
+          document.getElementById('f-' + id).classList.remove('has-error');
+        });
+        termsError.style.display = 'none';
+        alertBox.classList.add('hide');
+      }
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        clearErrors();
+        var ok = true;
+        if (name.value.trim().length < 2) { fieldError('name'); ok = false; }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.value.trim())) { fieldError('email'); ok = false; }
+        if (password.value.length < 6) { fieldError('password'); ok = false; }
+        if (confirm.value !== password.value || !confirm.value) { fieldError('confirm'); ok = false; }
+        if (!terms.checked) { termsError.style.display = 'block'; ok = false; }
+        if (!ok) return;
+
+        var result = App.register({ name: name.value, email: email.value, password: password.value });
+        if (!result.ok) {
+          fieldError(result.field || 'email', result.error);
+          return;
+        }
+
+        var selected = window.UNIVERSITIES.filter(function (u) { return u.id === university.value; })[0];
+        var goNext = function () {
+          App.toast('Account created. Choose your mode.', 'ok');
+          window.location.href = 'mode-selection.html';
+        };
+        if (selected) {
+          App.chooseUniversity(selected).then(function (campusId) {
+            if (!campusId && selected.campuses.length > 1) {
+              App.toast('University not set — you can select it later.', 'warn');
+            }
+            goNext();
+          });
+        } else {
+          goNext();
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>

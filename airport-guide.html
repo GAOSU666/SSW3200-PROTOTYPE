@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#193D69">
+  <title>Airport Guide · Malaysia International Student Guide</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23193D69'/%3E%3Cpath d='M17 45V19h7l8 12 8-12h7v26h-7V31l-8 11-8-11v14z' fill='%23fff'/%3E%3C/svg%3E">
+</head>
+<body data-nav="search">
+  <div class="app">
+    <div id="empty-state" class="hide">
+      <header class="appbar appbar--solid">
+        <button class="icon-btn" type="button" data-back data-fallback="search.html" aria-label="Go back"><span class="js-back"></span></button>
+        <div class="grow"><div class="appbar__title">Airport Guide</div></div>
+      </header>
+      <main class="screen">
+        <div class="page-head">
+          <h1 class="page-head__title">No airport selected</h1>
+          <p class="page-head__sub">Please select your arrival airport to view airport-specific guidance.</p>
+        </div>
+        <div class="empty">
+          <div class="empty__icon js-plane"></div>
+          <div class="empty__title">Select your arrival airport</div>
+          <p class="empty__text">Airport arrival, immigration and transport guidance cannot be shown until an airport is selected.</p>
+          <a class="btn mt-12" href="airport-search.html">Search airports</a>
+        </div>
+      </main>
+    </div>
+
+    <div id="guide" class="hide">
+      <header class="hero">
+        <div class="hero__inner">
+          <div class="row between" style="margin-bottom:12px">
+            <button class="icon-btn" type="button" data-back data-fallback="search.html" aria-label="Go back"
+                    style="background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.24);color:#fff">
+              <span class="js-back"></span>
+            </button>
+            <a class="hero-link" href="airport-search.html">Change airport <span class="js-chev"></span></a>
+          </div>
+          <div class="hero__eyebrow" id="hero-code">—</div>
+          <h1 class="hero__title" id="hero-name">—</h1>
+          <p class="hero__sub" id="hero-city">—</p>
+          <div class="hero-badge-row" id="hero-terminals"></div>
+        </div>
+      </header>
+
+      <main class="screen">
+        <div class="card" style="padding:10px;margin-top:-16px;position:relative;z-index:2">
+          <div class="thumb thumb--hero" id="airport-photo" style="min-height:132px">
+            <span class="thumb__label">Illustrative image placeholder</span>
+          </div>
+        </div>
+
+        <div class="chip-row mt-16" id="section-chips">
+          <button type="button" class="chip chip--soft is-active" data-target="overview">Overview</button>
+          <button type="button" class="chip chip--soft" data-target="arrival">Arrival</button>
+          <button type="button" class="chip chip--soft" data-target="immigration">Immigration</button>
+          <button type="button" class="chip chip--soft" data-target="transport">Transport</button>
+          <button type="button" class="chip chip--soft" data-target="to-uni">To University</button>
+          <button type="button" class="chip chip--soft" data-target="services">Services</button>
+        </div>
+
+        <section class="section" id="sec-overview">
+          <div class="section__head"><h2 class="section__title">Airport Overview</h2><span class="badge badge--outline" id="airport-code-badge"></span></div>
+          <div class="card" id="overview-body"></div>
+        </section>
+
+        <section class="section" id="sec-arrival">
+          <div class="section__head"><h2 class="section__title">Arrival Guide</h2><span class="xs muted">5 steps</span></div>
+          <div class="stack stack--10" id="arrival-body"></div>
+        </section>
+
+        <section class="section" id="sec-immigration">
+          <div class="section__head"><h2 class="section__title">Immigration Guide</h2></div>
+          <div class="card" id="immigration-body"></div>
+        </section>
+
+        <section class="section" id="sec-transport">
+          <div class="section__head"><h2 class="section__title">Transportation Guide</h2><span class="xs muted">Airport-specific</span></div>
+          <div class="stack stack--10" id="transport-body"></div>
+        </section>
+
+        <section class="section" id="sec-to-uni">
+          <div class="section__head"><h2 class="section__title">Airport to University</h2></div>
+          <div id="to-uni-body"></div>
+        </section>
+
+        <section class="section" id="sec-services">
+          <div class="section__head"><h2 class="section__title">Airport Services</h2></div>
+          <div id="services-body"></div>
+        </section>
+
+        <p class="xs muted center mt-20" style="line-height:1.6">
+          Airport information is general guidance for this prototype. Confirm facilities, fares and entry requirements with official sources.
+        </p>
+      </main>
+    </div>
+  </div>
+
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/data-core.js"></script>
+  <script src="assets/js/data-universities.js"></script>
+  <script src="assets/js/data-places.js"></script>
+  <script src="assets/js/data-guides.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      if (!App.requireAuth()) return;
+      document.querySelectorAll('.js-back').forEach(function (el) { el.innerHTML = App.icon('arrowLeft', 20); });
+      document.querySelectorAll('.js-chev').forEach(function (el) { el.innerHTML = App.icon('chevronRight', 14); });
+      document.querySelectorAll('.js-plane').forEach(function (el) { el.innerHTML = App.icon('plane', 22); });
+
+      if (App.isExistingMode()) {
+        var gate = document.getElementById('empty-state');
+        gate.classList.remove('hide');
+        gate.querySelector('.screen').innerHTML =
+          '<div class="page-head"><h1 class="page-head__title">Airport guide not included</h1>' +
+          '<p class="page-head__sub">Airport arrival, immigration and transport guidance is part of New Student Mode (RM50/month).</p></div>' +
+          '<div class="empty"><div class="empty__icon">' + App.icon('plane', 22) + '</div>' +
+          '<div class="empty__title">Existing Student Mode</div>' +
+          '<p class="empty__text">Your plan focuses on university services, course registration, examinations and campus life.</p>' +
+          '<a class="btn mt-12" href="university-guide.html">Open university guide</a>' +
+          '<a class="btn btn--outline btn--block mt-8" href="profile.html">View plan &amp; change mode</a></div>';
+        return;
+      }
+
+      var airport = App.airport();
+      if (!airport) {
+        document.getElementById('empty-state').classList.remove('hide');
+        return;
+      }
+      document.getElementById('guide').classList.remove('hide');
+      App.markVisited('airportGuide', airport.id);
+
+      document.getElementById('hero-code').textContent = airport.code + ' · ' + airport.state.toUpperCase();
+      document.getElementById('hero-name').textContent = airport.name;
+      document.getElementById('hero-city').textContent = airport.city + ', ' + airport.state;
+      document.getElementById('hero-terminals').innerHTML = airport.terminals.map(function (t) {
+        return '<span class="badge badge--solid">' + App.esc(t) + '</span>';
+      }).join('');
+      document.getElementById('airport-code-badge').textContent = airport.code;
+
+      var photo = document.getElementById('airport-photo');
+      photo.className = 'thumb thumb--hero' + (airport.theme > 1 ? ' thumb--' + airport.theme : '');
+      photo.innerHTML = '<span class="thumb__icon-wrap">' + App.icon('plane', 34) +
+        '<span class="xs strong">' + App.esc(airport.short) + '</span></span>' +
+        '<span class="thumb__label">Illustrative image placeholder</span>';
+
+      document.getElementById('overview-body').innerHTML =
+        '<p style="font-size:12.5px;line-height:1.6;color:#3F5167">' + App.esc(airport.overview) + '</p>' +
+        '<div class="divider-line"></div>' +
+        '<div class="label" style="margin-bottom:6px">Terminals</div>' +
+        '<div class="row wrap" style="gap:6px">' + airport.terminals.map(function (t) {
+          return '<span class="tag">' + App.esc(t) + '</span>';
+        }).join('') + '</div>' +
+        '<div class="label mt-16" style="margin-bottom:8px">Airport facilities</div>' +
+        '<ul class="doc-list">' + airport.facilities.map(function (f) {
+          return '<li><span class="doc-list__tick">' + App.icon('check', 14) + '</span><span>' + App.esc(f) + '</span></li>';
+        }).join('') + '</ul>' +
+        '<div class="notice notice--warn mt-12"><span class="notice__icon">' + App.icon('alert', 15) + '</span>' +
+        '<span>' + App.esc(airport.facilitiesNote) + '</span></div>' +
+        '<a class="link-row mt-12" href="' + App.esc(airport.official.url) + '" target="_blank" rel="noopener noreferrer">' +
+        '<span class="icon-square">' + App.icon('globe', 16) + '</span>' +
+        '<span class="grow"><span>' + App.esc(airport.official.label) + '</span>' +
+        '<span class="link-row__url">' + App.esc(airport.official.url) + '</span></span>' +
+        App.icon('external', 15) + '</a>' +
+        '<div class="notice mt-12"><span class="notice__icon">' + App.icon('info', 15) + '</span>' +
+        '<span><strong>Tip:</strong> ' + App.esc(airport.tip) + '</span></div>';
+
+      document.getElementById('arrival-body').innerHTML = airport.arrivalSteps.map(function (step, index) {
+        return '<div class="guide-step"><span class="guide-step__num">' + (index + 1) + '</span>' +
+          '<div><div class="guide-step__title">' + App.esc(step.t) + '</div>' +
+          '<div class="guide-step__desc">' + App.esc(step.d) + '</div></div></div>';
+      }).join('');
+
+      // IMMIGRATION_AND_REST
+      document.getElementById('immigration-body').innerHTML =
+        '<p class="small muted" style="line-height:1.6">Prepare these documents before you reach the immigration counter. Requirements depend on nationality and visa category.</p>' +
+        '<ul class="doc-list mt-12">' + airport.immigration.docs.map(function (doc) {
+          return '<li><span class="doc-list__tick">' + App.icon('shield', 14) + '</span><span>' + App.esc(doc) + '</span></li>';
+        }).join('') + '</ul>' +
+        '<div class="notice notice--warn mt-12"><span class="notice__icon">' + App.icon('alert', 15) + '</span>' +
+        '<span>' + App.esc(airport.immigration.note) + '</span></div>' +
+        '<div class="row wrap mt-12" style="gap:8px">' +
+        '<a class="link-row grow" href="https://www.imi.gov.my/" target="_blank" rel="noopener noreferrer">' +
+        '<span class="icon-square">' + App.icon('globe', 16) + '</span><span class="grow"><span>Immigration Department</span>' +
+        '<span class="link-row__url">imi.gov.my</span></span>' + App.icon('external', 15) + '</a>' +
+        '<a class="link-row grow" href="https://educationmalaysia.gov.my/" target="_blank" rel="noopener noreferrer">' +
+        '<span class="icon-square">' + App.icon('globe', 16) + '</span><span class="grow"><span>EMGS</span>' +
+        '<span class="link-row__url">educationmalaysia.gov.my</span></span>' + App.icon('external', 15) + '</a>' +
+        '</div>';
+
+      document.getElementById('transport-body').innerHTML = airport.transport.map(function (t) {
+        var linkHtml = (t.link && t.link.url && t.link.url.indexOf('http') === 0)
+          ? '<a class="link-row mt-8" href="' + App.esc(t.link.url) + '" target="_blank" rel="noopener noreferrer">' +
+            '<span class="icon-square">' + App.icon('ticket', 15) + '</span><span class="grow"><span>' + App.esc(t.link.label) + '</span>' +
+            '<span class="link-row__url">' + App.esc(t.link.url) + '</span></span>' + App.icon('external', 14) + '</a>'
+          : '<div class="xs muted mt-8">' + App.esc(t.link ? t.link.label : '') + '</div>';
+        return '<div class="card card--pad-sm">' +
+          '<div class="row between"><span class="strong" style="font-size:13px">' + App.esc(t.name) + '</span>' +
+          '<span class="badge badge--outline">' + App.esc(airport.code) + '</span></div>' +
+          '<p class="small muted mt-4" style="line-height:1.55">' + App.esc(t.desc) + '</p>' +
+          '<div class="kv"><span class="kv__key">Destination</span><span class="kv__val">' + App.esc(t.destination) + '</span></div>' +
+          '<div class="kv"><span class="kv__key">Estimated cost</span><span class="kv__val">Refer to operator</span></div>' +
+          '<p class="xs muted mt-8">' + App.esc(t.note) + '</p>' + linkHtml + '</div>';
+      }).join('');
+
+      // TO_UNIVERSITY_AND_SERVICES
+      var uni = App.university();
+      var campus = App.campus();
+      var toUni = document.getElementById('to-uni-body');
+      if (!uni) {
+        toUni.innerHTML = '<div class="empty"><div class="empty__icon">' + App.icon('cap', 22) + '</div>' +
+          '<div class="empty__title">Select your university</div>' +
+          '<p class="empty__text">Please select your university to view the airport-to-university travel guide.</p>' +
+          '<a class="btn btn--sm mt-12" href="university-search.html">Search universities</a></div>';
+      } else {
+        var campusName = campus ? campus.name : uni.name;
+        toUni.innerHTML =
+          '<div class="card">' +
+          '<div class="kv"><span class="kv__key">Selected airport</span><span class="kv__val">' + App.esc(airport.name) + '</span></div>' +
+          '<div class="kv"><span class="kv__key">Selected university</span><span class="kv__val">' + App.esc(uni.name) + '</span></div>' +
+          '<div class="kv"><span class="kv__key">Campus</span><span class="kv__val">' + App.esc(campusName) + '</span></div>' +
+          '<div class="kv"><span class="kv__key">Suggested route</span><span class="kv__val">' + App.esc(airport.short) + ' → ' + App.esc(uni.short) + '</span></div>' +
+          '</div>' +
+          '<div class="stack stack--10 mt-12">' +
+          '<div class="guide-step"><span class="guide-step__num">' + App.icon('plane', 14) + '</span><div>' +
+          '<div class="guide-step__title">Arrive and clear arrival formalities</div>' +
+          '<div class="guide-step__desc">Complete immigration, baggage and customs at ' + App.esc(airport.short) + ' before entering the arrival hall.</div></div></div>' +
+          '<div class="guide-step"><span class="guide-step__num">' + App.icon('route', 14) + '</span><div>' +
+          '<div class="guide-step__title">Take your chosen transport</div>' +
+          '<div class="guide-step__desc">Use a train, bus, taxi, e-hailing or university pickup. Confirm the fare and drop-off point before travelling.</div></div></div>' +
+          '<div class="guide-step"><span class="guide-step__num">' + App.icon('cap', 14) + '</span><div>' +
+          '<div class="guide-step__title">Arrive at ' + App.esc(campusName) + '</div>' +
+          '<div class="guide-step__desc">Report to the International Student Office or your accommodation with your documents.</div></div></div>' +
+          '</div>' +
+          '<div class="map-card mt-12"><div class="campus-map" style="height:168px">' +
+          '<div style="position:absolute;left:26%;top:64%;width:46%;height:2px;background:repeating-linear-gradient(90deg,#3984C6 0 6px,transparent 6px 12px);transform:rotate(-20deg);transform-origin:left center;z-index:1"></div>' +
+          '<button type="button" class="map-pin" style="left:22%;top:72%" aria-label="Airport">A</button>' +
+          '<button type="button" class="map-pin" style="left:74%;top:40%" aria-label="University">B</button>' +
+          '<span class="map-attrib">Illustrative map</span></div>' +
+          '<div class="map-caption"><span>A · ' + App.esc(airport.short) + ' → B · ' + App.esc(uni.short) + '</span>' +
+          '<a class="section__link" href="https://www.openstreetmap.org/search?query=' + encodeURIComponent(uni.campuses[0].mapQuery) + '" target="_blank" rel="noopener noreferrer">View on map ' + App.icon('external', 12) + '</a></div></div>' +
+          '<div class="notice mt-12"><span class="notice__icon">' + App.icon('info', 15) + '</span>' +
+          '<span>Route and travel time depend on traffic, terminal and campus. Fares are not estimated here — check the operator.</span></div>' +
+          '<a class="btn btn--outline btn--block mt-12" href="university-guide.html">Open university guide</a>';
+      }
+
+      document.getElementById('services-body').innerHTML =
+        '<div class="tile-row">' + airport.services.map(function (s) {
+          return '<div class="info-tile"><span class="info-tile__top">' +
+            '<span class="info-tile__icon">' + App.icon(s.icon, 18) + '</span></span>' +
+            '<span class="info-tile__title">' + App.esc(s.name) + '</span>' +
+            '<span class="info-tile__meta" style="line-height:1.45">' + App.esc(s.desc) + '</span></div>';
+        }).join('') + '</div>' +
+        '<div class="notice notice--warn mt-12"><span class="notice__icon">' + App.icon('alert', 15) + '</span>' +
+        '<span>Facilities differ by airport and terminal. Confirm availability on arrival — this prototype does not reproduce live airport data.</span></div>';
+
+      var chips = document.querySelectorAll('#section-chips [data-target]');
+      chips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          chips.forEach(function (c) { c.classList.remove('is-active'); });
+          chip.classList.add('is-active');
+          var target = document.getElementById('sec-' + chip.getAttribute('data-target'));
+          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+    })();
+  </script>
+
+</body>
+</html>

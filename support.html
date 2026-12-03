@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#193D69">
+  <title>Support · Malaysia International Student Guide</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23193D69'/%3E%3Cpath d='M17 45V19h7l8 12 8-12h7v26h-7V31l-8 11-8-11v14z' fill='%23fff'/%3E%3C/svg%3E">
+</head>
+<body data-nav="support">
+  <div class="app">
+    <header class="hero">
+      <div class="hero__inner">
+        <div class="row between" style="margin-bottom:12px">
+          <span class="hero__eyebrow">Human Support</span>
+          <span class="badge badge--solid">Demo</span>
+        </div>
+        <h1 class="hero__title">How Can We Help You?</h1>
+        <p class="hero__sub">Browse FAQs or send a question to the student support team. In this prototype, submissions are simulated.</p>
+      </div>
+    </header>
+
+    <main class="screen">
+      <div class="setup-card">
+        <div class="stack stack--10">
+          <a class="search-entry" href="#faq">
+            <span class="search-entry__icon" id="faq-icon"></span>
+            <span class="grow"><span class="search-entry__label">Quick answers</span>
+            <span class="search-entry__value">Browse frequently asked questions</span></span>
+            <span class="search-entry__chevron" id="faq-chev"></span>
+          </a>
+          <a class="search-entry" href="mailto:support@example.edu?subject=Student%20Guide%20Support">
+            <span class="search-entry__icon" id="mail-icon"></span>
+            <span class="grow"><span class="search-entry__label">Email support</span>
+            <span class="search-entry__value">support@example.edu (demo address)</span></span>
+            <span class="search-entry__chevron" id="mail-chev"></span>
+          </a>
+          <a class="search-entry" href="tel:+60312345678">
+            <span class="search-entry__icon" id="phone-icon"></span>
+            <span class="grow"><span class="search-entry__label">Support line · demo</span>
+            <span class="search-entry__value">+60 3-1234 5678</span></span>
+            <span class="search-entry__chevron" id="phone-chev"></span>
+          </a>
+          <p class="xs muted">Demo support numbers and email addresses are placeholders, not real contact channels.</p>
+        </div>
+      </div>
+
+      <section class="section" id="faq">
+        <div class="section__head"><h2 class="section__title">Frequently Asked Questions</h2></div>
+        <div id="faq-list"></div>
+      </section>
+
+      <section class="section" id="ask">
+        <div class="section__head"><h2 class="section__title">Submit a Question</h2></div>
+        <div class="card">
+          <form id="support-form" novalidate>
+            <div class="stack stack--12">
+              <div class="field" id="f-name">
+                <label class="label" for="s-name">Full Name</label>
+                <input class="input" id="s-name" type="text" autocomplete="name" placeholder="Your full name" required>
+                <p class="field__error">Enter your full name.</p>
+              </div>
+              <div class="field" id="f-email">
+                <label class="label" for="s-email">Email</label>
+                <input class="input" id="s-email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required>
+                <p class="field__error">Enter a valid email address.</p>
+              </div>
+              <div class="field" id="f-category">
+                <label class="label" for="s-category">Select Category</label>
+                <select class="select" id="s-category" required>
+                  <option value="">Choose a support category</option>
+                </select>
+                <p class="field__error">Select a category.</p>
+              </div>
+              <div class="field" id="f-message">
+                <label class="label" for="s-message">Describe Your Problem</label>
+                <textarea class="textarea" id="s-message" placeholder="Tell us what you need help with. Include your university and campus if relevant." required></textarea>
+                <p class="field__error">Please describe your question (at least 20 characters).</p>
+              </div>
+              <div id="support-alert" class="notice notice--danger hide" role="alert"></div>
+              <button type="submit" class="btn btn--block" id="submit-btn">Submit Question</button>
+              <p class="xs muted center">Simulated submission — no message is sent to a real support team.</p>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <section id="support-success" class="hide">
+        <div class="success-wrap">
+          <div class="success-ring" id="success-icon"></div>
+          <h2 class="success-title">Request Submitted</h2>
+          <p class="success-text">Your request has been submitted successfully.</p>
+          <div class="receipt" id="support-receipt"></div>
+          <div class="notice notice--ok mt-16" style="text-align:left">
+            <span class="notice__icon" id="success-note-icon"></span>
+            <span>This is a simulated submission. Nothing was sent to a real support team.</span>
+          </div>
+          <div class="stack stack--8 mt-20">
+            <button class="btn btn--outline btn--block" type="button" id="another-btn">Submit Another Question</button>
+            <a class="btn btn--block" href="explore.html">Browse Guides</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="recent-section">
+        <div class="section__head"><h2 class="section__title">Your Recent Requests</h2><span class="xs muted" id="recent-count"></span></div>
+        <div id="recent"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/data-core.js"></script>
+  <script src="assets/js/data-universities.js"></script>
+  <script src="assets/js/data-places.js"></script>
+  <script src="assets/js/data-guides.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      if (!App.requireAuth()) return;
+      document.getElementById('faq-icon').innerHTML = App.icon('book', 19);
+      document.getElementById('mail-icon').innerHTML = App.icon('mail', 19);
+      document.getElementById('faq-chev').innerHTML = App.icon('chevronRight', 18);
+      document.getElementById('mail-chev').innerHTML = App.icon('external', 16);
+      document.getElementById('phone-icon').innerHTML = App.icon('phone', 19);
+      document.getElementById('phone-chev').innerHTML = App.icon('chevronRight', 18);
+      document.getElementById('success-icon').innerHTML = App.icon('check', 38);
+      document.getElementById('success-note-icon').innerHTML = App.icon('info', 16);
+
+      document.getElementById('faq-list').innerHTML = window.FAQS.map(function (item) {
+        return '<details class="faq"><summary>' + App.esc(item.q) + '</summary>' +
+          '<div class="faq__body">' + App.esc(item.a) + '</div></details>';
+      }).join('');
+
+      var name = document.getElementById('s-name');
+      var email = document.getElementById('s-email');
+      var category = document.getElementById('s-category');
+      var message = document.getElementById('s-message');
+      var form = document.getElementById('support-form');
+      var btn = document.getElementById('submit-btn');
+      var alertBox = document.getElementById('support-alert');
+      var askSection = document.getElementById('ask');
+      var successSection = document.getElementById('support-success');
+
+      window.SUPPORT_CATEGORIES.forEach(function (item) {
+        var option = document.createElement('option');
+        option.value = item;
+        option.textContent = item;
+        category.appendChild(option);
+      });
+
+      name.value = App.state.user.name;
+      email.value = App.state.user.email;
+
+      function clearErrors() {
+        ['name', 'email', 'category', 'message'].forEach(function (id) {
+          document.getElementById('f-' + id).classList.remove('has-error');
+        });
+        alertBox.classList.add('hide');
+      }
+      function fieldError(id) {
+        document.getElementById('f-' + id).classList.add('has-error');
+      }
+
+      function renderRecent() {
+        var requests = App.state.supportRequests || [];
+        document.getElementById('recent-count').textContent = requests.length ? requests.length + ' saved' : '';
+        var box = document.getElementById('recent');
+        if (!requests.length) {
+          box.innerHTML = '<p class="xs muted">No requests yet. Submitted questions appear here (stored in this browser).</p>';
+          return;
+        }
+        box.innerHTML = '<div class="stack stack--8">' + requests.slice(0, 4).map(function (req) {
+          return '<div class="card card--pad-sm"><div class="row between">' +
+            '<span class="badge badge--secondary">' + App.esc(req.category) + '</span>' +
+            '<span class="xs muted">' + App.formatDate(req.createdAt) + '</span></div>' +
+            '<p class="small mt-8" style="line-height:1.5">' + App.esc(req.message) + '</p>' +
+            '<div class="row between mt-8"><span class="xs muted">Simulated submission</span>' +
+            '<span class="badge badge--ok">Received</span></div></div>';
+        }).join('') + '</div>';
+      }
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        clearErrors();
+        var ok = true;
+        if (name.value.trim().length < 2) { fieldError('name'); ok = false; }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.value.trim())) { fieldError('email'); ok = false; }
+        if (!category.value) { fieldError('category'); ok = false; }
+        if (message.value.trim().length < 20) { fieldError('message'); ok = false; }
+        if (!ok) return;
+
+        btn.disabled = true;
+        btn.innerHTML = '<span class="btn__spinner" aria-hidden="true"></span><span>Sending…</span>';
+        window.setTimeout(function () {
+          var req = App.addSupportRequest({
+            name: name.value, email: email.value, category: category.value, message: message.value
+          });
+          document.getElementById('support-receipt').innerHTML =
+            '<div class="kv"><span class="kv__key">Reference</span><span class="kv__val">' + App.esc(req.id.toUpperCase()) + '</span></div>' +
+            '<div class="kv"><span class="kv__key">Category</span><span class="kv__val">' + App.esc(req.category) + '</span></div>' +
+            '<div class="kv"><span class="kv__key">Submitted</span><span class="kv__val">' + App.formatDate(req.createdAt) + '</span></div>' +
+            '<div class="kv"><span class="kv__key">Reply to</span><span class="kv__val">' + App.esc(req.email) + '</span></div>';
+          askSection.classList.add('hide');
+          successSection.classList.remove('hide');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          btn.disabled = false;
+          btn.textContent = 'Submit Question';
+          message.value = '';
+          category.value = '';
+          renderRecent();
+          App.toast('Request submitted (simulated)', 'ok');
+        }, 900);
+      });
+
+      document.getElementById('another-btn').addEventListener('click', function () {
+        successSection.classList.add('hide');
+        askSection.classList.remove('hide');
+        document.getElementById('faq').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      renderRecent();
+    })();
+  </script>
+
+</body>
+</html>

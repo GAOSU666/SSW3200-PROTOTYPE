@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#193D69">
+  <title>Payment · Malaysia International Student Guide</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23193D69'/%3E%3Cpath d='M17 45V19h7l8 12 8-12h7v26h-7V31l-8 11-8-11v14z' fill='%23fff'/%3E%3C/svg%3E">
+</head>
+<body data-nav="none">
+  <div class="app">
+    <header class="appbar appbar--solid">
+      <button class="icon-btn" type="button" data-back data-fallback="subscription.html" aria-label="Go back">
+        <span id="back-icon"></span>
+      </button>
+      <div class="grow">
+        <div class="appbar__title">Payment</div>
+        <div class="appbar__sub">Step 3 of 3 · Confirm</div>
+      </div>
+      <span class="badge badge--warn">Demo</span>
+    </header>
+
+    <main class="screen">
+      <section id="payment-view">
+        <div class="page-head">
+          <h1 class="page-head__title">Confirm your subscription</h1>
+          <p class="page-head__sub">Review the plan and complete the simulated payment.</p>
+        </div>
+
+        <div class="notice notice--warn">
+          <span class="notice__icon" id="demo-icon"></span>
+          <span><strong>Simulated payment.</strong> No bank or payment provider is connected. Do not enter real card details.</span>
+        </div>
+
+        <section class="card mt-16" id="order-summary"></section>
+
+        <form id="payment-form" class="mt-16" novalidate>
+          <h2 style="font-size:15px;margin-bottom:10px">Payment method</h2>
+          <div class="card card--pad-sm" style="display:flex;align-items:center;gap:10px">
+            <span class="icon-square" id="card-icon"></span>
+            <span class="grow">
+              <span class="strong" style="display:block;font-size:13px">Credit / Debit Card</span>
+              <span class="xs muted">Demo card entry — not processed</span>
+            </span>
+            <span class="badge badge--ok">Selected</span>
+          </div>
+
+          <div class="stack stack--12 mt-16">
+            <div class="field" id="f-holder">
+              <label class="label" for="holder">Cardholder Name</label>
+              <input class="input" id="holder" name="holder" type="text" autocomplete="cc-name"
+                     placeholder="Name as printed on the card">
+              <p class="field__error" id="e-holder">Enter the cardholder name.</p>
+            </div>
+
+            <div class="field" id="f-number">
+              <label class="label" for="number">Card Number</label>
+              <div class="input-group">
+                <span class="input-group__icon" id="num-icon"></span>
+                <input class="input" id="number" name="number" type="text" inputmode="numeric"
+                       autocomplete="cc-number" placeholder="4242 4242 4242 4242" maxlength="19">
+              </div>
+              <p class="field__hint">Demo number: 4242 4242 4242 4242</p>
+              <p class="field__error" id="e-number">Enter a 16-digit demo card number.</p>
+            </div>
+
+            <div class="row" style="align-items:flex-start;gap:10px">
+              <div class="field grow" id="f-expiry">
+                <label class="label" for="expiry">Expiry Date</label>
+                <input class="input" id="expiry" name="expiry" type="text" inputmode="numeric"
+                       autocomplete="cc-exp" placeholder="MM/YY" maxlength="5">
+                <p class="field__error" id="e-expiry">Enter a valid future expiry date.</p>
+              </div>
+              <div class="field grow" id="f-cvv">
+                <label class="label" for="cvv">CVV</label>
+                <input class="input" id="cvv" name="cvv" type="text" inputmode="numeric"
+                       autocomplete="cc-csc" placeholder="123" maxlength="4">
+                <p class="field__error" id="e-cvv">Enter 3–4 digits.</p>
+              </div>
+            </div>
+
+            <div id="payment-alert" class="notice notice--danger hide" role="alert"></div>
+
+            <button type="submit" class="btn btn--block" id="pay-btn">Confirm Payment</button>
+            <p class="xs muted center">By confirming, you activate a demo subscription stored in this browser.</p>
+          </div>
+        </form>
+      </section>
+
+      <section id="success-view" class="hide">
+        <div class="success-wrap">
+          <div class="success-ring" id="success-icon"></div>
+          <h1 class="success-title">Payment Successful</h1>
+          <p class="success-text">Your subscription is now active.</p>
+          <div class="receipt" id="receipt"></div>
+          <div class="notice notice--ok mt-16" style="text-align:left">
+            <span class="notice__icon" id="success-note-icon"></span>
+            <span>This is a demo activation. No money was transferred and no real subscription exists.</span>
+          </div>
+          <div class="stack stack--8 mt-20">
+            <a class="btn btn--block" id="home-btn" href="home-new.html">Start Using the Guide</a>
+            <a class="btn btn--outline btn--block" href="profile.html">View Subscription in Profile</a>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/data-core.js"></script>
+  <script src="assets/js/data-universities.js"></script>
+  <script src="assets/js/data-places.js"></script>
+  <script src="assets/js/data-guides.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      if (!App.requireAuth()) return;
+      document.getElementById('back-icon').innerHTML = App.icon('arrowLeft', 20);
+      document.getElementById('demo-icon').innerHTML = App.icon('alert', 16);
+      document.getElementById('card-icon').innerHTML = App.icon('card', 18);
+      document.getElementById('num-icon').innerHTML = App.icon('card', 18);
+      document.getElementById('success-icon').innerHTML = App.icon('check', 38);
+
+      var mode = App.state.pendingMode || App.qs('mode') || App.state.mode || 'new';
+      if (!window.PLANS[mode]) mode = 'new';
+      var plan = window.PLANS[mode];
+
+      document.getElementById('order-summary').innerHTML =
+        '<div class="row between" style="margin-bottom:10px">' +
+        '<h2 style="font-size:15px">Order summary</h2><span class="demo-badge">Sample plan</span></div>' +
+        '<div class="kv"><span class="kv__key">Selected mode</span><span class="kv__val">' + App.esc(plan.name) + '</span></div>' +
+        '<div class="kv"><span class="kv__key">Subscription plan</span><span class="kv__val">Monthly · ' + App.esc(plan.shortName) + '</span></div>' +
+        '<div class="kv"><span class="kv__key">Monthly price</span><span class="kv__val">' + App.money(plan.price) + '</span></div>' +
+        '<div class="kv"><span class="kv__key">Billing</span><span class="kv__val">Simulated · no auto-renewal</span></div>';
+
+      var form = document.getElementById('payment-form');
+      var holder = document.getElementById('holder');
+      var number = document.getElementById('number');
+      var expiry = document.getElementById('expiry');
+      var cvv = document.getElementById('cvv');
+      var payBtn = document.getElementById('pay-btn');
+      var alertBox = document.getElementById('payment-alert');
+      var paymentView = document.getElementById('payment-view');
+      var successView = document.getElementById('success-view');
+
+      holder.value = App.state.user.name;
+
+      function digitsOnly(value) { return String(value).replace(/\D/g, ''); }
+
+      number.addEventListener('input', function () {
+        var digits = digitsOnly(number.value).slice(0, 16);
+        number.value = digits.replace(/(.{4})/g, '$1 ').trim();
+      });
+
+      expiry.addEventListener('input', function () {
+        var digits = digitsOnly(expiry.value).slice(0, 4);
+        expiry.value = digits.length > 2 ? digits.slice(0, 2) + '/' + digits.slice(2) : digits;
+      });
+
+      cvv.addEventListener('input', function () {
+        cvv.value = digitsOnly(cvv.value).slice(0, 4);
+      });
+
+      function fieldError(id) { document.getElementById('f-' + id).classList.add('has-error'); }
+      function clearErrors() {
+        ['holder', 'number', 'expiry', 'cvv'].forEach(function (id) {
+          document.getElementById('f-' + id).classList.remove('has-error');
+        });
+        alertBox.classList.add('hide');
+      }
+
+      function expiryIsValid(value) {
+        var parts = value.split('/');
+        if (parts.length !== 2 || parts[0].length !== 2 || parts[1].length !== 2) return false;
+        var month = parseInt(parts[0], 10);
+        var year = parseInt(parts[1], 10) + 2000;
+        if (month < 1 || month > 12) return false;
+        return new Date(year, month, 1) > new Date();
+      }
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        clearErrors();
+        var ok = true;
+        if (holder.value.trim().length < 2) { fieldError('holder'); ok = false; }
+        if (digitsOnly(number.value).length !== 16) { fieldError('number'); ok = false; }
+        if (!expiryIsValid(expiry.value)) { fieldError('expiry'); ok = false; }
+        if (digitsOnly(cvv.value).length < 3) { fieldError('cvv'); ok = false; }
+        if (!ok) return;
+
+        payBtn.disabled = true;
+        payBtn.innerHTML = '<span class="btn__spinner" aria-hidden="true"></span><span>Processing…</span>';
+
+        window.setTimeout(function () {
+          var sub = App.activateSubscription(mode);
+          if (!sub) {
+            payBtn.disabled = false;
+            payBtn.textContent = 'Confirm Payment';
+            alertBox.textContent = 'Something went wrong activating the demo subscription.';
+            alertBox.classList.remove('hide');
+            return;
+          }
+          document.getElementById('receipt').innerHTML =
+            '<div class="kv"><span class="kv__key">Status</span><span class="kv__val"><span class="badge badge--ok">Active</span></span></div>' +
+            '<div class="kv"><span class="kv__key">Selected mode</span><span class="kv__val">' + App.esc(plan.name) + '</span></div>' +
+            '<div class="kv"><span class="kv__key">Subscription plan</span><span class="kv__val">Monthly · ' + App.esc(plan.shortName) + '</span></div>' +
+            '<div class="kv"><span class="kv__key">Monthly price</span><span class="kv__val">' + App.money(plan.price) + '</span></div>' +
+            '<div class="kv"><span class="kv__key">Payment method</span><span class="kv__val">Demo card •••• ' + digitsOnly(number.value).slice(-4) + '</span></div>' +
+            '<div class="kv"><span class="kv__key">Reference</span><span class="kv__val">' + App.esc(sub.reference) + '</span></div>' +
+            '<div class="kv"><span class="kv__key">Started</span><span class="kv__val">' + App.formatDate(sub.startedAt) + '</span></div>' +
+            '<div class="kv"><span class="kv__key">Auto-renewal</span><span class="kv__val">Off (demo)</span></div>';
+
+          document.getElementById('home-btn').setAttribute('href', App.homeHref());
+          paymentView.classList.add('hide');
+          successView.classList.remove('hide');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          App.toast('Demo subscription activated', 'ok');
+        }, 1100);
+      });
+    })();
+  </script>
+
+</body>
+</html>

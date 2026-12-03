@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#193D69">
+  <title>Getting Started · Malaysia International Student Guide</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23193D69'/%3E%3Cpath d='M17 45V19h7l8 12 8-12h7v26h-7V31l-8 11-8-11v14z' fill='%23fff'/%3E%3C/svg%3E">
+</head>
+<body data-nav="home">
+  <div class="app">
+    <header class="appbar appbar--solid">
+      <button class="icon-btn" type="button" data-back data-fallback="home-new.html" aria-label="Go back"><span id="back-icon"></span></button>
+      <div class="grow">
+        <div class="appbar__title">Getting Started</div>
+        <div class="appbar__sub">Setup &amp; location</div>
+      </div>
+      <a class="icon-btn" href="profile.html" aria-label="Open profile"><span id="profile-icon"></span></a>
+    </header>
+
+    <main class="screen">
+      <div class="page-head">
+        <h1 class="page-head__title">Set up your guide</h1>
+        <p class="page-head__sub" id="setup-intro">Choose your arrival airport and university. Airport guidance, accommodation, nearby services and the campus map all follow these two selections.</p>
+      </div>
+
+      <section class="card" id="progress-card">
+        <div class="row between">
+          <span class="strong" style="font-size:13px">Setup progress</span>
+          <span class="badge badge--secondary" id="progress-badge">0 of 5</span>
+        </div>
+        <div class="progress-track mt-12" role="progressbar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" id="progress-track">
+          <div class="progress-track__bar" id="progress-bar" style="width:0%"></div>
+        </div>
+        <p class="small muted mt-8" id="progress-text">Start with your arrival airport.</p>
+      </section>
+
+      <section class="section" id="airport">
+        <div class="section__head">
+          <h2 class="section__title">1 · Arrival Airport</h2>
+          <span class="badge" id="airport-status">Not set</span>
+        </div>
+        <div class="card">
+          <div id="airport-current"></div>
+          <div id="airport-editor" class="mt-12 hide">
+            <div class="search-bar">
+              <span class="search-bar__icon" id="airport-search-icon"></span>
+              <input class="input" id="gs-airport-q" type="search" placeholder="Search airport name, city or code..." aria-label="Search airports">
+              <button class="search-bar__clear" type="button" aria-label="Clear search"><span id="airport-clear-icon"></span></button>
+            </div>
+            <div class="mt-12" id="airport-results"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="university">
+        <div class="section__head">
+          <h2 class="section__title" id="university-heading">2 · University &amp; Campus</h2>
+          <span class="badge" id="university-status">Not set</span>
+        </div>
+        <div class="card">
+          <div id="university-current"></div>
+          <div id="university-editor" class="mt-12 hide">
+            <div class="search-bar">
+              <span class="search-bar__icon" id="university-search-icon"></span>
+              <input class="input" id="gs-university-q" type="search" placeholder="Search university, campus or city..." aria-label="Search universities">
+              <button class="search-bar__clear" type="button" aria-label="Clear search"><span id="university-clear-icon"></span></button>
+            </div>
+            <div class="mt-12" id="university-results"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section__head">
+          <h2 class="section__title" id="checklist-heading">3 · Checklist</h2>
+          <span class="xs muted" id="checklist-count"></span>
+        </div>
+        <div class="card">
+          <div class="steps" id="steps"></div>
+        </div>
+      </section>
+
+      <div class="action-foot" id="next-foot"></div>
+
+      <div class="notice mt-16">
+        <span class="notice__icon" id="note-icon"></span>
+        <span>Your airport and university are independent. Changing one does not change the other, and no nearby information is assumed until you make a selection.</span>
+      </div>
+    </main>
+  </div>
+
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/data-core.js"></script>
+  <script src="assets/js/data-universities.js"></script>
+  <script src="assets/js/data-places.js"></script>
+  <script src="assets/js/data-guides.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/search-ui.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      if (!App.requireAuth()) return;
+
+      document.getElementById('back-icon').innerHTML = App.icon('arrowLeft', 20);
+      document.getElementById('profile-icon').innerHTML = App.icon('user', 19);
+      document.getElementById('airport-search-icon').innerHTML = App.icon('search', 18);
+      document.getElementById('university-search-icon').innerHTML = App.icon('search', 18);
+      document.getElementById('airport-clear-icon').innerHTML = App.icon('x', 15);
+      document.getElementById('university-clear-icon').innerHTML = App.icon('x', 15);
+      document.getElementById('note-icon').innerHTML = App.icon('info', 15);
+
+      var airportEditor = document.getElementById('airport-editor');
+      var universityEditor = document.getElementById('university-editor');
+      var existingMode = App.isExistingMode();
+
+      if (existingMode) {
+        document.getElementById('airport').classList.add('hide');
+        document.getElementById('setup-intro').textContent =
+          'Choose your university and campus. Your admission, accommodation and campus services follow this selection.';
+        document.getElementById('university-heading').textContent = '1 · University & Campus';
+        document.getElementById('checklist-heading').textContent = '2 · Checklist';
+      }
+
+      function openAirportEditor() {
+        airportEditor.classList.remove('hide');
+        document.getElementById('airport').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        window.setTimeout(function () { document.getElementById('gs-airport-q').focus(); }, 260);
+      }
+      function openUniversityEditor() {
+        universityEditor.classList.remove('hide');
+        document.getElementById('university').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        window.setTimeout(function () { document.getElementById('gs-university-q').focus(); }, 260);
+      }
+
+      function renderProgress() {
+        var setup = App.setupState();
+        document.getElementById('progress-badge').textContent = setup.doneCount + ' of ' + setup.total;
+        document.getElementById('progress-bar').style.width = setup.percent + '%';
+        document.getElementById('progress-track').setAttribute('aria-valuenow', String(setup.doneCount));
+        document.getElementById('progress-text').textContent = setup.next
+          ? 'Next: ' + setup.next.title
+          : 'All setup steps complete.';
+        document.getElementById('checklist-count').textContent = setup.doneCount + '/' + setup.total + ' done';
+        return setup;
+      }
+
+      function renderAirport() {
+        var airport = App.airport();
+        var status = document.getElementById('airport-status');
+        status.textContent = airport ? 'Selected' : 'Not set';
+        status.className = 'badge ' + (airport ? 'badge--ok' : 'badge--warn');
+
+        var box = document.getElementById('airport-current');
+        if (!airport) {
+          box.innerHTML = '<div class="empty" style="padding:16px 12px">' +
+            '<div class="empty__icon">' + App.icon('plane', 20) + '</div>' +
+            '<div class="empty__title">No airport selected</div>' +
+            '<p class="empty__text">Choose the airport you will arrive at to unlock its arrival guide.</p>' +
+            '<button type="button" class="btn btn--sm mt-12" id="start-airport">Search airports</button></div>';
+        } else {
+          box.innerHTML =
+            '<div class="row row--top" style="gap:10px">' +
+            '<span class="icon-square">' + App.icon('plane', 17) + '</span>' +
+            '<div class="grow"><div class="strong" style="font-size:13.5px">' + App.esc(airport.name) + '</div>' +
+            '<div class="xs muted" style="margin-top:2px">' +
+            App.esc(airport.city + ', ' + airport.state + ' · ' + airport.code) + '</div>' +
+            '<div class="xs muted" style="margin-top:2px">' + App.esc(airport.terminals.join(' · ')) + '</div></div></div>' +
+            '<div class="row mt-12" style="gap:8px">' +
+            '<a class="btn btn--sm btn--outline grow" href="airport-guide.html">Open Guide</a>' +
+            '<button type="button" class="btn btn--sm grow" id="change-airport">Change Airport</button></div>';
+        }
+
+        var start = document.getElementById('start-airport');
+        if (start) start.addEventListener('click', openAirportEditor);
+        var change = document.getElementById('change-airport');
+        if (change) change.addEventListener('click', openAirportEditor);
+      }
+
+      // UNIVERSITY_AND_FOOT
+      function renderUniversity() {
+        var uni = App.university();
+        var campus = App.campus();
+        var status = document.getElementById('university-status');
+        status.textContent = uni ? 'Selected' : 'Not set';
+        status.className = 'badge ' + (uni ? 'badge--ok' : 'badge--warn');
+
+        var box = document.getElementById('university-current');
+        if (!uni) {
+          box.innerHTML = '<div class="empty" style="padding:16px 12px">' +
+            '<div class="empty__icon">' + App.icon('cap', 20) + '</div>' +
+            '<div class="empty__title">No university selected</div>' +
+            '<p class="empty__text">Select your university and campus to unlock admission, accommodation and campus information.</p>' +
+            '<button type="button" class="btn btn--sm mt-12" id="start-university">Search universities</button></div>';
+        } else {
+          box.innerHTML =
+            '<div class="row row--top" style="gap:10px">' +
+            '<span class="avatar" style="width:38px;height:38px;font-size:11px;background:#2F72AE">' +
+            App.esc(uni.initials) + '</span>' +
+            '<div class="grow"><div class="strong" style="font-size:13.5px">' + App.esc(uni.name) + '</div>' +
+            '<div class="xs muted" style="margin-top:2px">' +
+            App.esc(campus ? campus.name + ' · ' + campus.city : 'No campus selected') + '</div>' +
+            (campus ? '<div class="xs muted" style="margin-top:2px">' + App.esc(campus.address) + '</div>' : '') +
+            '</div></div>' +
+            '<div class="row mt-12" style="gap:8px;flex-wrap:wrap">' +
+            '<a class="btn btn--sm btn--outline grow" href="university-guide.html">Open Guide</a>' +
+            (uni.campuses.length > 1 ? '<button type="button" class="btn btn--sm btn--outline grow" id="change-campus">Change Campus</button>' : '') +
+            '<button type="button" class="btn btn--sm grow" id="change-university">Change University</button></div>';
+        }
+
+        var start = document.getElementById('start-university');
+        if (start) start.addEventListener('click', openUniversityEditor);
+        var change = document.getElementById('change-university');
+        if (change) change.addEventListener('click', openUniversityEditor);
+        var changeCampus = document.getElementById('change-campus');
+        if (changeCampus) {
+          changeCampus.addEventListener('click', function () {
+            App.pickCampus(uni).then(function (campusId) {
+              if (!campusId) return;
+              App.state.campusId = campusId;
+              App.save();
+              renderAll();
+              var updated = App.campus();
+              App.toast('Campus changed to ' + (updated ? updated.name : 'selected campus'), 'ok');
+            });
+          });
+        }
+      }
+
+      function renderSteps(setup) {
+        document.getElementById('steps').innerHTML = setup.steps.map(function (step, index) {
+          var cls = 'step-item' + (step.done ? ' is-done' : '');
+          return '<div class="' + cls + '">' +
+            '<div class="step-item__num">' + (step.done ? App.icon('check', 13) : (index + 1)) + '</div>' +
+            '<div class="step-item__body"><div class="step-item__title">' + App.esc(step.title) + '</div>' +
+            '<div class="step-item__meta">' + App.esc(step.desc) + '</div>' +
+            '<div class="step-item__action"><a class="btn btn--xs btn--outline" href="' + step.href + '">' +
+            App.esc(step.action) + '</a></div></div></div>';
+        }).join('');
+      }
+
+      function renderFoot(setup) {
+        var foot = document.getElementById('next-foot');
+        if (setup.next) {
+          foot.innerHTML = '<a class="btn btn--block" href="' + setup.next.href + '">Next: ' +
+            App.esc(setup.next.title) + '</a>' +
+            '<a class="btn btn--outline btn--block mt-8" href="' + App.homeHref() + '">Save &amp; Return Home</a>' +
+            '<p class="action-foot__hint">Selections save automatically on this device.</p>';
+        } else {
+          foot.innerHTML = '<div class="row" style="gap:8px"><span class="badge badge--ok">Setup complete</span>' +
+            '<span class="xs muted">Your guide is personalised.</span></div>' +
+            '<a class="btn btn--block mt-12" href="' + App.homeHref() + '">Go to Home</a>';
+        }
+      }
+
+      function renderAll() {
+        var setup = renderProgress();
+        renderAirport();
+        renderUniversity();
+        renderSteps(setup);
+        renderFoot(setup);
+      }
+
+      SearchUI.bindSearchInput(document.getElementById('gs-airport-q'), function (value) {
+        SearchUI.renderAirports(document.getElementById('airport-results'), value, function (id) {
+          var selected = App.airport(id);
+          App.chooseAirport(id);
+          airportEditor.classList.add('hide');
+          document.getElementById('gs-airport-q').value = '';
+          renderAll();
+          App.toast(selected.short + ' selected', 'ok');
+        });
+      });
+
+      SearchUI.bindSearchInput(document.getElementById('gs-university-q'), function (value) {
+        SearchUI.renderUniversities(document.getElementById('university-results'), value, function (uni) {
+          App.chooseUniversity(uni).then(function (campusId) {
+            if (!campusId) return;
+            universityEditor.classList.add('hide');
+            document.getElementById('gs-university-q').value = '';
+            renderAll();
+            App.toast(uni.short + ' selected', 'ok');
+          });
+        });
+      });
+
+      renderAll();
+
+      if (!existingMode && window.location.hash === '#airport') openAirportEditor();
+      if (window.location.hash === '#university') openUniversityEditor();
+    })();
+  </script>
+
+</body>
+</html>

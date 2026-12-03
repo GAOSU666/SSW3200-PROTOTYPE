@@ -35,14 +35,19 @@
       <div id="sub-banner"></div>
 
       <div class="setup-card">
-        <a class="search-entry" href="university-search.html" id="university-entry">
-          <span class="search-entry__icon" id="university-icon"></span>
-          <span class="grow">
-            <span class="search-entry__label">University search</span>
-            <span class="search-entry__value is-empty" id="university-value">Select or change your university</span>
-          </span>
-          <span class="search-entry__chevron" id="university-chevron"></span>
-        </a>
+        <div class="setup-line">
+          <a class="search-entry" href="getting-started.html#university" id="university-entry">
+            <span class="search-entry__icon" id="university-icon"></span>
+            <span class="grow">
+              <span class="search-entry__label">University search</span>
+              <span class="search-entry__value is-empty" id="university-value">Select or change your university</span>
+            </span>
+            <span class="search-entry__chevron" id="university-chevron"></span>
+          </a>
+          <button type="button" class="icon-btn hide" id="home-clear-university" aria-label="Clear university selection">
+            <span id="home-clear-university-icon"></span>
+          </button>
+        </div>
         <div style="height:10px"></div>
         <a class="search-entry" href="campus-navigation.html" id="campus-entry">
           <span class="search-entry__icon" id="campus-icon"></span>
@@ -141,7 +146,7 @@
             <a class="list__item" href="getting-started.html">
               <span class="menu-icon menu-icon--setup" id="more-setup"></span>
               <span class="grow"><span class="list__title" style="display:block">Getting Started</span>
-              <span class="list__meta">Airport, university and campus setup</span></span>
+              <span class="list__meta">Select or clear your university and campus</span></span>
               <span class="list__chevron" data-chev="1"></span>
             </a>
             <a class="list__item" href="accommodation.html" id="more-accommodation">
@@ -202,6 +207,7 @@
       document.getElementById('bell-icon').innerHTML = App.icon('bell', 19);
       document.getElementById('university-icon').innerHTML = App.icon('cap', 19);
       document.getElementById('campus-icon').innerHTML = App.icon('map', 19);
+      document.getElementById('home-clear-university-icon').innerHTML = App.icon('x', 16);
       document.getElementById('university-chevron').innerHTML = App.icon('chevronRight', 18);
       document.getElementById('campus-chevron').innerHTML = App.icon('chevronRight', 18);
       document.getElementById('explore-chevron').innerHTML = App.icon('chevronRight', 14);
@@ -269,12 +275,19 @@
       document.getElementById('more-accommodation').classList.toggle('hide', !hasUni);
       document.getElementById('more-businesses').classList.toggle('hide', !hasUni);
 
+      var clearUniBtn = document.getElementById('home-clear-university');
       if (uni) {
-        document.getElementById('university-entry').setAttribute('href', 'university-guide.html');
+        document.getElementById('university-entry').setAttribute('href', 'getting-started.html#university');
         var uniValue = document.getElementById('university-value');
         uniValue.classList.remove('is-empty');
         uniValue.textContent = uni.name;
+        clearUniBtn.classList.remove('hide');
       }
+      clearUniBtn.addEventListener('click', function () {
+        App.clearUniversity();
+        App.toast('University selection cleared', 'warn');
+        window.setTimeout(function () { window.location.reload(); }, 350);
+      });
       if (campus) {
         var campusValue = document.getElementById('campus-value');
         campusValue.classList.remove('is-empty');

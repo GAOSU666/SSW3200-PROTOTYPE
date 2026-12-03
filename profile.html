@@ -312,7 +312,6 @@
       }
 
       function renderSetup() {
-        var setup = App.setupState();
         var airport = App.airport();
         var uni = App.university();
         var campus = App.campus();
@@ -322,7 +321,7 @@
             key: 'airport', icon: 'plane', title: 'Arrival airport',
             value: airport ? airport.name : 'Not selected',
             meta: airport ? airport.city + ' · ' + airport.code : 'Choose your arrival airport',
-            can: true
+            can: true, selected: !!airport
           });
         }
         rows.push(
@@ -330,7 +329,7 @@
             key: 'university', icon: 'cap', title: 'University',
             value: uni ? uni.name : 'Not selected',
             meta: uni ? uni.type : 'Choose your university',
-            can: true
+            can: true, selected: !!uni
           },
           {
             key: 'campus', icon: 'map', title: 'Campus',
@@ -342,10 +341,8 @@
 
         var panel = document.getElementById('setup-panel');
         panel.innerHTML = '<div class="card card--pad-sm">' +
-          '<div class="row between"><span class="strong" style="font-size:13px">Setup progress</span>' +
-          '<span class="badge badge--secondary">' + setup.doneCount + ' of ' + setup.total + '</span></div>' +
-          '<div class="progress-track mt-8"><div class="progress-track__bar" style="width:' + setup.percent + '%"></div></div>' +
-          '<p class="xs muted mt-8">' + (setup.next ? 'Next: ' + App.esc(setup.next.title) : 'All setup steps complete.') + '</p>' +
+          '<div class="row between"><span class="strong" style="font-size:13px">Your selections</span>' +
+          '<span class="xs muted">Change or clear any time</span></div>' +
           (App.isExistingMode() ? '<p class="xs muted" style="margin-top:4px">Airport arrival guidance is not included in Existing Student Mode.</p>' : '') +
           '<div class="list mt-8">' + rows.map(function (row) {
             return '<div class="list__item">' +
@@ -353,10 +350,14 @@
               '<span class="grow"><span class="list__title" style="display:block">' + App.esc(row.title) + '</span>' +
               '<span class="list__meta">' + App.esc(row.value) + '</span>' +
               '<span class="list__meta" style="display:block">' + App.esc(row.meta) + '</span></span>' +
+              '<span class="row" style="gap:6px;flex:0 0 auto">' +
               (row.can ? '<button type="button" class="btn btn--xs btn--outline" data-setup="' + row.key +
-                '">Change</button>' : '') + '</div>';
+                '">Change</button>' : '') +
+              (row.selected ? '<button type="button" class="btn btn--xs btn--ghost" data-clear="' + row.key +
+                '">Clear</button>' : '') +
+              '</span></div>';
           }).join('') + '</div>' +
-          '<a class="btn btn--outline btn--block mt-12" href="getting-started.html">Open Full Setup &amp; Checklist</a>' +
+          '<a class="btn btn--outline btn--block mt-12" href="getting-started.html">Open selection settings</a>' +
           '</div>';
 
         panel.querySelectorAll('[data-setup]').forEach(function (btn) {
@@ -393,6 +394,16 @@
                 App.toast('Campus updated', 'ok');
               });
             }
+          });
+        });
+
+        panel.querySelectorAll('[data-clear]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var key = btn.getAttribute('data-clear');
+            if (key === 'airport') App.clearAirport();
+            if (key === 'university') App.clearUniversity();
+            renderAll();
+            App.toast(key === 'airport' ? 'Airport selection cleared' : 'University selection cleared', 'warn');
           });
         });
       }

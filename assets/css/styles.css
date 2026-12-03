@@ -1,4 +1,4 @@
-/* =====================================================================
+ /* =====================================================================
    Malaysia International Student Guide — Design System
    Primary Blue #193D69 · Secondary Blue #3984C6 · BG #F4F7FA
    Mobile-first (390 x 844 reference) · Responsive up to desktop
@@ -572,6 +572,8 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 16px 0; }
   box-shadow: 0 12px 28px rgba(20, 36, 59, .12);
   padding: 14px;
 }
+.setup-line { display: flex; gap: 8px; align-items: center; }
+.setup-line .search-entry { flex: 1; min-width: 0; }
 .search-entry {
   display: flex; align-items: center; gap: 11px;
   width: 100%;

@@ -427,6 +427,24 @@
     App.save();
   };
 
+  App.clearAirport = function () {
+    App.state.airportId = null;
+    if (App.state.visited && typeof App.state.visited === 'object') {
+      App.state.visited.airportGuide = null;
+    }
+    App.save();
+  };
+
+  App.clearUniversity = function () {
+    App.state.universityId = null;
+    App.state.campusId = null;
+    if (App.state.visited && typeof App.state.visited === 'object') {
+      App.state.visited.universityGuide = null;
+      App.state.visited.accommodationCampus = null;
+    }
+    App.save();
+  };
+
   App.setupState = function () {
     var airport = App.airport();
     var uni = App.university();

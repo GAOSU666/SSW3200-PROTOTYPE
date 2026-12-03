@@ -35,16 +35,37 @@
       <div id="sub-banner"></div>
 
       <div class="setup-card">
-        <div class="row between">
+        <div class="row between" style="margin-bottom:10px">
           <span class="strong" style="font-size:14px">Getting Started</span>
-          <span class="badge badge--secondary" id="progress-label">0 of 5</span>
+          <span class="xs muted">Select airport &amp; university</span>
         </div>
-        <div class="progress-track mt-8">
-          <div class="progress-track__bar" id="progress-bar" style="width:0%"></div>
+        <div class="setup-line">
+          <a class="search-entry" href="getting-started.html#airport" id="home-airport-entry">
+            <span class="search-entry__icon" id="home-airport-icon"></span>
+            <span class="grow">
+              <span class="search-entry__label">Arrival airport</span>
+              <span class="search-entry__value is-empty" id="home-airport-value">Select arrival airport</span>
+            </span>
+            <span class="search-entry__chevron" id="home-airport-chev"></span>
+          </a>
+          <button type="button" class="icon-btn hide" id="home-clear-airport" aria-label="Clear airport selection">
+            <span id="home-clear-airport-icon"></span>
+          </button>
         </div>
-        <p class="small muted mt-8" id="next-step">Next: Choose your arrival airport</p>
-        <div class="row wrap mt-8" style="gap:6px" id="setup-chips"></div>
-        <a class="btn btn--block mt-12" href="getting-started.html">Open Getting Started</a>
+        <div class="setup-line" style="margin-top:10px">
+          <a class="search-entry" href="getting-started.html#university" id="home-university-entry">
+            <span class="search-entry__icon" id="home-university-icon"></span>
+            <span class="grow">
+              <span class="search-entry__label">University &amp; campus</span>
+              <span class="search-entry__value is-empty" id="home-university-value">Select university and campus</span>
+            </span>
+            <span class="search-entry__chevron" id="home-university-chev"></span>
+          </a>
+          <button type="button" class="icon-btn hide" id="home-clear-university" aria-label="Clear university selection">
+            <span id="home-clear-university-icon"></span>
+          </button>
+        </div>
+        <a class="btn btn--outline btn--block mt-12" href="getting-started.html">Manage selections</a>
       </div>
 
       <div id="selection-prompt"></div>
@@ -157,6 +178,12 @@
       document.getElementById('hero-sub').textContent = 'New Student Mode · ' + App.money(window.PLANS.new.price) + '/month';
       document.getElementById('bell-icon').innerHTML = App.icon('bell', 19);
       document.getElementById('explore-chevron').innerHTML = App.icon('chevronRight', 14);
+      document.getElementById('home-airport-icon').innerHTML = App.icon('plane', 19);
+      document.getElementById('home-airport-chev').innerHTML = App.icon('chevronRight', 18);
+      document.getElementById('home-clear-airport-icon').innerHTML = App.icon('x', 16);
+      document.getElementById('home-university-icon').innerHTML = App.icon('cap', 19);
+      document.getElementById('home-university-chev').innerHTML = App.icon('chevronRight', 18);
+      document.getElementById('home-clear-university-icon').innerHTML = App.icon('x', 16);
       document.getElementById('tile-arrival-icon').innerHTML = App.icon('plane', 19);
       document.getElementById('tile-admission-icon').innerHTML = App.icon('cap', 19);
       document.getElementById('home-services-chevron').innerHTML = App.icon('chevronRight', 14);
@@ -224,18 +251,30 @@
 
       document.getElementById('tile-arrival').setAttribute('href', airport ? 'airport-guide.html' : 'airport-search.html');
 
-      var setup = App.setupState();
-      document.getElementById('progress-label').textContent = setup.doneCount + ' of ' + setup.total;
-      document.getElementById('progress-bar').style.width = setup.percent + '%';
-      document.getElementById('next-step').textContent = setup.next
-        ? 'Next: ' + setup.next.title
-        : 'All setup steps complete — your guide is ready.';
-      var setupChips = [];
-      if (airport) setupChips.push('<span class="badge badge--secondary">' + App.icon('plane', 12) + ' ' + App.esc(airport.code) + '</span>');
-      if (uni) setupChips.push('<span class="badge badge--secondary">' + App.icon('cap', 12) + ' ' + App.esc(uni.short) + '</span>');
-      if (campus) setupChips.push('<span class="badge badge--outline">' + App.esc(campus.name) + '</span>');
-      document.getElementById('setup-chips').innerHTML = setupChips.length ? setupChips.join('') :
-        '<span class="xs muted">No airport or university selected yet.</span>';
+      var airportValue = document.getElementById('home-airport-value');
+      var clearAirportBtn = document.getElementById('home-clear-airport');
+      if (airport) {
+        airportValue.classList.remove('is-empty');
+        airportValue.textContent = airport.short + ' · ' + airport.city;
+        clearAirportBtn.classList.remove('hide');
+      }
+      var uniValue = document.getElementById('home-university-value');
+      var clearUniBtn = document.getElementById('home-clear-university');
+      if (uni) {
+        uniValue.classList.remove('is-empty');
+        uniValue.textContent = uni.name + (campus ? ' · ' + campus.name : '');
+        clearUniBtn.classList.remove('hide');
+      }
+      clearAirportBtn.addEventListener('click', function () {
+        App.clearAirport();
+        App.toast('Airport selection cleared', 'warn');
+        window.setTimeout(function () { window.location.reload(); }, 350);
+      });
+      clearUniBtn.addEventListener('click', function () {
+        App.clearUniversity();
+        App.toast('University selection cleared', 'warn');
+        window.setTimeout(function () { window.location.reload(); }, 350);
+      });
 
       // Nearby services
 

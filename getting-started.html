@@ -22,20 +22,9 @@
 
     <main class="screen">
       <div class="page-head">
-        <h1 class="page-head__title">Set up your guide</h1>
-        <p class="page-head__sub" id="setup-intro">Choose your arrival airport and university. Airport guidance, accommodation, nearby services and the campus map all follow these two selections.</p>
+        <h1 class="page-head__title" id="setup-title">Choose your airport and university</h1>
+        <p class="page-head__sub" id="setup-intro">Choose your arrival airport and university. You can change or clear either selection at any time.</p>
       </div>
-
-      <section class="card" id="progress-card">
-        <div class="row between">
-          <span class="strong" style="font-size:13px">Setup progress</span>
-          <span class="badge badge--secondary" id="progress-badge">0 of 5</span>
-        </div>
-        <div class="progress-track mt-12" role="progressbar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" id="progress-track">
-          <div class="progress-track__bar" id="progress-bar" style="width:0%"></div>
-        </div>
-        <p class="small muted mt-8" id="progress-text">Start with your arrival airport.</p>
-      </section>
 
       <section class="section" id="airport">
         <div class="section__head">
@@ -73,21 +62,9 @@
         </div>
       </section>
 
-      <section class="section">
-        <div class="section__head">
-          <h2 class="section__title" id="checklist-heading">3 · Checklist</h2>
-          <span class="xs muted" id="checklist-count"></span>
-        </div>
-        <div class="card">
-          <div class="steps" id="steps"></div>
-        </div>
-      </section>
-
-      <div class="action-foot" id="next-foot"></div>
-
       <div class="notice mt-16">
         <span class="notice__icon" id="note-icon"></span>
-        <span>Your airport and university are independent. Changing one does not change the other, and no nearby information is assumed until you make a selection.</span>
+        <span>Selections can be changed or cleared at any time. Related guides and nearby services stay hidden until the matching selection is made.</span>
       </div>
     </main>
   </div>
@@ -120,8 +97,8 @@
         document.getElementById('airport').classList.add('hide');
         document.getElementById('setup-intro').textContent =
           'Choose your university and campus. Your admission, accommodation and campus services follow this selection.';
+        document.getElementById('setup-title').textContent = 'Choose your university and campus';
         document.getElementById('university-heading').textContent = '1 · University & Campus';
-        document.getElementById('checklist-heading').textContent = '2 · Checklist';
       }
 
       function openAirportEditor() {
@@ -133,18 +110,6 @@
         universityEditor.classList.remove('hide');
         document.getElementById('university').scrollIntoView({ behavior: 'smooth', block: 'start' });
         window.setTimeout(function () { document.getElementById('gs-university-q').focus(); }, 260);
-      }
-
-      function renderProgress() {
-        var setup = App.setupState();
-        document.getElementById('progress-badge').textContent = setup.doneCount + ' of ' + setup.total;
-        document.getElementById('progress-bar').style.width = setup.percent + '%';
-        document.getElementById('progress-track').setAttribute('aria-valuenow', String(setup.doneCount));
-        document.getElementById('progress-text').textContent = setup.next
-          ? 'Next: ' + setup.next.title
-          : 'All setup steps complete.';
-        document.getElementById('checklist-count').textContent = setup.doneCount + '/' + setup.total + ' done';
-        return setup;
       }
 
       function renderAirport() {
@@ -170,13 +135,24 @@
             '<div class="xs muted" style="margin-top:2px">' + App.esc(airport.terminals.join(' · ')) + '</div></div></div>' +
             '<div class="row mt-12" style="gap:8px">' +
             '<a class="btn btn--sm btn--outline grow" href="airport-guide.html">Open Guide</a>' +
-            '<button type="button" class="btn btn--sm grow" id="change-airport">Change Airport</button></div>';
+            '<button type="button" class="btn btn--sm grow" id="change-airport">Change Airport</button></div>' +
+            '<button type="button" class="btn btn--sm btn--ghost btn--block mt-8" id="clear-airport">' +
+            App.icon('x', 14) + ' Clear airport selection</button>';
         }
 
         var start = document.getElementById('start-airport');
         if (start) start.addEventListener('click', openAirportEditor);
         var change = document.getElementById('change-airport');
         if (change) change.addEventListener('click', openAirportEditor);
+        var clearAirportBtn = document.getElementById('clear-airport');
+        if (clearAirportBtn) {
+          clearAirportBtn.addEventListener('click', function () {
+            App.clearAirport();
+            airportEditor.classList.add('hide');
+            renderAll();
+            App.toast('Airport selection cleared', 'warn');
+          });
+        }
       }
 
       // UNIVERSITY_AND_FOOT
@@ -207,7 +183,9 @@
             '<div class="row mt-12" style="gap:8px;flex-wrap:wrap">' +
             '<a class="btn btn--sm btn--outline grow" href="university-guide.html">Open Guide</a>' +
             (uni.campuses.length > 1 ? '<button type="button" class="btn btn--sm btn--outline grow" id="change-campus">Change Campus</button>' : '') +
-            '<button type="button" class="btn btn--sm grow" id="change-university">Change University</button></div>';
+            '<button type="button" class="btn btn--sm grow" id="change-university">Change University</button></div>' +
+            '<button type="button" class="btn btn--sm btn--ghost btn--block mt-8" id="clear-university">' +
+            App.icon('x', 14) + ' Clear university selection</button>';
         }
 
         var start = document.getElementById('start-university');
@@ -227,40 +205,20 @@
             });
           });
         }
-      }
-
-      function renderSteps(setup) {
-        document.getElementById('steps').innerHTML = setup.steps.map(function (step, index) {
-          var cls = 'step-item' + (step.done ? ' is-done' : '');
-          return '<div class="' + cls + '">' +
-            '<div class="step-item__num">' + (step.done ? App.icon('check', 13) : (index + 1)) + '</div>' +
-            '<div class="step-item__body"><div class="step-item__title">' + App.esc(step.title) + '</div>' +
-            '<div class="step-item__meta">' + App.esc(step.desc) + '</div>' +
-            '<div class="step-item__action"><a class="btn btn--xs btn--outline" href="' + step.href + '">' +
-            App.esc(step.action) + '</a></div></div></div>';
-        }).join('');
-      }
-
-      function renderFoot(setup) {
-        var foot = document.getElementById('next-foot');
-        if (setup.next) {
-          foot.innerHTML = '<a class="btn btn--block" href="' + setup.next.href + '">Next: ' +
-            App.esc(setup.next.title) + '</a>' +
-            '<a class="btn btn--outline btn--block mt-8" href="' + App.homeHref() + '">Save &amp; Return Home</a>' +
-            '<p class="action-foot__hint">Selections save automatically on this device.</p>';
-        } else {
-          foot.innerHTML = '<div class="row" style="gap:8px"><span class="badge badge--ok">Setup complete</span>' +
-            '<span class="xs muted">Your guide is personalised.</span></div>' +
-            '<a class="btn btn--block mt-12" href="' + App.homeHref() + '">Go to Home</a>';
+        var clearUniversityBtn = document.getElementById('clear-university');
+        if (clearUniversityBtn) {
+          clearUniversityBtn.addEventListener('click', function () {
+            App.clearUniversity();
+            universityEditor.classList.add('hide');
+            renderAll();
+            App.toast('University selection cleared', 'warn');
+          });
         }
       }
 
       function renderAll() {
-        var setup = renderProgress();
         renderAirport();
         renderUniversity();
-        renderSteps(setup);
-        renderFoot(setup);
       }
 
       SearchUI.bindSearchInput(document.getElementById('gs-airport-q'), function (value) {

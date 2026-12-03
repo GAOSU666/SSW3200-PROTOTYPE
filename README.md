@@ -115,7 +115,7 @@ The entry page is `index.html`. The app uses relative paths, so it works from a 
 | 21 | Guide details template | `guide.html?id=…` |
 | 22 | Human support | `support.html` |
 | 23 | Profile & subscription | `profile.html` |
-| 24 | Getting Started (setup & checklist) | `getting-started.html` |
+| 24 | Getting Started (airport & university) | `getting-started.html` |
 
 `screens.html` is a screen map of the prototype (useful for a demo walkthrough).
 
@@ -151,8 +151,8 @@ Each page loads the same data + `app.js`, then runs a small page-specific script
 - Login and registration with field validation, remember-me email, simulated auth errors, demo account
 - Mode selection with dynamic pricing (RM50 New Student / RM5 Existing Student)
 - Plan comparison table, Terms acceptance, simulated payment with card formatting and success receipt
-- New/Existing homepages with different content; the full Getting Started setup lives on its own page, with a progress summary on the New Student home
-- Dedicated Getting Started page: search and change arrival airport, university and campus, progress bar and 5-step checklist; the same settings are editable directly from Profile
+- New/Existing homepages with different content; the full Getting Started setup lives on its own page, with direct airport/university selectors and clear actions on the New Student home
+- Dedicated Getting Started page: select or clear your arrival airport, university and campus; no checklist or progress steps. The same selections are editable directly from Profile
 - Airport search by name, city, terminal or IATA code; airport-specific overview, arrival steps, immigration documents, transport, services — available in New Student Mode only (airport pages and search are blocked for Existing Student Mode)
 - Admission & Enrolment guide with 8 steps: accept offer, initial fee payment, student pass application, pre-arrival preparation, airport arrival, medical screening, university registration (including student ID and portal activation) and start of studies — every step opens its own detailed guide
 - Existing Student Mode covers 14 academic service guides: course registration/add/drop/change/repetition, resit and repeat examination, timetable, results, grade review, absence from examination, credit transfer, study plan, academic warning and academic appeal, plus student insurance (31 guides in total)

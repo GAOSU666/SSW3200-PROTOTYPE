@@ -47,28 +47,30 @@
         <a class="btn btn--block mt-12" href="getting-started.html">Open Getting Started</a>
       </div>
 
-      <section class="section">
+      <div id="selection-prompt"></div>
+
+      <section class="section" id="quick-guides-section">
         <div class="section__head">
           <h2 class="section__title">Quick Guides</h2>
           <a class="section__link" href="explore.html">Explore <span id="explore-chevron"></span></a>
         </div>
-        <div class="quick-grid">
+        <div class="quick-grid" id="quick-grid">
           <a class="quick-tile" href="airport-search.html" id="tile-arrival">
             <span class="quick-tile__icon quick-tile__icon--arrival" id="tile-arrival-icon"></span>
             <span class="quick-tile__title">Arrival Guide</span>
             <span class="quick-tile__desc">Airport arrival instructions</span>
           </a>
-          <a class="quick-tile" href="guide.html?id=admission_guide">
+          <a class="quick-tile" href="guide.html?id=admission_guide" id="quick-admission">
             <span class="quick-tile__icon quick-tile__icon--study" id="tile-admission-icon"></span>
             <span class="quick-tile__title">Admission Guide</span>
             <span class="quick-tile__desc">Offer, visa &amp; registration</span>
           </a>
-          <a class="quick-tile" href="accommodation.html">
+          <a class="quick-tile" href="accommodation.html" id="quick-accommodation">
             <span class="quick-tile__icon quick-tile__icon--housing" id="tile-bed-icon"></span>
             <span class="quick-tile__title">Accommodation</span>
             <span class="quick-tile__desc">Find nearby housing</span>
           </a>
-          <a class="quick-tile" href="campus-navigation.html">
+          <a class="quick-tile" href="campus-navigation.html" id="quick-campus">
             <span class="quick-tile__icon quick-tile__icon--campus" id="tile-map-icon"></span>
             <span class="quick-tile__title">Campus Navigation</span>
             <span class="quick-tile__desc">Explore your university</span>
@@ -76,7 +78,7 @@
         </div>
       </section>
 
-      <section class="section">
+      <section class="section" id="services-section">
         <div class="section__head">
           <h2 class="section__title">University Services</h2>
           <a class="section__link" href="university-services.html">All <span id="home-services-chevron"></span></a>
@@ -185,6 +187,40 @@
           '<span class="grow">Your subscription is inactive. Choose a plan to keep using guided support.<br>' +
           '<a class="btn btn--xs btn--outline mt-8" href="mode-selection.html">Choose a plan</a></span></div>';
       }
+
+      var hasUni = App.hasUniversity();
+      var hasAirport = App.hasAirport();
+      var promptButtons = [];
+      if (!hasAirport) {
+        promptButtons.push('<a class="btn btn--sm" href="airport-search.html">Select airport</a>');
+      }
+      if (!hasUni) {
+        promptButtons.push('<a class="btn btn--sm btn--outline" href="university-search.html">Select university</a>');
+      }
+      if (promptButtons.length) {
+        document.getElementById('selection-prompt').innerHTML =
+          '<div class="notice notice--warn mt-16"><span class="notice__icon">' + App.icon('alert', 16) + '</span>' +
+          '<span class="grow"><strong>Please select first.</strong> Some guides and services are hidden until you choose your ' +
+          (!hasAirport && !hasUni ? 'arrival airport and university' :
+            !hasAirport ? 'arrival airport' : 'university and campus') +
+          '.<div class="row wrap mt-8" style="gap:8px">' + promptButtons.join('') + '</div></span></div>';
+      }
+
+      var quickVisible = 0;
+      function toggleQuick(id, show) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        el.classList.toggle('hide', !show);
+        if (show) quickVisible++;
+      }
+      toggleQuick('tile-arrival', hasAirport);
+      toggleQuick('quick-admission', hasUni);
+      toggleQuick('quick-accommodation', hasUni);
+      toggleQuick('quick-campus', hasUni);
+      document.getElementById('quick-guides-section').classList.toggle('hide', quickVisible === 0);
+      document.getElementById('quick-grid').classList.toggle('quick-grid--single', quickVisible === 1);
+      document.getElementById('services-section').classList.toggle('hide', !hasUni);
+      document.getElementById('nearby-section').classList.toggle('hide', !hasUni);
 
       document.getElementById('tile-arrival').setAttribute('href', airport ? 'airport-guide.html' : 'airport-search.html');
 

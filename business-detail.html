@@ -105,6 +105,20 @@
       document.getElementById('demo-icon').innerHTML = App.icon('alert', 16);
       document.getElementById('rating-icon').innerHTML = App.icon('info', 15);
 
+      if (!App.hasUniversity()) {
+        var missing = document.getElementById('missing');
+        missing.classList.remove('hide');
+        var empty = missing.querySelector('.empty');
+        empty.querySelector('.empty__icon').innerHTML = App.icon('cap', 22);
+        empty.querySelector('.empty__title').textContent = 'Select your university first';
+        empty.querySelector('.empty__text').textContent =
+          'Nearby services depend on your university and campus. Select them before viewing a business.';
+        var cta = empty.querySelector('a.btn');
+        cta.setAttribute('href', 'university-search.html');
+        cta.textContent = 'Select university';
+        return;
+      }
+
       var id = App.qs('id');
       var biz = id ? window.businessById[id] : null;
       if (!biz) {

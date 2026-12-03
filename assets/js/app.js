@@ -411,6 +411,8 @@
   /* --------------------------- Getting started ---------------------- */
   App.isExistingMode = function () { return App.state.mode === 'existing'; };
   App.hasAirportAccess = function () { return App.state.mode !== 'existing'; };
+  App.hasAirport = function () { return !!App.airport(); };
+  App.hasUniversity = function () { return !!App.university() && !!App.campus(); };
 
   App.markVisited = function (key, value) {
     if (!App.state.visited || typeof App.state.visited !== 'object') {

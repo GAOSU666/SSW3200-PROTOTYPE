@@ -121,6 +121,20 @@
       document.getElementById('safety-icon').innerHTML = App.icon('shield', 15);
       document.getElementById('missing-icon').innerHTML = App.icon('bed', 22);
 
+      if (!App.hasUniversity()) {
+        var missing = document.getElementById('missing');
+        missing.classList.remove('hide');
+        var empty = missing.querySelector('.empty');
+        empty.querySelector('.empty__icon').innerHTML = App.icon('cap', 22);
+        empty.querySelector('.empty__title').textContent = 'Select your university first';
+        empty.querySelector('.empty__text').textContent =
+          'Accommodation listings depend on your university and campus. Select them before viewing a listing.';
+        var cta = empty.querySelector('a.btn');
+        cta.setAttribute('href', 'university-search.html');
+        cta.textContent = 'Select university';
+        return;
+      }
+
       var id = App.qs('id');
       var listing = id ? window.sampleListingsById[id] : null;
       if (!listing) {

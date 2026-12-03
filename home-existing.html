@@ -54,28 +54,30 @@
         </a>
       </div>
 
-      <section class="section">
+      <div id="selection-prompt"></div>
+
+      <section class="section" id="quick-guides-section">
         <div class="section__head">
           <h2 class="section__title">Quick Guides</h2>
           <a class="section__link" href="explore.html">Explore <span id="explore-chevron"></span></a>
         </div>
-        <div class="quick-grid">
-          <a class="quick-tile" href="university-services.html">
+        <div class="quick-grid" id="quick-grid">
+          <a class="quick-tile" href="university-services.html" id="quick-services">
             <span class="quick-tile__icon quick-tile__icon--services" id="tile-services-icon"></span>
             <span class="quick-tile__title">University Services</span>
             <span class="quick-tile__desc">Academic, exams &amp; support</span>
           </a>
-          <a class="quick-tile" href="accommodation.html">
+          <a class="quick-tile" href="accommodation.html" id="quick-housing">
             <span class="quick-tile__icon quick-tile__icon--housing" id="tile-housing-icon"></span>
             <span class="quick-tile__title">Find Housing</span>
             <span class="quick-tile__desc">Sample housing near campus</span>
           </a>
-          <a class="quick-tile" href="guide.html?id=visa_renewal">
+          <a class="quick-tile" href="guide.html?id=visa_renewal" id="quick-visa">
             <span class="quick-tile__icon quick-tile__icon--visa" id="tile-visa-icon"></span>
             <span class="quick-tile__title">Visa</span>
             <span class="quick-tile__desc">Renewal guidance</span>
           </a>
-          <a class="quick-tile" href="explore.html">
+          <a class="quick-tile" href="explore.html" id="quick-more">
             <span class="quick-tile__icon quick-tile__icon--more" id="tile-more-icon"></span>
             <span class="quick-tile__title">More</span>
             <span class="quick-tile__desc">Search all guides &amp; tools</span>
@@ -91,7 +93,7 @@
         <div id="uni-summary"></div>
       </section>
 
-      <section class="section">
+      <section class="section" id="services-section">
         <div class="section__head">
           <h2 class="section__title">University Services</h2>
           <a class="section__link" href="university-services.html">All services <span id="services-chevron"></span></a>
@@ -142,13 +144,13 @@
               <span class="list__meta">Airport, university and campus setup</span></span>
               <span class="list__chevron" data-chev="1"></span>
             </a>
-            <a class="list__item" href="accommodation.html">
+            <a class="list__item" href="accommodation.html" id="more-accommodation">
               <span class="menu-icon menu-icon--bed" id="more-bed"></span>
               <span class="grow"><span class="list__title" style="display:block">Nearby Accommodation</span>
               <span class="list__meta">Sample listings near your campus</span></span>
               <span class="list__chevron" data-chev="1"></span>
             </a>
-            <a class="list__item" href="businesses.html">
+            <a class="list__item" href="businesses.html" id="more-businesses">
               <span class="menu-icon menu-icon--store" id="more-store"></span>
               <span class="grow"><span class="list__title" style="display:block">Nearby Businesses</span>
               <span class="list__meta">Food · Clinics · Supermarkets</span></span>
@@ -239,6 +241,33 @@
           '<span class="grow">Your subscription is inactive. Choose a plan to keep using guided support.<br>' +
           '<a class="btn btn--xs btn--outline mt-8" href="mode-selection.html">Choose a plan</a></span></div>';
       }
+
+      var hasUni = App.hasUniversity();
+      if (!hasUni) {
+        document.getElementById('selection-prompt').innerHTML =
+          '<div class="notice notice--warn mt-16"><span class="notice__icon">' + App.icon('alert', 16) + '</span>' +
+          '<span class="grow"><strong>Please select first.</strong> University services, housing and visa guides are hidden until you choose your university and campus.' +
+          '<div class="row wrap mt-8" style="gap:8px">' +
+          '<a class="btn btn--sm" href="university-search.html">Select university</a>' +
+          '<a class="btn btn--sm btn--outline" href="explore.html">Explore all guides</a>' +
+          '</div></span></div>';
+      }
+
+      var quickVisible = 0;
+      function toggleQuick(id, show) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        el.classList.toggle('hide', !show);
+        if (show) quickVisible++;
+      }
+      toggleQuick('quick-services', hasUni);
+      toggleQuick('quick-housing', hasUni);
+      toggleQuick('quick-visa', hasUni);
+      toggleQuick('quick-more', true);
+      document.getElementById('quick-grid').classList.toggle('quick-grid--single', quickVisible === 1);
+      document.getElementById('services-section').classList.toggle('hide', !hasUni);
+      document.getElementById('more-accommodation').classList.toggle('hide', !hasUni);
+      document.getElementById('more-businesses').classList.toggle('hide', !hasUni);
 
       if (uni) {
         document.getElementById('university-entry').setAttribute('href', 'university-guide.html');

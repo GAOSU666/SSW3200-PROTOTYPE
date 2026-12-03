@@ -458,6 +458,7 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 16px 0; }
 
 /* ---------------- Quick guides grid ---------------- */
 .quick-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.quick-grid--single { grid-template-columns: 1fr; }
 .quick-tile {
   display: flex; flex-direction: column; align-items: flex-start; gap: 8px;
   background: #fff;

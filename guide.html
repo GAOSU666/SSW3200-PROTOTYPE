@@ -101,6 +101,19 @@
         document.getElementById('missing').classList.remove('hide');
         return;
       }
+      if (!App.hasUniversity()) {
+        var missing = document.getElementById('missing');
+        missing.classList.remove('hide');
+        var empty = missing.querySelector('.empty');
+        empty.querySelector('.empty__icon').innerHTML = App.icon('cap', 22);
+        empty.querySelector('.empty__title').textContent = 'Select your university first';
+        empty.querySelector('.empty__text').textContent =
+          'This guide is personalised for your university and campus. Choose them before opening the guide.';
+        var cta = empty.querySelector('a.btn');
+        cta.setAttribute('href', 'university-search.html');
+        cta.textContent = 'Select university';
+        return;
+      }
       document.getElementById('guide-view').classList.remove('hide');
       document.title = guide.title + ' · Malaysia International Student Guide';
 

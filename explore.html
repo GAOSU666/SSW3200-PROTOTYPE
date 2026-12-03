@@ -26,6 +26,7 @@
       </div>
 
       <div class="card card--pad-sm" id="explore-context"></div>
+      <div id="selection-prompt"></div>
 
       <div class="search-bar mt-16">
         <span class="search-bar__icon" id="explore-search-icon"></span>
@@ -65,6 +66,8 @@
       document.getElementById('explore-clear-icon').innerHTML = App.icon('x', 15);
 
       var existingMode = App.isExistingMode();
+      var hasUni = App.hasUniversity();
+      var hasAirport = App.hasAirport();
       var CATEGORIES = [
         { id: '', label: 'All', icon: 'grid' },
         { id: 'admission', label: 'Admission & Arrival', icon: 'plane' },
@@ -96,6 +99,7 @@
 
       var entries = [];
       window.GUIDES.forEach(function (guide) {
+        if (!hasUni) return;
         if (existingMode && guide.group === 'new') return;
         var catId = GUIDE_CATEGORY[guide.id] || 'academic';
         entries.push({
@@ -112,18 +116,20 @@
 
       var tools = [
         { title: 'Getting Started', short: 'Airport, university and campus setup', href: 'getting-started.html', category: 'tools', icon: 'checkCircle', mode: 'both' },
-        { title: 'University Guide', short: 'Admission, registration, visa and services', href: 'university-guide.html', category: 'tools', icon: 'cap', mode: 'both' },
-        { title: 'University Services', short: 'Academic, exams, finance and international support', href: 'university-services.html', category: 'tools', icon: 'grid', mode: 'both' },
-        { title: 'Airport Guide', short: 'Arrival, immigration, transport and airport services', href: App.airport() ? 'airport-guide.html' : 'airport-search.html', category: 'admission', icon: 'plane', mode: 'new' },
+        { title: 'University Guide', short: 'Admission, registration, visa and services', href: 'university-guide.html', category: 'tools', icon: 'cap', mode: 'both', requires: 'university' },
+        { title: 'University Services', short: 'Academic, exams, finance and international support', href: 'university-services.html', category: 'tools', icon: 'grid', mode: 'both', requires: 'university' },
+        { title: 'Airport Guide', short: 'Arrival, immigration, transport and airport services', href: App.airport() ? 'airport-guide.html' : 'airport-search.html', category: 'admission', icon: 'plane', mode: 'new', requires: 'airport' },
         { title: 'Airport Search', short: 'Choose or change your arrival airport', href: 'airport-search.html', category: 'admission', icon: 'plane', mode: 'new' },
-        { title: 'Accommodation', short: 'Sample housing near your campus', href: 'accommodation.html', category: 'living', icon: 'bed', mode: 'both' },
-        { title: 'Nearby Businesses', short: 'Food, clinics, supermarkets and daily services', href: 'businesses.html', category: 'living', icon: 'store', mode: 'both' },
-        { title: 'Campus Navigation', short: 'Buildings, offices and campus facilities', href: 'campus-navigation.html', category: 'support', icon: 'map', mode: 'both' },
+        { title: 'Accommodation', short: 'Sample housing near your campus', href: 'accommodation.html', category: 'living', icon: 'bed', mode: 'both', requires: 'university' },
+        { title: 'Nearby Businesses', short: 'Food, clinics, supermarkets and daily services', href: 'businesses.html', category: 'living', icon: 'store', mode: 'both', requires: 'university' },
+        { title: 'Campus Navigation', short: 'Buildings, offices and campus facilities', href: 'campus-navigation.html', category: 'support', icon: 'map', mode: 'both', requires: 'university' },
         { title: 'Human Support', short: 'FAQ, support phone line and question form', href: 'support.html', category: 'support', icon: 'headset', mode: 'both' },
         { title: 'Profile & Subscription', short: 'Personal details, saved items and plan', href: 'profile.html', category: 'tools', icon: 'user', mode: 'both' }
       ];
       tools.forEach(function (tool, index) {
         if (existingMode && tool.mode === 'new') return;
+        if (tool.requires === 'university' && !hasUni) return;
+        if (tool.requires === 'airport' && !hasAirport) return;
         entries.push({
           kind: 'tool', id: 'tool-' + index, title: tool.title, short: tool.short,
           href: tool.href, category: tool.category, icon: tool.icon,
@@ -151,6 +157,29 @@
           '<span>Existing Student Mode shows university services and academic guides. Airport and new-student admission guides are not included.</span></div>';
       }
 
+      var promptButtons = [];
+      if (!hasUni) {
+        promptButtons.push('<a class="btn btn--sm" href="university-search.html">Select university</a>');
+      }
+      if (!hasAirport && !existingMode) {
+        promptButtons.push('<a class="btn btn--sm btn--outline" href="airport-search.html">Select airport</a>');
+      }
+      if (promptButtons.length) {
+        document.getElementById('selection-prompt').innerHTML =
+          '<div class="notice notice--warn mt-12"><span class="notice__icon">' + App.icon('alert', 15) + '</span>' +
+          '<span class="grow"><strong>Please select first.</strong> University guides, accommodation and campus tools are hidden until you choose your ' +
+          (!hasUni && !hasAirport && !existingMode ? 'university and arrival airport' :
+            !hasUni ? 'university and campus' : 'arrival airport') +
+          '.<div class="row wrap mt-8" style="gap:8px">' + promptButtons.join('') + '</div></span></div>';
+      }
+
+      var availableCats = CATEGORIES.filter(function (cat) {
+        return cat.id === '' || entries.some(function (entry) { return entry.category === cat.id; });
+      });
+      if (activeCat && !availableCats.some(function (cat) { return cat.id === activeCat; })) {
+        activeCat = '';
+      }
+
       var input = document.getElementById('explore-q');
       var chipsRow = document.getElementById('explore-chips');
       var resultsEl = document.getElementById('explore-results');
@@ -166,7 +195,7 @@
       updateClear();
 
       function renderChips() {
-        chipsRow.innerHTML = CATEGORIES.map(function (cat) {
+        chipsRow.innerHTML = availableCats.map(function (cat) {
           return '<button type="button" class="chip' + (activeCat === cat.id ? ' is-active' : '') +
             '" data-cat="' + cat.id + '">' + App.icon(cat.icon, 14) + '<span>' + App.esc(cat.label) + '</span></button>';
         }).join('');

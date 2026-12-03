@@ -39,6 +39,55 @@ Profile → **Reset Demo Data** clears the demo account, subscription, selection
 
 ---
 
+## Demo on another computer
+
+### Option 1 — Windows, no install (recommended)
+
+1. Copy the whole project folder (or extract the shared ZIP).
+2. Double-click **`Start-Demo.bat`**.
+3. A browser opens `http://localhost:8080`; keep the terminal window open during the demo.
+4. Sign in with the demo account above.
+
+`serve.ps1` is a tiny static server that uses only Windows PowerShell — no Node.js or Python required. If port 8080 is already in use:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\serve.ps1 -Port 8081
+```
+
+If the window closes immediately, right-click `Start-Demo.bat` → **Run as administrator**, or run the PowerShell command above manually.
+
+> Do **not** demo by double-clicking `index.html` (the `file://` protocol). Some browsers isolate `localStorage` between files, so login, subscription and selected airport/university may not persist across pages. Always use the local server.
+
+### Option 2 — The other computer has Python or Node.js
+
+```bash
+python -m http.server 8080
+# or
+npx serve .
+```
+
+Then open `http://localhost:8080`.
+
+### Option 3 — Share a public link (nothing installed on their PC)
+
+All files are static, so any static host works; no build command is required:
+
+- **Netlify Drop** — drag the project folder onto <https://app.netlify.com/drop> and share the generated URL.
+- **GitHub Pages** — upload the files to a repository, then Settings → Pages → Deploy from branch → `main` → `/ (root)`.
+- **Cloudflare Pages / Vercel** — import the repository or folder, choose “No framework / static”, leave the build command empty.
+
+The entry page is `index.html`. The app uses relative paths, so it works from a domain root or a subfolder.
+
+### Demo checklist
+
+- Use Chrome or Edge DevTools device mode at **390 × 844** for the intended mobile layout.
+- Demo account: `student@demo.my` / `demo1234`.
+- Run **Profile → Reset Demo Data** before a fresh walkthrough.
+- External official links, Google Fonts and OpenStreetMap links need internet access; fonts fall back gracefully offline.
+- Payment, support submission, accommodation and business listings are simulated/sample data — say so during the demo.
+
+---
+
 ## Pages (24 screens + screen map)
 
 | # | Page | File |
@@ -78,6 +127,8 @@ Profile → **Reset Demo Data** clears the demo account, subscription, selection
 3200UI/
 ├── index.html, login.html, register.html, ... (24 screens)
 ├── screens.html                 # screen map
+├── serve.ps1                    # zero-dependency Windows demo server
+├── Start-Demo.bat               # one-click Windows launcher
 ├── assets/
 │   ├── css/styles.css           # design tokens + component styles
 │   └── js/
@@ -117,6 +168,7 @@ Each page loads the same data + `app.js`, then runs a small page-specific script
 - Human support with FAQ accordion, validated form, simulated submission and request history, plus a demo support phone line (+60 3-1234 5678)
 - Profile editing, password change, campus/university/airport changes, subscription mode change with explicit price confirmation, cancel subscription, saved items, logout, reset
 - Distinctive bottom navigation: Home has its own highlighted icon tile, each tab has a colour-coded active state and indicator line, and homepage quick-guide icons are colour-coded by function
+- Selection gating: when no airport or university/campus is selected, related quick guides, services and guides are hidden and a “Please select first” prompt with direct selection actions is shown on the homepages, Explore, guide details and listing details
 
 **Location rules:** airport and university selections are independent. Changing airport updates only airport content (and the airport→university route). Changing university/campus updates university guidance, accommodation, businesses and campus navigation. Pages show a prompt when a required selection is missing.
 
